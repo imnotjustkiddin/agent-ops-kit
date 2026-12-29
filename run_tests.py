@@ -1,0 +1,31 @@
+"""Run every tool's tests, each from its own folder. Exit 1 if any fail or a tool has none.
+
+    python3 run_tests.py
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def main():
+    bad = 0
+    for tool in sorted(os.listdir(ROOT)):
+        folder = os.path.join(ROOT, tool)
+        if not os.path.isfile(os.path.join(folder, "README.md")):
+            continue
+        r = subprocess.run([sys.executable, "-m", "unittest"], cwd=folder, capture_output=True, text=True)
+        ran = re.search(r"Ran (\d+) test", r.stderr)
+        count = int(ran.group(1)) if ran else 0
+        ok = r.returncode == 0 and count > 0
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {tool}: {count} tests")
+        if not ok:
+            print(r.stderr)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

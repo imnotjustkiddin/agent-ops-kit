@@ -1,0 +1,9 @@
+{
+  "send_tools": ["^mcp__mail__(send_message|create_draft)$", "^mcp__chat__send_message$"],
+  "outside_tools": ["^(WebFetch|WebSearch)$", "^mcp__mail__(get|search|list)_", "^mcp__chat__read_"],
+  "outside_commands": ["\\b(curl|wget)\\b", "fetch_inbox\\.py"],
+  "mail_tools": ["^mcp__mail__"],
+  "allow_addresses": ["team@example.com"],
+  "allow_address_domains": [],
+  "allow_link_hosts": ["docs.example.com"]
+}

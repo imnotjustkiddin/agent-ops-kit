@@ -1,0 +1,3 @@
+{"steps": [
+ {"subject": "Hi {{first_name}}", "body": "Hi there,\nAct now: https://example.com/offer"}
+]}

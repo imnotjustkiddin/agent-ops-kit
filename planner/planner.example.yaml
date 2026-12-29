@@ -1,0 +1,7 @@
+# Copy and edit. Every key is optional.
+candidate_label: candidate
+skip_labels: [in-progress, human-only]
+require_done_when: true
+max_attempts: 2
+cap: 3
+priority_order: [Highest, High, Medium, Low]

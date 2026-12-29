@@ -1,0 +1,44 @@
+# size-guard
+
+Fail a change that adds a large file to your git repo.
+
+## The problem
+
+Large files crept into our repo and made it slow. Git keeps a copy of every version, so deleting a file later doesn't make the history smaller.
+
+## The choice we made
+
+Check in CI, before the file lands. Any new or changed file over 2 MB fails unless its path is on an allowlist you keep in the repo. An allowed file still prints a warning, so growth stays in view.
+
+## Run it
+
+This makes a throwaway repo and adds a 3 MB file to it:
+
+```console
+$ git init -q demo
+$ head -c 3145728 /dev/zero > demo/big.bin
+$ python3 size_guard.py --repo demo
+FAIL big.bin: 3.0 MB is over 2 MB and not in .size-allowlist (keep it out of git, for example in object storage)
+size guard: 3.0 MB added or changed since 4b825dc642 (3.0 MB in files over 2 MB; 0 allowed, 1 blocked)
+$ echo "*.bin" > demo/.size-allowlist
+$ python3 size_guard.py --repo demo
+WARN big.bin: 3.0 MB added (allowed by '*.bin')
+size guard: 3.0 MB added or changed since 4b825dc642 (3.0 MB in files over 2 MB; 1 allowed, 0 blocked)
+$ rm -rf demo
+```
+
+It exits 0 on a pass, 1 when a file is blocked and 2 when it can't run. Change the limit with `--limit-mb 5`. See `size-allowlist.example` for the pattern rules.
+
+**In CI.** On a pull request, fetch the full history (`fetch-depth: 0` in GitHub Actions) and compare with `--base origin/main`. On a push to `main`, use `--base HEAD~1`. With no `--base` there, it compares main to itself and finds nothing.
+
+## What broke for us
+
+Media files were the usual cause. Keep them in object storage, not in git.
+
+## Limits
+
+It compares the start and the end of a branch. A large file that's added and then deleted on the same branch isn't seen, but it stays in the history unless you squash the merge.
+
+## Tests
+
+`python3 -m unittest`

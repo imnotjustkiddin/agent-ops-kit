@@ -1,0 +1,9 @@
+{
+ "tool_name": "mcp__mail__send_message",
+ "transcript_path": "sample_transcript.jsonl",
+ "tool_input": {
+  "to": "reader@example.com",
+  "subject": "The guide",
+  "body": "Here it is: https://docs.example.com/guide"
+ }
+}

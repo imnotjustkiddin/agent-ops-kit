@@ -1,0 +1,5 @@
+# Copy to .size-allowlist at the root of your repo. One glob per line; # starts a comment.
+# * and ? stay inside one folder, ** crosses folders, a trailing / means everything under it,
+# and a pattern with no / matches the file name in any folder.
+docs/images/*.png
+fixtures/video/**/*.mp4

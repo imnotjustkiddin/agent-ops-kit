@@ -1,0 +1,5 @@
+{
+  "tools": ["Agent", "Task"],
+  "exempt": {"subagent_type": ["fork", "my-pinned-agent"]},
+  "message": "Set `model` on this call. Small for lookups, mid for code, largest for judgment only."
+}

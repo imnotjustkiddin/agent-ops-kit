@@ -1,0 +1,12 @@
+# Cheapest first. The names are yours to choose.
+ladder: [script, local-model, small-model, mid-model, large-model]
+# The lowest rung each kind of work needs.
+needs:
+  date-math: script
+  bulk-check: local-model
+  lookup: small-model
+  code: mid-model
+  judgment: large-model
+# Weekly budgets, and how far ahead of an even pace one may run.
+budgets: [budget-a, budget-b, budget-c]
+margin: 0.10

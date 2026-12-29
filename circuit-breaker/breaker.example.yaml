@@ -1,0 +1,10 @@
+# Copy and edit. Every key is optional.
+open_after: 2
+open_after_other: 4
+probe_minutes: 360
+ignored_causes: []
+# Setting cause_phrases replaces the built-in table. First match wins.
+cause_phrases:
+  "rate limit": rate_limit
+  "unauthorized": signed_out
+  "connection refused": network

@@ -1,0 +1,5 @@
+# Copy and edit. Every key is optional.
+banned_words: [free money, act now, guarantee]
+first_step_links: false
+max_subject_chars: 60
+blank_line_between_paragraphs: true

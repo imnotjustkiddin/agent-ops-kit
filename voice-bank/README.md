@@ -44,7 +44,7 @@ Describing the style didn't hold. Real lines did.
 
 ## Limits
 
-It matches words, not meaning: "read" won't find "reading". It can't check that a line is real or that its author is happy to be quoted, so ask them first. It doesn't stop a writer from changing a line after finding it.
+Brief searches match shared words in any script and ignore capitalization. They keep accents, so "café" and "cafe" are separate words. "Read" and "reading" are separate too. It can't check that a line is real or that its author is happy to be quoted, so ask them first. It doesn't stop a writer from changing a line after finding it.
 
 ## Tests
 

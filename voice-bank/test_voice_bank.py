@@ -21,6 +21,18 @@ class Bank(unittest.TestCase):
     def test_brief_ranks_by_shared_words(self):
         self.assertEqual(self.ids(brief="a post about how to read your draft out loud"), ["3"])
 
+    def test_accented_words_match_composed_and_decomposed_forms(self):
+        self.assertEqual(v.words("ÜBER cafe\u0301"), {"über", "café"})
+        self.rows = [{"id": "accent", "text": "Le café ferme."},
+                     {"id": "other", "text": "A cafeteria opened."}]
+        self.assertEqual(self.ids(brief="CAFE\u0301"), ["accent"])
+
+    def test_non_latin_brief_selects_only_the_relevant_line(self):
+        self.rows = [{"id": "1", "text": "The bakery is open."},
+                     {"id": "2", "text": "Космос рядом."}]
+        self.assertEqual(self.ids(brief="КОСМОС"), ["2"])
+        self.assertEqual(self.ids(brief="книга"), [])
+
     def test_no_match_returns_nothing(self):
         self.assertEqual(self.ids(tags=["cooking"]), [])
         self.assertEqual(self.ids(brief="quarterly tax filing"), [])

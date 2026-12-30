@@ -1,0 +1,5 @@
+docs:
+  - {name: Refund answers, owner: sam, max_age_days: 30, path: sample/refunds.md}
+  - {name: Price list, owner: rui, max_age_days: 90, path: sample/prices.md}
+  - {name: Onboarding steps, owner: sam, max_age_days: 180, path: sample/onboarding.md}
+  - {name: Team wiki home, owner: rui, max_age_days: 60, updated: 2026-01-15}

@@ -1,0 +1,9 @@
+{
+  "name": "vendor-register-check",
+  "description": "Flags a connected tool that has no row in your vendor register",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

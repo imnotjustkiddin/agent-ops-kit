@@ -1,0 +1,4 @@
+tool,aliases,owner,sign_in,exit_path
+Acme Mail,acmemail,sam,sso,export to CSV
+Example Board,exampleboard,rui,password manager,
+Sample Pay,,rui,sso,export invoices

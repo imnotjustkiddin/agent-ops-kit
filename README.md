@@ -1,6 +1,6 @@
 # agent-ops-kit
 
-27 small tools that keep agents and scheduled jobs in bounds. Each one does a single job, such as stopping a bad send or picking the next ticket.
+38 small tools that keep agents and scheduled jobs in bounds. Each one does a single job, such as stopping a bad send or picking the next ticket.
 
 Written and maintained by Jake Hay. Each tool is short enough to read in one sitting. All sample data is made up.
 
@@ -35,6 +35,17 @@ Written and maintained by Jake Hay. Each tool is short enough to read in one sit
 | [site-check](site-check/) | Finds broken links and missing titles and tags on a folder or a site you own |
 | [test-tamper-guard](test-tamper-guard/) | Fails a change that deletes or weakens tests or checks |
 | [writing-check](writing-check/) | Finds signs of machine writing and checks that a rewrite kept the facts |
+| [backup-check](backup-check/) | Makes a backup of named files and proves a restore works |
+| [due-dates](due-dates/) | A calendar of obligations and renewals that warns by owner |
+| [follow-up-timing](follow-up-timing/) | Gives each contact's next touch date, counting only the days you send on |
+| [lead-intake](lead-intake/) | Checks every lead for duplicates and opt-outs before you import it |
+| [privacy-request-clock](privacy-request-clock/) | Due dates for data requests from a simple file. Not legal advice |
+| [release-check](release-check/) | Gives a go or no-go from a release checklist, where unknown means no |
+| [stale-docs](stale-docs/) | Raises an alarm when a living document is too old |
+| [support-safety-check](support-safety-check/) | Screens a support reply draft for private data, risk words and promises |
+| [suppression-merge](suppression-merge/) | Merges opt-out exports from several tools into one list |
+| [vendor-register-check](vendor-register-check/) | Flags a connected tool that has no row in your vendor register |
+| [work-gate](work-gate/) | Checks with plain code whether there is work before you pay for a model to look |
 
 ## Install in Claude Code
 
@@ -69,6 +80,17 @@ This repo is a plugin marketplace. In Claude Code, add it once, then install onl
 /plugin install site-check@agent-ops-kit
 /plugin install test-tamper-guard@agent-ops-kit
 /plugin install writing-check@agent-ops-kit
+/plugin install backup-check@agent-ops-kit
+/plugin install due-dates@agent-ops-kit
+/plugin install follow-up-timing@agent-ops-kit
+/plugin install lead-intake@agent-ops-kit
+/plugin install privacy-request-clock@agent-ops-kit
+/plugin install release-check@agent-ops-kit
+/plugin install stale-docs@agent-ops-kit
+/plugin install support-safety-check@agent-ops-kit
+/plugin install suppression-merge@agent-ops-kit
+/plugin install vendor-register-check@agent-ops-kit
+/plugin install work-gate@agent-ops-kit
 ```
 
 Then run `/reload-plugins`, or start a new session.

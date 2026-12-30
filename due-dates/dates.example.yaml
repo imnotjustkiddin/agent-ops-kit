@@ -1,0 +1,17 @@
+items:
+  - what: Sales tax return
+    owner: sam
+    due: 2026-01-20
+    repeat: monthly
+    lead_days: 21
+    done_through: 2026-01-20
+    proof: proof/sales-tax-january.txt
+  - what: Design tool yearly renewal
+    owner: rui
+    due: 2026-04-15
+    repeat: annual
+    notice_days: 30
+  - what: Domain name renewal
+    owner: rui
+    due: 2026-09-01
+    repeat: annual

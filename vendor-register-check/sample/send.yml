@@ -1,0 +1,5 @@
+jobs:
+  send:
+    env:
+      KEY: ${{ secrets.ACMEMAIL_API_KEY }}
+      T: ${{ secrets.GITHUB_TOKEN }}

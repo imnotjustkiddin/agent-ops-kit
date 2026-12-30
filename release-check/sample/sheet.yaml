@@ -1,0 +1,8 @@
+version: 2.4.0
+commit: 3f9c2a1d5e7b
+decided_by: sam
+items:
+  tests: {status: pass, proof: proof/tests.txt}
+  restore: {status: pass, proof: restore log in the team folder, checked: 2026-02-01}
+  undo: {status: unknown, proof: ""}
+  notes: {status: skip, reason: internal change only}

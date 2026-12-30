@@ -1,0 +1,9 @@
+{
+  "name": "follow-up-timing",
+  "description": "Gives each contact's next touch date, counting only the days you send on",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

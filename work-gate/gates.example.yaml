@@ -1,0 +1,6 @@
+gates:
+  # Wake when a file lands, when a lead is added, or on Monday.
+  inbox:
+    - new_files: "sample/drop/*.txt"
+    - new_lines: "sample/leads.csv"
+    - weekdays: [mon]

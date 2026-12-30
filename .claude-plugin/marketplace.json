@@ -139,6 +139,61 @@
       "name": "writing-check",
       "source": "./writing-check",
       "description": "Finds signs of machine writing and checks that a rewrite kept the facts"
+    },
+    {
+      "name": "backup-check",
+      "source": "./backup-check",
+      "description": "Makes a backup of named files and proves a restore works"
+    },
+    {
+      "name": "due-dates",
+      "source": "./due-dates",
+      "description": "A calendar of obligations and renewals that warns by owner"
+    },
+    {
+      "name": "follow-up-timing",
+      "source": "./follow-up-timing",
+      "description": "Gives each contact's next touch date, counting only the days you send on"
+    },
+    {
+      "name": "lead-intake",
+      "source": "./lead-intake",
+      "description": "Checks every lead for duplicates and opt-outs before you import it"
+    },
+    {
+      "name": "privacy-request-clock",
+      "source": "./privacy-request-clock",
+      "description": "Due dates for data requests from a simple file. Not legal advice"
+    },
+    {
+      "name": "release-check",
+      "source": "./release-check",
+      "description": "Gives a go or no-go from a release checklist, where unknown means no"
+    },
+    {
+      "name": "stale-docs",
+      "source": "./stale-docs",
+      "description": "Raises an alarm when a living document is too old"
+    },
+    {
+      "name": "support-safety-check",
+      "source": "./support-safety-check",
+      "description": "Screens a support reply draft for private data, risk words and promises"
+    },
+    {
+      "name": "suppression-merge",
+      "source": "./suppression-merge",
+      "description": "Merges opt-out exports from several tools into one list"
+    },
+    {
+      "name": "vendor-register-check",
+      "source": "./vendor-register-check",
+      "description": "Flags a connected tool that has no row in your vendor register"
+    },
+    {
+      "name": "work-gate",
+      "source": "./work-gate",
+      "description": "Checks with plain code whether there is work before you pay for a model to look"
     }
   ]
 }

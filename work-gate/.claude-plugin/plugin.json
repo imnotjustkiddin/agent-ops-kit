@@ -1,0 +1,9 @@
+{
+  "name": "work-gate",
+  "description": "Checks with plain code whether there is work before you pay for a model to look",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

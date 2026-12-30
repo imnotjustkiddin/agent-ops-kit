@@ -1,0 +1,5 @@
+items:
+  - {id: tests, what: Tests passed on this commit, proof_is_file: true}
+  - {id: restore, what: Database backup restored in a test, max_age_days: 7}
+  - {id: undo, what: We know how to roll back}
+  - {id: notes, what: Release notes written, may_skip: true}

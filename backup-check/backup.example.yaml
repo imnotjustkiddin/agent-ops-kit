@@ -1,0 +1,7 @@
+root: sample
+dest: backups
+keep: 7
+max_age_hours: 26
+files:
+  - "*.csv"
+  - "settings.json"

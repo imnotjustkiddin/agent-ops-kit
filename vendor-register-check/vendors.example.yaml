@@ -1,0 +1,7 @@
+register: sample/vendors.csv
+required: [owner, sign_in, exit_path]
+ignore: [filesystem]
+sources:
+  mcp: ["sample/mcp.json"]
+  env: ["sample/env.example"]
+  actions: ["sample/*.yml"]

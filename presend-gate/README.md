@@ -13,8 +13,8 @@ The rules live in a config file, and a script checks every step against them. An
 | Key | Default | Fails when |
 | --- | --- | --- |
 | `blank_line_between_paragraphs` | true | two lines of text touch in a body |
-| `banned_words` | none | a listed word or phrase is in a body |
-| `first_step_links` | false | the first body has a link (when set to false) |
+| `banned_words` | none | a listed word or phrase is in a subject or body |
+| `first_step_links` | false | the first subject or body has a link (when set to false) |
 | `max_subject_chars` | 60 | a subject is longer than this |
 
 An unfilled `{{variable}}`, an empty body and a sequence with no steps always fail.
@@ -31,7 +31,7 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
-Use YAML booleans without quotes. The first-body check covers HTTP(S), www and domain-like text. It can flag filenames. Invalid config exits 2.
+Use YAML booleans without quotes. The first-message link check covers HTTP(S), www and domain-like text. It can flag filenames. Invalid config exits 2.
 
 ```console
 $ python3 presend_gate.py sample_sequence.json --config gate.example.yaml
@@ -52,7 +52,7 @@ People review the words and miss the format. Spacing and spam signals matter as 
 
 ## Limits
 
-It checks format. It can't tell you if a message is true, wanted, legal to send or likely to reach the inbox. It reads plain text, not HTML, and it only looks for banned words in the body.
+It checks format. It can't tell you if a message is true, wanted, legal to send or likely to reach the inbox. It reads plain text. It checks the subject and body for banned words, and the first subject and body for links when the rule is enabled.
 
 ## Tests
 

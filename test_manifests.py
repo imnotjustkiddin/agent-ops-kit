@@ -3,11 +3,12 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PLUGIN_ROOT = "${CLAUDE_PLUGIN_ROOT}"
-HOOKS = {"model-pick", "injection-guard"}
+HOOKS = {"model-pick", "injection-guard", "kill-guard", "finish-check", "token-cap"}
 TOOLS = sorted(n for n in os.listdir(ROOT)
                if not n.startswith(".") and n != "kits" and os.path.isfile(os.path.join(ROOT, n, "README.md")))
 
@@ -17,10 +18,18 @@ def read(*parts):
         return f.read()
 
 
-def hook_entry(name):
-    [group] = json.loads(read(name, "hooks", "hooks.json"))["hooks"]["PreToolUse"]
-    [hook] = group["hooks"]
-    return group["matcher"], hook
+def hook_entries(data):
+    """{event: (matcher, hook)} from a hooks file or a settings example: one command per event."""
+    entries = {}
+    for event, groups in data["hooks"].items():
+        [group] = groups
+        [hook] = group["hooks"]
+        entries[event] = (group.get("matcher"), hook)
+    return entries
+
+
+def plugin_hooks(name):
+    return hook_entries(json.loads(read(name, "hooks", "hooks.json")))
 
 
 class Manifests(unittest.TestCase):
@@ -48,27 +57,49 @@ class Manifests(unittest.TestCase):
     def test_hooks_use_the_same_matcher_as_the_settings_example(self):
         for name in sorted(HOOKS):
             with self.subTest(name):
-                matcher, hook = hook_entry(name)
-                example = json.loads(read(name, "settings.example.json"))["hooks"]["PreToolUse"][0]
-                self.assertEqual(matcher, example["matcher"])
-                self.assertIn(f'"{PLUGIN_ROOT}/', hook["command"])
-                for key in ("timeout", "onFailure"):
-                    self.assertEqual(hook.get(key), example["hooks"][0].get(key))
+                plugin = plugin_hooks(name)
+                example = hook_entries(json.loads(read(name, "settings.example.json")))
+                self.assertEqual(sorted(plugin), sorted(example))
+                for event, (matcher, hook) in plugin.items():
+                    self.assertEqual(matcher, example[event][0])
+                    self.assertIn(f'"{PLUGIN_ROOT}/', hook["command"])
+                    for key in ("timeout", "onFailure"):
+                        self.assertEqual(hook.get(key), example[event][1].get(key))
 
     def test_hook_commands_block_and_allow_from_another_folder(self):
         for name, sample, code in (("model-pick", "sample_no_model.json", 2),
                                    ("model-pick", "sample_with_model.json", 0),
                                    ("injection-guard", "sample_blocked.json", 2),
-                                   ("injection-guard", "sample_allowed.json", 0)):
+                                   ("injection-guard", "sample_allowed.json", 0),
+                                   ("kill-guard", "sample_blocked.json", 2),
+                                   ("kill-guard", "sample_allowed.json", 0)):
             with self.subTest(sample):
                 event = json.loads(read(name, sample))
                 if "transcript_path" in event:
                     event["transcript_path"] = os.path.join(ROOT, name, event["transcript_path"])
                 env = {k: v for k, v in os.environ.items() if not k.endswith("_CONFIG")}
                 env["CLAUDE_PLUGIN_ROOT"] = os.path.join(ROOT, name)
-                r = subprocess.run(hook_entry(name)[1]["command"], shell=True, input=json.dumps(event), text=True,
+                r = subprocess.run(plugin_hooks(name)["PreToolUse"][1]["command"], shell=True, input=json.dumps(event), text=True,
                                    capture_output=True, env=env, cwd=os.path.abspath(os.sep))
                 self.assertEqual(r.returncode, code, r.stderr)
+
+    def test_hooks_that_answer_in_json_work_from_another_folder(self):
+        sample = json.loads(read("token-cap", "sample_event.json"))
+        sample["transcript_path"] = os.path.join(ROOT, "token-cap", sample["transcript_path"])
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, event, payload, setting, key in (
+                    ("token-cap", "PreToolUse", sample, {"TOKEN_CAP_LIMIT": "1"}, "continue"),
+                    ("token-cap", "UserPromptSubmit", {**sample, "hook_event_name": "UserPromptSubmit"},
+                     {"TOKEN_CAP_LIMIT": "1"}, "decision"),
+                    ("finish-check", "Stop", {"session_id": "s"}, {"FINISH_CHECK_COMMAND": "false"}, "decision")):
+                with self.subTest(event):
+                    env = {**os.environ, **setting, "CLAUDE_PLUGIN_ROOT": os.path.join(ROOT, name), "TMPDIR": tmp,
+                           "CLAUDE_PROJECT_DIR": tmp}
+                    env.pop("FINISH_CHECK_RUNNING", None)
+                    r = subprocess.run(plugin_hooks(name)[event][1]["command"], shell=True, input=json.dumps(payload),
+                                       text=True, capture_output=True, env=env, cwd=os.path.abspath(os.sep))
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    self.assertIn(key, json.loads(r.stdout))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "name": "agent-ops-kit",
-  "description": "Eight small tools that keep agents and scheduled jobs in bounds",
+  "description": "Eleven small tools that keep agents and scheduled jobs in bounds",
   "owner": {
     "name": "Jake Hay"
   },
@@ -44,6 +44,21 @@
       "name": "injection-guard",
       "source": "./injection-guard",
       "description": "Hook that blocks a send to an address or link that came from fetched text"
+    },
+    {
+      "name": "kill-guard",
+      "source": "./kill-guard",
+      "description": "Hook that blocks a kill by process name or pattern"
+    },
+    {
+      "name": "finish-check",
+      "source": "./finish-check",
+      "description": "Hook that keeps a session going while your tests fail"
+    },
+    {
+      "name": "token-cap",
+      "source": "./token-cap",
+      "description": "Hook that stops a session once it passes your token limit"
     }
   ]
 }

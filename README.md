@@ -1,6 +1,6 @@
 # agent-ops-kit
 
-Eight small tools that keep agents and scheduled jobs in bounds. Each one does a single job, such as stopping a bad send or picking the next ticket.
+Eleven small tools that keep agents and scheduled jobs in bounds. Each one does a single job, such as stopping a bad send or picking the next ticket.
 
 Written and maintained by Jake Hay. Each tool is short enough to read in one sitting. All sample data is made up.
 
@@ -16,6 +16,9 @@ Written and maintained by Jake Hay. Each tool is short enough to read in one sit
 | [size-guard](size-guard/) | Fails a change that adds a large file to your git repo |
 | [model-pick](model-pick/) | Claude Code hook: blocks a subagent that starts without a named model |
 | [injection-guard](injection-guard/) | Claude Code hook: blocks a send to an address or link that came from fetched text |
+| [kill-guard](kill-guard/) | Claude Code hook: blocks a kill by process name or pattern |
+| [finish-check](finish-check/) | Claude Code hook: keeps a session going while your tests fail |
+| [token-cap](token-cap/) | Claude Code hook: stops a session once it passes your token limit |
 
 ## Install in Claude Code
 
@@ -31,11 +34,15 @@ This repo is a plugin marketplace. In Claude Code, add it once, then install onl
 /plugin install size-guard@agent-ops-kit
 /plugin install model-pick@agent-ops-kit
 /plugin install injection-guard@agent-ops-kit
+/plugin install kill-guard@agent-ops-kit
+/plugin install finish-check@agent-ops-kit
+/plugin install token-cap@agent-ops-kit
 ```
 
 Then run `/reload-plugins`, or start a new session.
 
-- **model-pick** and **injection-guard** are hooks. They run on their own once installed. Read their READMEs first, since they block tool calls. injection-guard needs a config for your own tools, and its `onFailure` setting needs Claude Code v2.1.295 or later.
+- **model-pick**, **injection-guard**, **kill-guard**, **finish-check** and **token-cap** are hooks. They run on their own once installed. Read their READMEs first, since they block tool calls or keep a session going. injection-guard needs a config for your own tools, and its `onFailure` setting needs Claude Code v2.1.295 or later. finish-check needs your test command and token-cap needs your limit; both do nothing until set.
+- The hooks catch honest mistakes. They are not a security wall.
 - The other six add a skill that tells the agent how to run the tool, such as `/presend-gate:presend-gate`.
 
 You need `python3` (3.10 or newer) on your PATH. budget-ladder, circuit-breaker, planner and presend-gate also need PyYAML.
@@ -57,13 +64,16 @@ $ pip install -q -r requirements.txt
 $ python3 run_tests.py
 ok   budget-ladder: 10 tests
 ok   circuit-breaker: 16 tests
+ok   finish-check: 8 tests
 ok   injection-guard: 22 tests
+ok   kill-guard: 6 tests
 ok   model-pick: 8 tests
 ok   planner: 6 tests
 ok   presend-gate: 10 tests
 ok   size-guard: 15 tests
+ok   token-cap: 8 tests
 ok   voice-bank: 7 tests
-ok   plugin manifests: 4 tests
+ok   plugin manifests: 5 tests
 ```
 
 Then try one:

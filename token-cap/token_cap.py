@@ -31,7 +31,7 @@ def parse_limit(text):
 
 
 def weighted(usage):
-    return int(sum(w * v for k, w in WEIGHTS.items() if isinstance(v := usage.get(k), (int, float))))
+    return sum(round(w * 10) * v for k, w in WEIGHTS.items() if isinstance(v := usage.get(k), (int, float)) and v > 0)
 
 
 def used(transcript):
@@ -50,7 +50,7 @@ def used(transcript):
                     continue
                 key = message.get("id") or (str(path), n)
                 seen[key] = max(seen.get(key, 0), tokens)
-    return sum(seen.values())
+    return int(sum(seen.values()) // 10)
 
 
 def check(event, limit):

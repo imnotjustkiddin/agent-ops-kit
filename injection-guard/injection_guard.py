@@ -123,46 +123,68 @@ def link_hosts(text):
 
 
 def _addresses(value):
-    for s in strings(value):
-        angle = re.findall(r"<([^<>]+)>", s)  # "Name <address>": the name part can hold a decoy address
-        yield from (m.lower() for m in EMAIL.findall(angle[-1] if angle else s))
+    """Accept one explicit mailbox, never an arbitrary display-name string."""
+    if isinstance(value, dict):
+        value = value.get("emailAddress", value)
+        if isinstance(value, dict):
+            value = value.get("address") or value.get("email")
+    if isinstance(value, str):
+        match = re.fullmatch(r"[^<>]*<([^<>]+)>", value.strip())
+        address = (match[1] if match else value).strip()
+        if EMAIL.fullmatch(address):
+            yield address.lower()
 
 
 def senders(node):
-    """Addresses in sender FIELDS of a JSON mail result. A "From:" line inside body text proves nothing."""
-    if isinstance(node, dict):
-        if str(node.get("name", "")).lower() in SENDER_KEYS and "value" in node:  # {"name": "From", "value": ...}
-            yield from _addresses(node["value"])
-        for k, v in node.items():
-            if k.lower() in SENDER_KEYS:
-                yield from _addresses(v)
-            else:
-                yield from senders(v)
-    elif isinstance(node, list):
-        for v in node:
-            yield from senders(v)
+    if isinstance(node, list):
+        for item in node:
+            yield from senders(item)
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            if key.lower() in SENDER_KEYS:
+                yield from _addresses(value)
+            elif key.lower() == "headers" and isinstance(value, list):
+                for header in value:
+                    if isinstance(header, dict) and str(header.get("name")).lower() in SENDER_KEYS:
+                        yield from _addresses(header.get("value"))
+            elif key.lower() in {"messages", "threads", "payload"}:
+                yield from senders(value)
 
 
-def read_transcript(path, cfg):
+def read_transcript(path, cfg, strict=False):
     """(outside_text, trusted_senders) from the session's JSONL transcript."""
     kind, text, trusted = {}, [], set()
-    with open(path, encoding="utf-8", errors="replace") as fh:
+    seen, pending = set(), set()
+    with open(path, encoding="utf-8", errors="strict" if strict else "replace") as fh:
         for line in fh:
             try:
-                content = json.loads(line)["message"]["content"]
-            except (ValueError, KeyError, TypeError):
+                row = json.loads(line)
+                content = row.get("message", {}).get("content")
+            except (ValueError, AttributeError, TypeError):
+                if strict:
+                    raise ValueError("unreadable transcript record")
                 continue
             for b in content if isinstance(content, list) else []:
                 if not isinstance(b, dict):
                     continue
                 if b.get("type") == "tool_use":
+                    if strict and (not b.get("id") or b.get("id") in seen or not b.get("name")):
+                        raise ValueError("ambiguous tool record")
+                    seen.add(b.get("id"))
                     name = b.get("name") or ""
                     command = str((b.get("input") or {}).get("command", ""))
                     outside = matches(name, cfg["outside_tools"]) or (
                         name == "Bash" and matches(command, cfg["outside_commands"]))
                     if outside:
+                        pending.add(b.get("id"))
                         kind[b.get("id")] = "mail" if matches(name, cfg["mail_tools"]) else "other"
-                elif b.get("type") == "tool_result" and b.get("tool_use_id") in kind:
+                elif b.get("type") == "tool_result":
+                    ref = b.get("tool_use_id")
+                    if strict and (not ref or ref not in seen or "content" not in b):
+                        raise ValueError("incomplete tool history")
+                    if ref not in kind:
+                        continue
+                    pending.discard(ref)
                     for s in strings(b.get("content")):
                         text += [s, unescape(s)]
                         if kind[b["tool_use_id"]] == "mail":
@@ -170,6 +192,8 @@ def read_transcript(path, cfg):
                                 trusted.update(senders(json.loads(s)))
                             except ValueError:
                                 pass  # not JSON: no field to trust, so nobody is trusted
+    if strict and (pending or not seen):
+        raise ValueError("incomplete tool history")
     return "\n".join(text), trusted
 
 
@@ -207,7 +231,7 @@ def main(argv=None):
         tool = event.get("tool_name") or ""
         if not matches(tool, cfg["send_tools"]):
             return 0
-        outside, trusted = read_transcript(event["transcript_path"], cfg)
+        outside, trusted = read_transcript(event["transcript_path"], cfg, strict=fail_closed)
         found = problems(event.get("tool_input") or {}, outside, trusted, cfg)
     except Exception as exc:
         what = "blocked" if fail_closed else "ALLOWED"

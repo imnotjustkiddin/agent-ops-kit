@@ -1,6 +1,6 @@
 {
   "name": "test-tamper-guard",
-  "description": "Fails a change that deletes or weakens tests or checks",
+  "description": "Flags missing tests, new skips and fewer assertions. It cannot judge assertion quality.",
   "author": {
     "name": "Jake Hay"
   },

@@ -60,7 +60,7 @@ One job kept failing for the same reason, run after run. Nothing was counting, s
 - It trusts exit codes. A job that fails but exits 0 looks fine.
 - Phrase matching is a guess. A wrong match gives you the wrong cause.
 - Output prints when the job ends, not as it runs.
-- It doesn't stop two copies of the same job from running at once.
+- A per-job lock returns HOLD for concurrent runs sharing a state directory. Different state directories are independent.
 - It needs macOS or Linux.
 
 State is one small file per job in `.breaker/`. It holds the cause and times, never the job's output.

@@ -22,6 +22,8 @@ For older versions, see the [main README](../README.md). It needs Python 3.10 or
 
 ## Run it
 
+Choose a new output path. Existing files are refused.
+
 ```console
 $ python3 board.py sample --out board.html --now 2026-03-02T09:00:00Z
 wrote board.html: 8 item(s) need a look

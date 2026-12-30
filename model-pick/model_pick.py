@@ -57,7 +57,8 @@ def blocked(tool, args, cfg):
         return False
     if any(args.get(key) in values for key, values in cfg["exempt"].items()):
         return False
-    return not str(args.get("model") or "").strip()
+    model = args.get("model")
+    return not isinstance(model, str) or model.strip().lower() in {"", "inherit"}
 
 
 def main():

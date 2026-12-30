@@ -22,6 +22,8 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
+Literal dot and bracket Actions secret references are checked. Dynamic indexing requires manual review.
+
 See `vendors.example.yaml` and `sample/`.
 
 ```console

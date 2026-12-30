@@ -47,7 +47,7 @@ test("names and addresses: the same person, somebody else, or a question", () =>
   const row = { type: "email", value: "ihalloran@cedarworks.example", name: "", company: "", reason: "x", added_on: "2026-01-01" };
   assert.equal(offLimits([row], { email: INES, name: "Ines Halloran", places: ["Cedar Works"] }).how, "no");
   assert.equal(offLimits([row], { email: "ines.halloran@other.example", name: "Ines Halloran", places: ["Other"] }), null);
-  assert.equal(offLimits([{ ...row, value: "ih@gmail.com", name: "Ines Halloran" }], { email: INES, name: "Ines Halloran", places: ["Cedar Works"] }).how, "ask");
+  assert.equal(offLimits([{ ...row, value: "ih@gmail.example", name: "Ines Halloran" }], { email: INES, name: "Ines Halloran", places: ["Cedar Works"] }).how, "ask");
   assert.equal(offLimits([{ ...row, reason: "Address bounced" }], { email: INES, name: "Ines Halloran", places: ["Cedar Works"] }), null, "a dead address isn't a no");
 });
 test("an old address on the list stops the person at their new one", async t => {

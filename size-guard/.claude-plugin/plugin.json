@@ -1,6 +1,6 @@
 {
   "name": "size-guard",
-  "description": "Fails a change that adds a large file to your git repo",
+  "description": "Checks large files in the selected Git snapshot. Intermediate commits can still contain large files.",
   "author": {
     "name": "Jake Hay"
   },

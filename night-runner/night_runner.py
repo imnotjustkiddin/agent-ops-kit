@@ -4,17 +4,19 @@
     python3 night_runner.py run jobs.yaml --go            # runs the jobs
     python3 night_runner.py reset jobs.yaml JOB           # let a stopped job run again
 
-State and the log go in --state-dir (default: .night-runner next to the jobs file). Jobs run one at a time, in order,
+State and the log go in --state-dir (default: private per-config state). Jobs run one at a time, in order,
 from the jobs file's folder. Exit codes: 0 fine, 1 a job failed or is stopped, 2 bad jobs file, 75 already running.
 """
 import argparse
 import datetime as dt
 import fcntl
+import hashlib
 import json
 import os
 import re
 import signal
 import subprocess
+import tempfile
 import sys
 
 import yaml
@@ -80,9 +82,9 @@ def run_group(cmd, timeout, cwd, out):
 
 
 def save(path, state):
-    with open(path + ".tmp", "w", encoding="utf-8") as f:
+    with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(os.path.abspath(path)), delete=False) as f:
         json.dump(state, f, indent=1)
-    os.replace(path + ".tmp", path)
+    os.replace(f.name, path)
 
 
 def load(path):
@@ -119,15 +121,23 @@ def run(jobs, limit, cwd, state_dir, go):
                 print(f"WOULD RUN {job['name']}: {job['command']}{extra}")
         print("dry run: nothing ran. Add --go to run.")
         return 0
-    os.makedirs(state_dir, exist_ok=True)
-    with open(os.path.join(state_dir, "lock"), "w") as lock:
+    os.makedirs(state_dir, mode=0o700, exist_ok=True)
+    with open(os.path.join(state_dir, "lock"), "a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             print("BUSY: another run holds the lock")
             return BUSY
         state, result = load(state_path), 0
-        with open(os.path.join(state_dir, "runner.log"), "a", encoding="utf-8", buffering=1) as log:
+        logfile = os.path.join(state_dir, "runner.log")
+        if os.path.islink(logfile):
+            raise ValueError("refusing linked log")
+        if os.path.exists(logfile) and os.path.getsize(logfile) >= 5 * 1024 * 1024:
+            os.chmod(logfile, 0o600)
+            os.replace(logfile, logfile + ".1")
+        fd = os.open(logfile, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "a", encoding="utf-8", buffering=1) as log:
             def say(line):
                 print(line)
                 log.write(f"{dt.datetime.now().isoformat(timespec='seconds')} {line}\n")
@@ -155,6 +165,15 @@ def _stop(signum, frame):
     raise SystemExit(128 + signum)
 
 
+def default_state(jobs_file):
+    legacy = os.path.join(os.path.dirname(os.path.abspath(jobs_file)), ".night-runner")
+    if os.path.isdir(legacy):
+        return legacy
+    base = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
+    key = hashlib.sha256(os.path.realpath(jobs_file).encode()).hexdigest()[:20]
+    return os.path.join(base, "agent-ops-kit", "night-runner", key)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["run", "reset"])
@@ -164,7 +183,7 @@ def main(argv=None):
     ap.add_argument("--state-dir")
     a = ap.parse_args(argv)
     cwd = os.path.dirname(os.path.abspath(a.jobs_file))
-    state_dir = os.path.abspath(a.state_dir or os.path.join(cwd, ".night-runner"))
+    state_dir = os.path.abspath(a.state_dir or default_state(a.jobs_file))
     try:
         jobs, limit = load_jobs(a.jobs_file)
     except (OSError, ValueError, yaml.YAMLError) as exc:
@@ -173,8 +192,8 @@ def main(argv=None):
     if a.action == "reset":
         if a.job not in [j["name"] for j in jobs]:
             ap.error("reset needs the name of a job in the file")
-        os.makedirs(state_dir, exist_ok=True)
-        with open(os.path.join(state_dir, "lock"), "w") as lock:
+        os.makedirs(state_dir, mode=0o700, exist_ok=True)
+        with open(os.path.join(state_dir, "lock"), "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)  # waits for a running batch
             path = os.path.join(state_dir, "state.json")
             state = load(path)

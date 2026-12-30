@@ -21,6 +21,7 @@ import argparse
 import csv
 import datetime as dt
 import glob
+import fcntl
 import hashlib
 import io
 import json
@@ -50,6 +51,7 @@ def load(path):
     base = os.path.dirname(os.path.abspath(path))
     c["root"] = os.path.realpath(os.path.join(base, c.get("root", ".")))
     c["dest"] = os.path.realpath(os.path.join(base, c["dest"]))
+    c["owner"] = hashlib.sha256(os.path.realpath(path).encode()).hexdigest()
     c.setdefault("keep", 7)
     if type(c["keep"]) is not int or c["keep"] < 1:
         raise ValueError("`keep` must be 1 or more")
@@ -88,7 +90,7 @@ def names(c):
 
 
 def archives(c):
-    """This tool's own archives, oldest first. Only its exact name shape counts, so pruning never takes another file."""
+    """Candidate names, oldest first. Retention also requires ownership and a matching digest."""
     found = glob.glob(os.path.join(glob.escape(c["dest"]), "backup-*.tar.gz"))
     return sorted(p for p in found if re.fullmatch(r"backup-\d{8}-\d{6}-\d{6}\.tar\.gz", os.path.basename(p)))
 
@@ -100,9 +102,11 @@ def backup(c):
     final = os.path.join(c["dest"], f"backup-{stamp}.tar.gz")
     partial = final + ".partial"
     listing = {}
+    created = False
     try:
         with tempfile.TemporaryDirectory() as tmp:
             with os.fdopen(os.open(partial, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as out:
+                created = True
                 with tarfile.open(fileobj=out, mode="w:gz") as tar:
                     for name in files:
                         src = os.path.join(c["root"], name)
@@ -125,9 +129,9 @@ def backup(c):
                     info = tarfile.TarInfo(MANIFEST)
                     info.size, info.mtime = len(data), int(time.time())
                     tar.addfile(info, io.BytesIO(data))
-        os.replace(partial, final)
+        os.link(partial, final)
     finally:
-        if os.path.exists(partial):
+        if created and os.path.exists(partial):
             os.remove(partial)
     return final, files
 
@@ -140,7 +144,7 @@ def unpack(archive, into):
             if not m.isfile() or not target.startswith(os.path.join(into, "")):
                 raise Failed(f"unsafe entry in archive: {m.name}")
             os.makedirs(os.path.dirname(target), exist_ok=True)
-            with tar.extractfile(m) as i, open(target, "wb") as o:
+            with tar.extractfile(m) as i, open(target, "xb") as o:
                 for block in iter(lambda: i.read(1 << 20), b""):
                     o.write(block)
 
@@ -169,10 +173,12 @@ def verify(archive):
             unpack(archive, tmp)
             with open(os.path.join(tmp, MANIFEST), encoding="utf-8") as f:
                 listing = json.load(f)
-            if not listing:
+            if not isinstance(listing, dict) or not listing:
                 raise Failed("the archive lists no files")
             for name, want in listing.items():
-                path = os.path.join(tmp, name)
+                path = os.path.abspath(os.path.join(tmp, name))
+                if os.path.commonpath([tmp, path]) != tmp or os.path.isabs(name):
+                    raise Failed("unsafe manifest path")
                 if not os.path.isfile(path):
                     raise Failed(f"{name}: missing after restore")
                 if digest(path) != want:
@@ -181,6 +187,30 @@ def verify(archive):
             return len(listing)
     except (tarfile.TarError, EOFError, OSError, ValueError, csv.Error, sqlite3.Error) as exc:
         raise Failed(f"cannot restore: {exc}") from exc
+
+
+def retain(c, newest):
+    """Only prune unchanged archives recorded by this configuration."""
+    record = os.path.join(c["dest"], ".retention-" + c["owner"] + ".json")
+    files = archives(c)
+    if not files or files[-1] != newest:
+        raise Failed("unexpected archive order, no pruning performed")
+    tracked = {}
+    if os.path.exists(record):
+        with open(record, encoding="utf-8") as f:
+            tracked = json.load(f)
+        if not isinstance(tracked, dict):
+            raise Failed("invalid retention record")
+    owned = [p for p in files if p in tracked and not os.path.islink(p) and digest(p) == tracked[p]]
+    owned.append(newest)
+    keep = owned[-c["keep"]:]
+    with tempfile.NamedTemporaryFile("w", dir=c["dest"], delete=False) as f:
+        json.dump({p: digest(p) for p in keep}, f)
+    os.replace(f.name, record)
+    for old in owned[:-c["keep"]]:
+        if old != newest and digest(old) == tracked[old]:
+            os.remove(old)
+            print(f"pruned {os.path.basename(old)}")
 
 
 def main(argv=None):
@@ -196,14 +226,22 @@ def main(argv=None):
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"backup check: {exc}", file=sys.stderr)
         return 2
+    lock = None
     try:
         if a.action == "run":
+            os.makedirs(c["dest"], mode=0o700, exist_ok=True)
+            lock = open(os.path.join(c["dest"], ".backup.lock"), "a")
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if archives(c) and os.path.basename(archives(c)[-1]) > dt.datetime.now().strftime("backup-%Y%m%d-%H%M%S-%f.tar.gz"):
+                raise Failed("future archive found, no pruning performed")
             newest, _ = backup(c)
         else:
             found = archives(c)
             if not found:
                 raise Failed(f"no backup in {c['dest']}")
             newest = found[-1]
+        if a.action == "verify" and os.path.getmtime(newest) > time.time() + 60:
+            raise Failed("backup has a future modification time")
         if a.action == "verify" and c.get("max_age_hours"):
             age = (time.time() - os.path.getmtime(newest)) / 3600
             if age > c["max_age_hours"]:
@@ -212,7 +250,8 @@ def main(argv=None):
             count = verify(newest)
         except Failed:
             if a.action == "run":  # set it aside, so a bad copy never counts toward `keep`
-                os.replace(newest, newest + ".failed")
+                os.link(newest, newest + ".failed")
+                os.unlink(newest)
             raise
         if a.action == "restore":
             into = os.path.abspath(a.into)
@@ -222,15 +261,16 @@ def main(argv=None):
             os.remove(os.path.join(into, MANIFEST))
             print(f"RESTORED {count} file(s) from {os.path.basename(newest)} into {a.into}")
             return 0
-        print(f"PASS {os.path.basename(newest)}: {count} file(s) restored and checked")
         if a.action == "run":
-            for old in archives(c)[:-c["keep"]]:
-                os.remove(old)
-                print(f"pruned {os.path.basename(old)}")
+            retain(c, newest)
+        print(f"PASS {os.path.basename(newest)}: {count} file(s) restored and checked")
         return 0
-    except (Failed, OSError, sqlite3.Error, tarfile.TarError) as exc:
+    except (Failed, ValueError, OSError, sqlite3.Error, tarfile.TarError) as exc:
         print(f"FAIL {exc}")
         return 1
+    finally:
+        if lock:
+            lock.close()
 
 
 if __name__ == "__main__":

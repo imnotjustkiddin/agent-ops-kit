@@ -1,6 +1,6 @@
 {
   "name": "grade-to-a-plus",
-  "description": "Grades work from a score sheet and two graders, and names one next fix",
+  "description": "Example score calculator for two supplied ratings. It cannot establish reviewer independence.",
   "author": {
     "name": "Jake Hay"
   },

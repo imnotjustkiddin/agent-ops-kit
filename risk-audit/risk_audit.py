@@ -59,6 +59,8 @@ def audit(job):
     note = guard.get("note") if isinstance(guard, dict) else None
     if not isinstance(how, str) or how not in GUARDS or not isinstance(note, str) or not note.strip():
         return "FAIL", f"the guard needs `how` ({', '.join(GUARDS)}) and a `note`"
+    if note.strip().lower().strip(".!? ") in {"todo", "tbd", "n/a", "none", "unknown", "pending", "fixme"}:
+        return "FAIL", "describe the actual control instead of a placeholder"
     return "guarded", f"{how}: {note.strip()}"
 
 

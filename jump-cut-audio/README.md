@@ -24,6 +24,8 @@ It needs Python 3.10 or newer and no packages. ffmpeg is optional, for input tha
 
 ## Run it
 
+Choose a new output path. Existing files are refused.
+
 ```console
 $ python3 make_sample.py
 sample.wav

@@ -119,16 +119,23 @@ def check_folder(folder):
     return {p.relative_to(root).as_posix(): page for p, page in parsed.items()}, broken
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def fetch(url):
     """(status, final url, content type, text). Status 0 means no answer."""
     request = urllib.request.Request(quote(url, safe=":/?&=%#+,;@!$'()*[]~-._"), headers={"User-Agent": AGENT})
     try:
-        with urllib.request.urlopen(request, timeout=15) as r:
+        with urllib.request.build_opener(NoRedirect()).open(request, timeout=15) as r:
             kind = r.headers.get_content_type()
-            body = r.read(MAX_BYTES) if kind == "text/html" else b""
+            body = r.read(MAX_BYTES) if kind == "text/html" or urlsplit(url).path == "/robots.txt" else b""
             return r.status, r.geturl(), kind, body.decode(r.headers.get_content_charset() or "utf-8", "replace")
     except urllib.error.HTTPError as error:
-        return error.code, url, "", ""
+        with error:
+            target = error.headers.get("Location")
+            return error.code, urljoin(url, target) if target else url, "", ""
     except (OSError, ValueError, LookupError):
         return 0, url, "", ""
 
@@ -142,6 +149,7 @@ def tidy(url):
 def check_site(start, get=fetch, allowed=lambda url: True, max_pages=100, delay=0.5):
     """Crawl one host from `start`. Returns (pages, broken, urls left unchecked)."""
     host = urlsplit(start).netloc
+    scheme = urlsplit(start).scheme
     start = tidy(start)
     if not urlsplit(start).path:
         start += "/"
@@ -155,6 +163,25 @@ def check_site(start, get=fetch, allowed=lambda url: True, max_pages=100, delay=
             time.sleep(delay)
         done.add(url)
         status, final, kind, text = get(url)
+        if 300 <= status < 400:
+            target = tidy(final)
+            parts = urlsplit(target)
+            if (parts.scheme, parts.netloc) != (scheme, host) or not allowed(target) or target == url:
+                broken[url].append(f"redirect refused {target}")
+                continue
+            alias[url] = target
+            cursor = target
+            for _ in range(len(alias) + 1):
+                if cursor == url:
+                    broken[url].append("redirect loop")
+                    break
+                if cursor not in alias or alias[cursor] == cursor:
+                    break
+                cursor = alias[cursor]
+            if target not in sources:
+                sources[target] = [url]
+                queue.append(target)
+            continue
         if status == 0 or status >= 400:
             for source in sources[url] or [url]:
                 broken[source].append(f"broken link {url} ({status or 'no answer'})")
@@ -169,7 +196,7 @@ def check_site(start, get=fetch, allowed=lambda url: True, max_pages=100, delay=
             target, fragment = urldefrag(urljoin(final, link))
             target = tidy(target)
             parts = urlsplit(target)
-            if parts.scheme not in ("http", "https") or parts.netloc != host:
+            if parts.scheme != scheme or parts.netloc != host:
                 continue
             if fragment and fragment != "top":
                 anchors.append((name, target, unquote(fragment), link))
@@ -186,12 +213,12 @@ def check_site(start, get=fetch, allowed=lambda url: True, max_pages=100, delay=
 
 def robots(start):
     parser = urllib.robotparser.RobotFileParser()
-    status, _, _, _ = fetch(urljoin(start, "/robots.txt"))
+    status, _, _, body = fetch(urljoin(start, "/robots.txt"))
     if status == 200:
         parser.set_url(urljoin(start, "/robots.txt"))
-        parser.read()
+        parser.parse(body.splitlines())
         return lambda url: parser.can_fetch(AGENT, url)
-    return lambda url: True
+    return lambda url: status in (404, 410)
 
 
 def main(argv=None):

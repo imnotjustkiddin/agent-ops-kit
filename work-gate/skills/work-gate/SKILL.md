@@ -12,7 +12,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/work_gate.py" run gates.yaml inbox -- your-comman
 ```
 
 `run` starts the command only when there is work. `check` exits 0 for work, 1 for none and 2 when it could not look.
-Treat 2 as a fault to report, not as "no work". A `command` check runs in a shell, so only use config files you wrote.
+Treat 2 as a fault to report, not as "no work". Executable checks require explicit `--allow-command` and trusted config. They run as argument lists without a shell.
 For cron or CI, copy `work_gate.py` into your project, since the path above exists only on this machine.
 
 More detail: `${CLAUDE_PLUGIN_ROOT}/README.md`.

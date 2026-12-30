@@ -21,6 +21,8 @@ import glob
 import json
 import os
 import subprocess
+import tempfile
+import shlex
 import sys
 
 import yaml
@@ -42,6 +44,8 @@ def load(config, name):
         if not isinstance(c, dict) or len(c) != 1 or next(iter(c)) not in KINDS:
             raise ValueError(f"{name}: each check is one of {', '.join(KINDS)}")
         kind, value = next(iter(c.items()))
+        if kind == "command" and isinstance(value, list) and value and all(isinstance(v, str) for v in value):
+            continue
         if kind in ("new_files", "new_lines", "command") and not (isinstance(value, str) and value):
             raise ValueError(f"{name}: {kind} needs text")
         if kind == "weekdays" and not (isinstance(value, list) and value and set(value) <= set(DAYS)):
@@ -85,7 +89,7 @@ def look(checks, root, seen, today):
                     reasons.append(f"{count - before} new line(s) in {p}")
             now[key] = state
         elif kind == "command":
-            r = subprocess.run(value, shell=True, cwd=root, capture_output=True, text=True, timeout=60)
+            r = subprocess.run(shlex.split(value) if isinstance(value, str) else value, cwd=root, capture_output=True, text=True, timeout=60)
             if r.returncode != 0:
                 raise RuntimeError(f"command exited {r.returncode}: {value}")
             if r.stdout.strip():
@@ -107,9 +111,9 @@ def read_state(path):
 def save_state(path, name, now):
     state = read_state(path)
     state[name] = now
-    with open(path + ".tmp", "w", encoding="utf-8") as f:
+    with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(os.path.abspath(path)), delete=False) as f:
         json.dump(state, f)
-    os.replace(path + ".tmp", path)
+    os.replace(f.name, path)
 
 
 def main(argv=None):
@@ -122,6 +126,7 @@ def main(argv=None):
     ap.add_argument("action", choices=("check", "run", "mark"))
     ap.add_argument("config")
     ap.add_argument("gate")
+    ap.add_argument("--allow-command", action="store_true", help="allow trusted executable checks")
     ap.add_argument("--state", help="memory file (default: CONFIG.state.json)")
     ap.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today())
     a = ap.parse_args(argv)
@@ -130,6 +135,8 @@ def main(argv=None):
     state_path = a.state or a.config + ".state.json"
     try:
         checks = load(a.config, a.gate)
+        if any("command" in check for check in checks) and not a.allow_command:
+            raise ValueError("executable checks require --allow-command")
         root = os.path.dirname(os.path.abspath(a.config))
         reasons, now = look(checks, root, read_state(state_path).get(a.gate, {}), a.today)
         if a.action == "mark":

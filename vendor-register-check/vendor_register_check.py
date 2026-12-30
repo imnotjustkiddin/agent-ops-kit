@@ -56,6 +56,10 @@ def read_source(kind, path):
         found = [m.group(1) for m in map(ENV_LINE.match, text.splitlines()) if m]
     else:
         found = ACTION_REF.findall(text)
+        literal = re.compile(r"""\bsecrets\s*\[\s*['"]([A-Za-z_]\w*)['"]\s*\]""", re.I)
+        found.extend(literal.findall(text))
+        if re.search(r"\bsecrets\s*\[", literal.sub("", text), re.I):
+            raise ValueError(f"{path}: dynamic secrets reference needs human review")
     return [t for t in map(tool_from_variable, found) if t and t != "github"]  # GITHUB_TOKEN is built in
 
 

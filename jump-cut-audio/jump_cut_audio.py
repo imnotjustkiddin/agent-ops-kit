@@ -22,13 +22,20 @@ TOL = 0.02     # transcript word times are not finer than this
 FADE_S = 0.03  # short fade for a join with no silence to borrow, and for the two ends
 
 
+def valid_span(row):
+    return (isinstance(row, dict) and all(type(row.get(k)) in (int, float) and math.isfinite(row[k])
+                                         for k in ("start", "end")) and 0 <= row["start"] < row["end"])
+
+
 def load_ranges(path):
     with open(path, encoding="utf-8") as f:
         ranges = json.load(f)
+    if isinstance(ranges, dict):
+        ranges = ranges.get("cuts")
     if not isinstance(ranges, list) or not ranges:
         raise ValueError("cuts must be a list of parts to keep")
     for i, r in enumerate(ranges):
-        if not (0 <= float(r["start"]) < float(r["end"])):
+        if not valid_span(r):
             raise ValueError(f"part {i}: start must be 0 or more and before end")
     return ranges
 
@@ -36,7 +43,11 @@ def load_ranges(path):
 def load_words(path):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    return data.get("words", []) if isinstance(data, dict) else data
+    words = data.get("words") if isinstance(data, dict) else data
+    if not isinstance(words, list) or not words or not all(valid_span(w) and isinstance(w.get("text", w.get("word")), str)
+                                                          for w in words):
+        raise ValueError("expected timed words with text or word fields")
+    return [{**w, "text": w.get("text", w.get("word"))} for w in words]
 
 
 def check_clipped(ranges, words):
@@ -119,7 +130,7 @@ def write_wav(path, samples, rate, channels):
     if sys.byteorder == "big":
         samples = array.array("h", samples)
         samples.byteswap()
-    with wave.open(path, "wb") as w:
+    with open(path, "xb") as file, wave.open(file, "wb") as w:
         w.setnchannels(channels)
         w.setsampwidth(2)
         w.setframerate(rate)

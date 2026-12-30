@@ -1,6 +1,6 @@
 {
   "name": "writing-check",
-  "description": "Finds signs of machine writing and checks that a rewrite kept the facts",
+  "description": "Compares names, links, numbers and quotes. A human must check meaning.",
   "author": {
     "name": "Jake Hay"
   },

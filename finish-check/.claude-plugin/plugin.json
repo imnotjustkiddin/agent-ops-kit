@@ -1,6 +1,6 @@
 {
   "name": "finish-check",
-  "description": "Hook that keeps a session going while your tests fail",
+  "description": "Requests up to two retries by default. A session can still finish with failing tests.",
   "author": {
     "name": "Jake Hay"
   },

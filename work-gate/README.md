@@ -22,15 +22,17 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
+A configured command is executable code. Supply `--allow-command` only after reviewing it, including for `check` and `mark`. Prefer an argument list such as `[cat, inbox.txt]`. Here the command must exit 0 and print output to signal work. No shell expansion occurs.
+
 Gates live in a YAML file. See `gates.example.yaml`.
 
 ```console
-$ python3 work_gate.py run gates.example.yaml inbox --today 2026-03-03 -- echo "model would run now"
+$ demo=$(mktemp -d)
+$ python3 work_gate.py run gates.example.yaml inbox --state "$demo/state.json" --today 2026-03-03 -- echo "model would run now"
 WORK inbox: 1 new or changed file(s): sample/drop/note.txt; 2 new line(s) in sample/leads.csv
 model would run now
-$ python3 work_gate.py run gates.example.yaml inbox --today 2026-03-03 -- echo "model would run now"
+$ python3 work_gate.py run gates.example.yaml inbox --state "$demo/state.json" --today 2026-03-03 -- echo "model would run now"
 SKIP inbox: nothing to do
-$ rm gates.example.yaml.state.json
 ```
 
 `--today` is only there so the example reads the same on any day. In real use, leave it off:

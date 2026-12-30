@@ -8,10 +8,10 @@ description: "Writes chapter marks into an MP3 without re-encoding it. Use when 
 It needs Python 3.10 or newer and no packages.
 
 ```sh
-python3 "${CLAUDE_PLUGIN_ROOT}/mp3_chapters.py" write episode.mp3 chapters.json
-python3 "${CLAUDE_PLUGIN_ROOT}/mp3_chapters.py" show episode.mp3
+python3 "${CLAUDE_PLUGIN_ROOT}/mp3_chapters.py" write episode.mp3 chapters.json --out tagged.mp3
+python3 "${CLAUDE_PLUGIN_ROOT}/mp3_chapters.py" show tagged.mp3
 ```
 
-The file is changed in place. Keep a copy if it is the only one. Chapter times must come from the real episode; do not guess them.
+Use a new output filename. Omitting --out changes the original. Chapter times must come from the real episode; do not guess them.
 
 More detail: `${CLAUDE_PLUGIN_ROOT}/README.md`.

@@ -10,7 +10,9 @@ Open [PRACTICE.md](PRACTICE.md) for a worked example and a fresh test. You can d
 
 ## Get it running
 
-To see it work, you need Claude or ChatGPT on a paid plan and nothing else. You don't type any commands. Your AI does that part.
+**Local demo.** From a fresh copy of this folder, use Node 20.11 or newer and run `node --test`, then `node run.mjs demo`. The sample needs no paid account. Keep personal files separate from generated output. If a reset refuses changed files, keep that folder and use a fresh copy.
+
+**Optional guided walkthrough.** With a desktop assistant that can work in a folder, follow these steps.
 
 1. **Download the folder.** You'll have one folder. Put it somewhere you'll find again.
 2. **Add the folder to your AI.** In Claude, use Cowork or Claude Code in the desktop app. In ChatGPT, use its agentic work mode or Codex in the desktop app. An ordinary chat can't work on a folder. The help pages for [Claude](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) and [ChatGPT](https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt) show where these are.

@@ -68,7 +68,17 @@ def last_change(doc, root):
             return None, "no commit found for it"
         return dt.date.fromisoformat(r.stdout.strip()), None
     with open(path, encoding="utf-8", errors="replace") as f:
-        found = REVIEWED.findall(f.read())
+        found = []
+        fence = None
+        for line in f:
+            marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+            if marker:
+                if fence is None:
+                    fence = marker[1]
+                elif marker[1].startswith(fence):
+                    fence = None
+            elif not fence and not line.startswith(("    ", "\t", ">")):
+                found.extend(REVIEWED.findall(line))
     days = []
     for text in found:
         try:

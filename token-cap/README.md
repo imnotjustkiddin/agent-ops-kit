@@ -1,6 +1,6 @@
 # token-cap
 
-A Claude Code hook that stops a session once it passes a token limit you set.
+A Claude Code hook that checks estimated usage at prompt and tool boundaries.
 
 **It is a backstop against honest runaways. It is not a security wall or an exact budget.**
 

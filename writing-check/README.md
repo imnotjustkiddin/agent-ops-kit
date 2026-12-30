@@ -24,6 +24,8 @@ It needs Python 3.10 or newer and no packages.
 
 ## Run it
 
+Use `compare ORIGINAL REWRITE --strict` to fail on warnings such as changed negation. Read both texts before relying on meaning.
+
 ```console
 $ python3 writing_check.py check sample_draft.md
 FAIL sample_draft.md:1 ai-words: "testament, showcasing, vibrant, robust" (cluster of AI vocabulary: use plain words or a real detail)

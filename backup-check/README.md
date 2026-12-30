@@ -22,14 +22,16 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
-See `backup.example.yaml` and `sample/`.
+Retention records live in the destination and are keyed by configuration path. Keep them with the archives. Old untracked or altered archives are left alone. A future archive name stops pruning. Use a dedicated private destination.
+
+Copy `backup.example.yaml` and `sample/` into a temporary directory before running. The following commands use the copy.
 
 ```console
-$ python3 backup_check.py run backup.example.yaml
+$ demo=$(mktemp -d) && cp -R backup.example.yaml sample "$demo/"
+$ python3 backup_check.py run "$demo/backup.example.yaml"
 PASS backup-20261229-183510-308235.tar.gz: 2 file(s) restored and checked
-$ python3 backup_check.py restore backup.example.yaml restored
-RESTORED 2 file(s) from backup-20261229-183510-308235.tar.gz into restored
-$ rm -rf backups restored
+$ python3 backup_check.py restore "$demo/backup.example.yaml" "$demo/restored"
+RESTORED 2 file(s) from backup-20261229-183510-308235.tar.gz into /temporary/path/restored
 ```
 
 A pattern that matches nothing fails the run. `max_age_hours` makes `verify` fail when the newest archive is old, so run `verify` from a second schedule to notice that backups stopped.
@@ -39,7 +41,7 @@ A pattern that matches nothing fails the run. `max_age_hours` makes `verify` fai
 - Losing the machine. Copy `dest` somewhere else yourself; this tool only writes a local folder.
 - Data that was already wrong when it was backed up.
 - A file you did not list. `*` and `**` skip names that start with a dot, such as `.env`, so list those by name.
-- Two configs that share one `dest`. Each would prune the other's archives, so give each its own folder.
+- Two configurations can still select each other’s newest archive for verification. Use one destination per configuration.
 - Tampering. The checksums live inside the archive, so they catch damage, not an attacker.
 - Database servers such as Postgres. Dump them to a file first, then list the dump.
 - A set of files that must agree with each other, if they change during the run.

@@ -24,6 +24,8 @@ It needs Python 3.10 or newer and no packages. `--png` also needs Google Chrome 
 
 ## Run it
 
+Choose a new output path. Existing files are refused.
+
 ```console
 $ python3 carousel_slides.py lint sample_spec.json
 PASS

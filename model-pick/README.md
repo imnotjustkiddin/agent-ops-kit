@@ -10,7 +10,7 @@ Every agent defaulted to the biggest model. When a call doesn't name one, a suba
 
 A hook checks each subagent call before it runs. With no `model` set, the call is blocked and the agent is told how to choose: small for lookups, mid for code, largest for hard judgment calls. It then sends the call again with a model.
 
-The hook doesn't judge the choice. It only makes sure there was one.
+The hook rejects missing values, non-strings, blanks and `inherit`. It does not validate a model against your account.
 
 ## Run it
 

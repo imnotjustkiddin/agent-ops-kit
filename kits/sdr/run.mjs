@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput, trackOutput } from "./output-safety.mjs";
 // The one file you run. Type: node run.mjs help
 import fs from "node:fs";
 import path from "node:path";
@@ -141,7 +142,7 @@ try {
     async reset() { const { nos, wrote, practice } = before(); clear(outDir); Keep.closeHeard(root, outDir); console.log(`Output cleared.${nos ? ` The do-not-contact list stays, with ${nos} row${nos === 1 ? "" : "s"}.` : ""}${wrote && !practice ? ` The kit no longer remembers the ${wrote} messages it wrote, so take those people out of your list if they've had enough.` : ""}`); },
     async demo() {
       const was = before(); if (was.wrote && !was.practice) throw new InputError("There's a run of yours in output/, and the demo would clear it. Use reset first if you're done with it.");
-      clear(outDir); const play = (date, override) => start(date, override, true);
+      clear(outDir, true); const play = (date, override) => start(date, override, true);
       const { demo } = await import("./src/demo.mjs");
       const ok = await demo({ start: play, out: outDir, log: t => console.log(t), show: { voice: showVoice, research: showResearch, study: showStudy, posts: showPosts, prepare: showPrepare, send: showSend, touches: showTouches, replies: showReplies, draft: showDraft, learned: showLearned, reconcile: showReconcile, report: showReport, door: showDoor, parts: showParts } });
       if (!ok) process.exitCode = 1;
@@ -150,18 +151,22 @@ try {
   };
   if (v.help) commands.help();
   else if (!Object.hasOwn(commands, command)) throw new InputError(`There is no command called "${command}". Type: node run.mjs help`);
-  else { if (command !== "help") { const one = takeLock(outDir), all = command === "demo" ? null : takeLock(Keep.homeOf(root)); release = () => { one(); all?.(); }; } await commands[command](); }
+  else { if (command !== "help") { const one = takeLock(outDir), all = command === "demo" ? null : takeLock(Keep.homeOf(root)); release = () => { one(); all?.(); }; } const track = !["demo", "reset", "help"].includes(command);
+    const remember = track && trackOutput(outDir, managed);
+    await commands[command]();
+    if (remember) remember(); }
 } catch (e) {
   if (e instanceof InputError || String(e.code).startsWith("ERR_PARSE_ARGS")) { console.error(`\nStopped: ${e.message}`); process.exitCode = 2; }
   else { console.error("\nStopped by a problem in the code:\n", e); process.exitCode = 3; }
 } finally { release(); }
 
-// Clears only the files this kit makes, so a wrong --out folder can't cost you anything else. no-list.csv and no-questions.csv aren't here on purpose. Who said no outlives every run.
-function clear(dir) {
+// Do not touch opt-outs, lock files or unrelated documents.
+function clear(dir, record = false) {
+  resetOutput(dir, { include: managed, record });
+}
+function managed(rel) {
   const mine = /^((state|crm|queue|calendar|linkedin-tasks|learned)\.json|practice-(no-list|questions)\.csv|(review|report)\.md|(index|yeses|board|desk|desk-19-january|board-20-january|review|ladder|journey|learned|cases|parts|(recap|prep)-C\d+)\.html)$/;
-  if (!fs.existsSync(dir)) return;
-  for (const f of fs.readdirSync(dir)) if (mine.test(f)) fs.rmSync(path.join(dir, f));
-  for (const [d, end] of [["outbox", ".txt"], ["outbox-replies", ".txt"], ["posts", ".html"]]) { const box = path.join(dir, d); if (fs.existsSync(box)) for (const f of fs.readdirSync(box)) if (f.endsWith(end)) fs.rmSync(path.join(box, f)); }
+  return mine.test(rel) || /^(outbox|outbox-replies|posts)(\/|$)/.test(rel);
 }
 function showDoor(items) { if (!items.length) return console.log("Nobody has written to us first."); table([["WHO", "ROUTE", "DUE", "OWNER", "STATE"], ...items.map(i => [i.name, i.route + (i.also.length ? ", sent twice" : ""), `${i.late ? "LATE, " : ""}${i.due.replace("T", " ")}`, i.owner, i.done ? "answered" : i.needs || "Draft is ready. A person sends it."])]); }
 function showParts(t) {

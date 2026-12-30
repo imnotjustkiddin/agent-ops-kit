@@ -3,7 +3,7 @@
 
     python3 tamper_guard.py [--repo .] [--base origin/main] [--protect GLOB]
 
-Compares the files on disk with where your branch left --base. Exit 0 pass, 1 fail, 2 could not run.
+Use --staged before committing or --committed --base REF in CI. Exit 0 pass, 1 fail, 2 could not run.
 """
 import argparse
 import ast
@@ -32,8 +32,8 @@ def live(text, mark):
     return re.sub(rf"^[ \t]*{mark}.*$", "", text or "", flags=re.M)
 
 
-def git(repo, *args):
-    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+def git(repo, *args, input_bytes=None):
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, input=input_bytes)
     if r.returncode:
         raise Problem(r.stderr.decode(errors="replace").strip())
     return r.stdout.decode(errors="replace")
@@ -143,17 +143,28 @@ def compare(changes, protect=()):
     return fails
 
 
-def changes(repo, base):
+def changes(repo, base, snapshot=None):
     root = Path(git(repo, "rev-parse", "--show-toplevel").strip())
-    fork = git(root, "merge-base", base, "HEAD").strip()
-    changed = git(root, "diff", "--name-only", "--no-renames", "-z", fork).split("\0")
-    changed += git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+    tree = git(root, "write-tree").strip() if snapshot == "index" else snapshot
+    if tree and base == "HEAD" and subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "-q", "HEAD"],
+                                                   capture_output=True).returncode:
+        fork = git(root, "hash-object", "-t", "tree", "--stdin", input_bytes=b"").strip()
+    else:
+        fork = git(root, "merge-base", base, "HEAD").strip()
+    changed = git(root, "diff", "--name-only", "--no-renames", "-z", fork, *([tree] if tree else [])).split("\0")
+    if tree:
+        present = set(git(root, "ls-tree", "-r", "--name-only", "-z", tree).split("\0"))
+    else:
+        changed += git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
     existed = set(git(root, "ls-tree", "-r", "--name-only", "-z", fork).split("\0"))
     out = []
     for path in sorted(set(filter(None, changed))):
         old = git(root, "show", f"{fork}:{path}") if path in existed else None
         file = root / path
-        new = file.read_text(encoding="utf-8", errors="replace") if file.is_file() else None
+        if tree:
+            new = git(root, "cat-file", "blob", f"{tree}:{path}") if path in present else None
+        else:
+            new = file.read_text(encoding="utf-8", errors="replace") if file.is_file() and not file.is_symlink() else None
         out.append((path, old, new))
     return out
 
@@ -163,9 +174,15 @@ def main(argv=None):
     ap.add_argument("--repo", default=".")
     ap.add_argument("--base", default="HEAD", help="branch or commit to compare with (default HEAD: uncommitted work)")
     ap.add_argument("--protect", action="append", default=[], help="glob of check files that must not change")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--staged", action="store_true")
+    mode.add_argument("--committed", action="store_true")
     args = ap.parse_args(argv)
     try:
-        found = changes(args.repo, args.base)
+        if args.committed and args.base == "HEAD":
+            raise Problem("--committed needs --base REF other than HEAD")
+        staged = args.staged or (args.base == "HEAD" and git(args.repo, "diff", "--cached", "--name-only"))
+        found = changes(args.repo, args.base, "index" if staged else "HEAD" if args.committed else None)
     except (Problem, OSError) as error:
         print(f"tamper guard: cannot run: {error}", file=sys.stderr)
         return 2

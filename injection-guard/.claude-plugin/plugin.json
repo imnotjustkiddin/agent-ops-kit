@@ -1,6 +1,6 @@
 {
   "name": "injection-guard",
-  "description": "Hook that blocks a send to an address or link that came from fetched text",
+  "description": "Checks configured sends against recorded external text. A missing recipient match does not prove consent.",
   "author": {
     "name": "Jake Hay"
   },

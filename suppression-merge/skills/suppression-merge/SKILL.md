@@ -13,7 +13,7 @@ Ask for a CSV export of the opted-out people from each tool, plus the last merge
 python3 "${CLAUDE_PLUGIN_ROOT}/suppression_merge.py" one.csv two.csv --out optout.csv
 ```
 
-Every row is treated as an opt-out, so do not pass a full contact list. Show the user each `NOT READ` line: it may be a real opt-out. Exit 2 means nothing was written.
+Every row is treated as an opt-out, so do not pass a full contact list. Show the user each `NOT READ` line: it may be a real opt-out. Only exit 0 permits import. On any error preserve the previous list.
 Never remove an entry from the list.
 
 More detail: `${CLAUDE_PLUGIN_ROOT}/README.md`.

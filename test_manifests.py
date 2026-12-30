@@ -55,9 +55,9 @@ class Manifests(unittest.TestCase):
                     self.assertTrue(os.path.isfile(os.path.join(ROOT, name, path)), path)
 
     def test_readme_lists_every_tool_once_and_the_ones_that_need_pyyaml(self):
-        readme = read("README.md")
+        readme = read("README.md") + "\n" + read("CATALOG.md")
         self.assertEqual(sorted(re.findall(r"^\| \[([\w-]+)\]\(\1/\) \|", readme, re.M)), TOOLS)
-        self.assertIn(f"There are {len(TOOLS)}.", readme)
+        self.assertIn(f"There are {len(TOOLS)} tools.", readme)
         listed = re.search(r"PyYAML for these tools only: (.*?)\. ", readme)[1]
         needs = [t for t in TOOLS if any(re.search(r"^import yaml", read(t, f), re.M)
                                          for f in os.listdir(os.path.join(ROOT, t)) if f.endswith(".py"))]

@@ -1,6 +1,6 @@
 # finish-check
 
-A Claude Code hook that keeps a session going while your tests fail.
+A Claude Code hook that requests up to two retries by default when tests fail.
 
 **It catches honest mistakes. It is not a security wall.**
 
@@ -10,16 +10,16 @@ An agent says the work is done. Nobody ran the tests, or they failed.
 
 ## How it works
 
-You set a test command. When the agent tries to stop, the hook runs it in your project folder. If it fails, the agent is sent back with the last lines of output.
+You set a test command. When the agent tries to stop, the hook runs it in your project folder. If it fails, the hook reports a status summary. Set `FINISH_CHECK_SHOW_OUTPUT=1` only for trusted, sanitized output. Diagnostics may contain private values or instructions.
 
 It will not loop forever. After 2 failed tries for one prompt, it lets the session stop and shows you a warning.
 
 ## Set your test command
 
-Without this the hook does nothing. Add it to your project's `.claude/settings.json`:
+Choose the real test directory for your project and confirm it discovers tests. For this repository use `python3 run_tests.py`. Pytest is optional and must be installed separately. Without a command the hook does nothing. Add it to your project's `.claude/settings.json`:
 
 ```json
-{"env": {"FINISH_CHECK_COMMAND": "python3 -m pytest -q"}}
+{"env": {"FINISH_CHECK_COMMAND": "python3 -m unittest discover -s tests"}}
 ```
 
 | Setting | Meaning | Default |

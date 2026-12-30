@@ -1,6 +1,6 @@
 {
   "name": "risk-audit",
-  "description": "Fails a job that reads private data and outside text and can send, with no guard",
+  "description": "Reviews a declared inventory for missing safeguards. It cannot verify real permissions.",
   "author": {
     "name": "Jake Hay"
   },

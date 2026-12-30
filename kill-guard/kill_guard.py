@@ -201,7 +201,7 @@ def reason(command, depth=0):
         if name == "kill":
             if xargs:
                 return "`xargs kill` kills a list of processes you have not looked at"
-            if any(t == "0" or re.fullmatch(r"-\d+", t) for t in _kill_targets(args)):
+            if any(re.fullmatch(r"[+-]?\d+", t) and int(t) <= 0 for t in _kill_targets(args)):
                 return "`kill 0`, `kill -1` and negative numbers signal a whole group or every process"
             if any(_looks_up(t, 0) for t in inner):
                 return "`kill $(pgrep ...)` and the like kill every match of a search"

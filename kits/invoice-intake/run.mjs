@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput } from "./output-safety.mjs";
 // The whole system, start to finish, on made-up data. Type: node run.mjs demo
 // It copies the samples into output/ and works there, so the samples stay as they are.
 import fs from "node:fs";
@@ -15,7 +16,7 @@ The two desks can also be run alone:
 
 const MARK = "made-by-the-demo.txt";   // it only ever clears a folder that has this in it
 function demo(root) {
-  fs.rmSync(root, { recursive: true, force: true });
+  resetOutput(root);
   fs.mkdirSync(root, { recursive: true }); fs.writeFileSync(path.join(root, MARK), "The demo made this folder, and clears it each time it runs.\n");
   const mail = path.join(root, "mail"), money = path.join(root, "money"), out = path.join(root, "mail-out");
   fs.mkdirSync(path.join(mail, "attachments"), { recursive: true });
@@ -87,6 +88,6 @@ try {
   if (command === "demo") {
     if (where && fs.existsSync(root) && !fs.existsSync(path.join(root, MARK)) && fs.readdirSync(root).length) throw new Error(`${root} has other files in it. Choose an empty folder.`);
     demo(root);
-  } else if (command === "reset") { fs.rmSync(path.join(HERE, "output"), { recursive: true, force: true }); console.log("Cleared output/."); }
+  } else if (command === "reset") { resetOutput(path.join(HERE, "output"), { record: false }); console.log("Cleared output/."); }
   else { console.log(HELP); process.exitCode = command && command !== "help" ? 2 : 0; }
 } catch (e) { console.error(e.message); process.exitCode = 2; }

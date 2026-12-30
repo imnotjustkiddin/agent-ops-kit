@@ -32,23 +32,24 @@ It needs Python 3.10 or newer and no packages. It also needs git.
 
 ## Run it
 
+Use `--staged` for pre-commit and `--committed --base origin/main` with full history in CI. Without a base, staged changes select the index automatically. With no staged changes the local default checks disk.
+
 This is a throwaway repo where the sample test was committed, then replaced with the weaker sample:
 
 ```console
-$ git init -q demo
-$ cp sample_before.py demo/test_cart.py
-$ git -C demo add . && git -C demo commit -qm "add tests"
-$ cp sample_after.py demo/test_cart.py
-$ python3 tamper_guard.py --repo demo
+$ demo=$(mktemp -d) && git init -q "$demo"
+$ cp sample_before.py "$demo"/test_cart.py
+$ git -C "$demo" add test_cart.py && git -C "$demo" -c user.name=Example -c user.email=test@example.invalid commit -qm "add tests"
+$ cp sample_after.py "$demo"/test_cart.py
+$ python3 tamper_guard.py --repo "$demo"
 FAIL test_cart.py: 2 new skip, only or expected-failure marker(s)
 FAIL test removed or renamed: Cart.test_negative_price_is_refused
 FAIL test Cart.test_total: assertions went from 2 to 0
 FAIL assertions in changed test files went from 3 to 0
 tamper guard: 1 changed file(s), 4 problem(s)
-$ rm -rf demo
 ```
 
-With no `--base` it checks uncommitted work. On a branch or in CI, use `--base origin/main` and fetch the full history. It exits 0 on a pass, 1 on a fail and 2 when it can't run.
+It exits 0 on a pass, 1 on a fail and 2 when it can't run.
 
 ## What it does not catch
 

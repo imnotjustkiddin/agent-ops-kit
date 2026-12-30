@@ -19,6 +19,8 @@ import os
 import re
 import signal
 import subprocess
+import fcntl
+import tempfile
 import sys
 
 import yaml
@@ -125,10 +127,9 @@ def load_state(path):
 
 def save_state(path, state):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    tmp = f"{path}.{os.getpid()}.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
+    with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(path) or ".", delete=False) as f:
         json.dump(state, f, indent=1)
-    os.replace(tmp, path)
+    os.replace(f.name, path)
 
 
 def run_command(cmd, timeout=None):
@@ -150,6 +151,17 @@ def run_command(cmd, timeout=None):
 def cmd_run(a):
     cfg = load_config(a.config)
     path = state_path(a.state_dir, a.job)
+    os.makedirs(a.state_dir, mode=0o700, exist_ok=True)
+    with open(path + ".lock", "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"HOLD {a.job}: another run is active")
+            return HELD
+        return run_locked(a, cfg, path)
+
+
+def run_locked(a, cfg, path):
     state = load_state(path)
     decision, reason = gate(state, dt.datetime.now(dt.timezone.utc), cfg, a.force)
     if decision == "hold":

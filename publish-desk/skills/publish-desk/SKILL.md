@@ -14,7 +14,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/publish_desk.py" queue.json --config desk.yaml --
 python3 "${CLAUDE_PLUGIN_ROOT}/publish_desk.py" queue.json --config desk.yaml --outbox outbox.jsonl --go   # write the outbox
 ```
 
-Show the dry run first. Fix refused posts in the queue; do not edit the outbox to get around a refusal. It sends nothing itself.
+Before any handoff, verify media paths stay under the queue folder and the sender checks media_sha256. Show the dry run first. Fix refused posts in the queue; do not edit the outbox to get around a refusal. It sends nothing itself.
 To pause, set `paused: true` or create `outbox.jsonl.pause`.
 
 More detail: `${CLAUDE_PLUGIN_ROOT}/README.md`.

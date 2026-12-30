@@ -22,7 +22,7 @@ For older versions, see the [main README](../README.md). It needs Python 3.10 or
 
 ## Run it
 
-The file is `crm.db` in the folder you run from. Change it with `--db PATH` (before the command) or `POCKET_CRM_DB`.
+New databases live under `$XDG_DATA_HOME/agent-ops-kit/pocket-crm/` (default base `~/.local/share`), keyed by working directory. Existing local `crm.db` files remain in use. Change it with `--db PATH` (before the command) or `POCKET_CRM_DB`.
 
 ```console
 $ python3 pocket_crm.py import sample_people.csv
@@ -42,7 +42,7 @@ next: 2026-03-06 Send the new quote
 
 Other commands: `add`, `company` (set a domain), `companies`, `next` (set or `--clear`), `list`.
 
-`import` takes a header with `name` and any of `email`, `company`, `next_step`, `next_date`. It updates by email, or by name when there is no email. Blank cells keep what is stored. `export FILE` writes people; add `--what touches` for the history. It writes over a file that is already there. Cells that a spreadsheet could run as a formula get a leading quote, which `import` removes.
+`import` takes a header with `name` and any of `email`, `company`, `next_step`, `next_date`. It updates by email, or by name when there is no email. Blank cells keep what is stored. `export FILE` writes people; add `--what touches` for the history. Export requires a new file. Cells that a spreadsheet could run as a formula get a leading quote, which `import` removes.
 
 ## What it does not catch
 

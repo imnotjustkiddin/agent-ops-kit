@@ -74,6 +74,10 @@ def main(argv=None):
             data = json.load(f)
         with open(a.words, encoding="utf-8") as f:
             words = json.load(f)
+        if isinstance(words, dict):
+            words = words.get("words")
+        if isinstance(words, list):
+            words = [{**w, "word": w.get("word", w.get("text"))} if isinstance(w, dict) else w for w in words]
         cuts = data.get("cuts") if isinstance(data, dict) else data
         problems = check(cuts, words, a.min_length, a.max_silence, a.tolerance)
     except (OSError, ValueError) as exc:

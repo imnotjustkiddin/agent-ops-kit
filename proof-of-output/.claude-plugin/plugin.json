@@ -1,6 +1,6 @@
 {
   "name": "proof-of-output",
-  "description": "Checks that a scheduled job really made something",
+  "description": "Checks file freshness, size and common placeholder text. It cannot establish who wrote a file.",
   "author": {
     "name": "Jake Hay"
   },

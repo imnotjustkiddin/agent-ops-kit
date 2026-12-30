@@ -22,6 +22,8 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
+Files dated more than 60 seconds ahead of the local clock fail. For per-run evidence, include a unique run ID in the expected filename.
+
 One entry per job. See `examples/jobs.yaml`. The `touch` lines give the sample files the dates the example needs.
 
 ```console

@@ -31,6 +31,8 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
+Use YAML booleans without quotes. The first-body check covers HTTP(S), www and domain-like text. It can flag filenames. Invalid config exits 2.
+
 ```console
 $ python3 presend_gate.py sample_sequence.json --config gate.example.yaml
 PASS

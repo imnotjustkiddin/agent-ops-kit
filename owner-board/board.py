@@ -172,7 +172,7 @@ def main(argv=None):
         if os.path.realpath(a.out) in inputs:
             raise ValueError("--out is one of the input files")
         page, need = build(a.folder, now.astimezone(dt.timezone.utc))
-        with open(a.out, "w", encoding="utf-8") as f:
+        with os.fdopen(os.open(a.out, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w", encoding="utf-8") as f:
             f.write(page)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)

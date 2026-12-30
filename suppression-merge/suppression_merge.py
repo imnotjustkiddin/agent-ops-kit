@@ -3,10 +3,11 @@
     python3 suppression_merge.py export1.csv export2.csv ... --out optout.csv
 
 Every row in every file is treated as an opt-out. Exit 0 when all rows were read, 1 when some row could not be
-read (the list is still written, without it), 2 when a file could not be used (nothing is written).
+read (output stays unchanged unless --allow-partial is used), 2 when a file could not be used (nothing is written).
 """
 import argparse
 import csv
+import tempfile
 import os
 import re
 import sys
@@ -59,21 +60,43 @@ def merge(files, column=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
+    ap.add_argument("--replace", action="store_true", help="replace output after complete validation")
+    ap.add_argument("--allow-partial", action="store_true", help="write valid rows to a NEW file only")
     ap.add_argument("--out", required=True)
     ap.add_argument("--column", help="header of the address column, or 'none' for a plain list")
     a = ap.parse_args(argv)
     try:
         found, bad = merge(a.files, a.column)
-        with open(a.out, "w", newline="", encoding="utf-8") as f:
+        for line in bad:
+            print("NOT READ " + line)
+        if bad and not a.allow_partial:
+            print(f"{len(bad)} unread row(s), output unchanged")
+            return 1
+        if any(os.path.realpath(path) == os.path.realpath(a.out) for path in a.files):
+            raise ValueError("output cannot be an input")
+        if os.path.lexists(a.out) and not a.replace:
+            raise ValueError("choose a new file or use --replace for complete results")
+        if not found:
+            raise ValueError("no valid opt-outs, output unchanged")
+        tmp = tempfile.NamedTemporaryFile("w", newline="", encoding="utf-8", delete=False,
+                                          dir=os.path.dirname(os.path.abspath(a.out)))
+        with tmp as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["value", "type", "sources"])
             for (kind, value), sources in sorted(found.items()):
                 w.writerow([value, kind, ";".join(sorted(sources))])
+            f.flush()
+            os.fsync(f.fileno())
+        if bad or not a.replace:
+            os.link(tmp.name, a.out)
+        else:
+            os.replace(tmp.name, a.out)
     except (ValueError, OSError, csv.Error) as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 2
-    for line in bad:
-        print("NOT READ " + line)
+    finally:
+        if "tmp" in locals() and os.path.exists(tmp.name):
+            os.unlink(tmp.name)
     print(f"{len(found)} opt-outs written to {a.out}" + (f", {len(bad)} row(s) not read" if bad else ""))
     return 1 if bad else 0
 

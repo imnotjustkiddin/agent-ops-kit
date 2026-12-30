@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput } from "./output-safety.mjs";
 // The one file you run. Type: node run.mjs help
 import fs from "node:fs";
 import path from "node:path";
@@ -99,7 +100,7 @@ try {
       if (!pretend) throw new InputError("The demo only works with the stand-in. Unset TEAM_MODEL first.");
       const at = path.resolve(v.out || path.join(root, "demo")), mark = path.join(at, "made-by-the-demo.txt");
       if (fs.existsSync(at) && !fs.existsSync(mark) && fs.readdirSync(at).length) throw new InputError(`${shown(at)} has files that the demo didn't make. Choose another folder with --out.`);
-      fs.rmSync(at, { recursive: true, force: true }); writeSafely(mark, "The demo deletes this folder and makes it again each time.\n");
+      resetOutput(at); writeSafely(mark, "The demo deletes this folder and makes it again each time.\n");
       let last;
       for (const p of readJson(path.join(root, "data", "demo.json")).passes) {
         console.log(`\n${p.say}\n`); last = await pass(at, p.now);

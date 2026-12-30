@@ -22,11 +22,6 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
-```sh
-python3 session_cost.py                # the last 7 days
-python3 session_cost.py --days 30 --top 5
-```
-
 On the made-up logs in `examples/logs` (the large `--days` keeps their fixed dates in range):
 
 ```console
@@ -57,6 +52,13 @@ Largest tool results (tokens estimated as characters / 4, added once each)
           12,000      1 results  Read
            3,000      1 results  Grep
            1,500      1 results  Bash
+```
+
+Once you have local logs, run these commands.
+
+```sh
+python3 session_cost.py                # the last 7 days
+python3 session_cost.py --days 30 --top 5
 ```
 
 It reads `$CLAUDE_CONFIG_DIR/projects`, or `~/.claude/projects`. Nothing leaves your machine and no message text is printed. Project names come from folder paths, so check for your user name before you share the output.

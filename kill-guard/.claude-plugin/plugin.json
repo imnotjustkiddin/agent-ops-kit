@@ -1,6 +1,6 @@
 {
   "name": "kill-guard",
-  "description": "Hook that blocks a kill by process name or pattern",
+  "description": "Blocks recognized process-name and group signals in Bash commands. Scripts and aliases can pass.",
   "author": {
     "name": "Jake Hay"
   },

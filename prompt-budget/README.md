@@ -22,8 +22,11 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
+Protect the baseline and check script in CI. Empty scopes and missing tracked prompts fail. Use a new copy of the examples each time.
+
 ```console
-$ cd examples
+$ demo=$(mktemp -d) && cp -R examples "$demo/" && cp prompt_budget.py "$demo/"
+$ cd "$demo/examples"
 $ python3 ../prompt_budget.py --write 'prompts/*.md'
 saved 2 files, about 42 tokens, to prompt-budget.json
 $ echo 'Also greet the customer by name and thank them for writing in.' >> prompts/support.md

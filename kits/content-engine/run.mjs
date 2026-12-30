@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput } from "./output-safety.mjs";
 // The commands. "node run.mjs" on its own shows them.
 import fs from "node:fs"; import path from "node:path"; import { InputError, ROOT, readJson, checkDate, plus, day, nice, stopFile } from "./src/files.mjs"; import * as P from "./src/pipeline.mjs";
 const HELP = `
@@ -49,7 +50,7 @@ async function demo() {
   say(`  ${k.card_id} exists because ${k.asked_by.length} people asked under ${k1.card_id}, "${k1.title}".\n`); say(`Open output/index.html to see all of it. Try: node run.mjs trace ${k1.source_id}\nNothing was posted.`);
 }
 // Money already spent this month still counts after a reset.
-function reset() { const stop = stopFile(ROOT, out); if (stop) throw new InputError(`There's a file called ${path.basename(stop)} in ${path.dirname(stop)}. That's the off switch, so I won't clear or run anything over it. Delete it yourself first.`); if (fs.existsSync(out)) { if (!fs.existsSync(clock) && fs.readdirSync(out).length) throw new InputError(`${out} has files this kit didn't make, so I won't clear it.`); const spent = readJson(path.join(ROOT, "config/adapters.json")).posts !== "sample" && fs.existsSync(path.join(out, "runs.json")) ? readJson(path.join(out, "runs.json")).filter(r => r.system === "pull") : []; fs.rmSync(out, { recursive: true }); if (spent.length) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "runs.json"), JSON.stringify(spent)); } } setClock(readJson(path.join(ROOT, "config/engine.json")).today); }
+function reset() { const stop = stopFile(ROOT, out); if (stop) throw new InputError(`There's a file called ${path.basename(stop)} in ${path.dirname(stop)}. That's the off switch, so I won't clear or run anything over it. Delete it yourself first.`); if (fs.existsSync(out)) { if (!fs.existsSync(clock) && fs.readdirSync(out).length) throw new InputError(`${out} has files this kit didn't make, so I won't clear it.`); const spent = readJson(path.join(ROOT, "config/adapters.json")).posts !== "sample" && fs.existsSync(path.join(out, "runs.json")) ? readJson(path.join(out, "runs.json")).filter(r => r.system === "pull") : []; resetOutput(out); if (spent.length) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "runs.json"), JSON.stringify(spent)); } } else resetOutput(out); setClock(readJson(path.join(ROOT, "config/engine.json")).today); }
 
 const swept = (x, id) => { const w = x.s.read("posts").find(p => p.post_id === id)?.about?.cleared?.words || []; return w.length ? ` You said ${w.map(q => `“${q}”`).join(", ")} isn't a real person or a payment. That's written down with your name.` : ""; };
 async function main() {

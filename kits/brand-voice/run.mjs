@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput } from "./output-safety.mjs";
 // The voice system: check the bank, compare, learn, brief, draft, approve, report. Start with: node run.mjs demo
 import fs from "node:fs";
 import path from "node:path";
@@ -69,7 +70,7 @@ const JOBS = {
 const MARK = "made-by-the-demo.txt"; // it only ever clears a folder that has this in it
 async function demo(root) {
   if (root !== path.join(HERE, "output") && fs.existsSync(root) && fs.readdirSync(root).length && !fs.existsSync(path.join(root, MARK))) throw new Error(`${root} already has something in it, and the demo clears its folder first. Give it a new folder.`);
-  fs.rmSync(root, { recursive: true, force: true }); fs.mkdirSync(root, { recursive: true }); fs.writeFileSync(path.join(root, MARK), "The demo made this folder, and clears it each time it runs.\n");
+  resetOutput(root); fs.mkdirSync(root, { recursive: true }); fs.writeFileSync(path.join(root, MARK), "The demo made this folder, and clears it each time it runs.\n");
   const folder = path.join(root, "juniper"), { sent } = await import("./adapters/sent/sample.mjs"), { draft } = await import("./adapters/drafter/sample.mjs");
   fs.cpSync(path.join(HERE, "example-juniper"), folder, { recursive: true });
   const step = (n, t) => console.log(`\n${n}. ${t}`), say = (t) => console.log(String(t).split("\n").map((l) => `   ${l}`).join("\n")), on = (today) => openVoice(folder, { today, sent });
@@ -113,7 +114,7 @@ async function main(argv) {
   const [job, ...rest] = argv, o = {};
   if (!job || job === "--help") { console.log(HELP); return job ? 0 : 2; }
   if (job === "demo") return demo(path.resolve(rest[0] || path.join(HERE, "output")));
-  if (job === "reset") { fs.rmSync(path.join(HERE, "output"), { recursive: true, force: true }); console.log("output/ is gone."); return 0; }
+  if (job === "reset") { resetOutput(path.join(HERE, "output"), { record: false }); console.log("Generated output cleared."); return 0; }
   if (!Object.hasOwn(JOBS, job)) throw new Error(`I don't know "${job}".\n\n${HELP}`);
   for (let i = 0; i < rest.length; i += 2) {
     const k = rest[i].replace(/^--/, "");

@@ -1,6 +1,6 @@
 {
   "name": "prompt-budget",
-  "description": "Fails when a prompt file grows past its saved baseline",
+  "description": "Compares approximate prompt sizes with saved limits and reports missing files.",
   "author": {
     "name": "Jake Hay"
   },

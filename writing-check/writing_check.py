@@ -159,6 +159,7 @@ def main(argv=None):
     d = sub.add_parser("compare")
     d.add_argument("original")
     d.add_argument("rewrite")
+    d.add_argument("--strict", action="store_true")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "compare":
@@ -169,7 +170,7 @@ def main(argv=None):
                 print("warn", w)
             if not problems:
                 print("numbers, links, quotes and names match")
-            return 1 if problems else 0
+            return 1 if problems or (a.strict and warnings) else 0
         bad = 0
         for path in a.files:
             found = check(read(path))

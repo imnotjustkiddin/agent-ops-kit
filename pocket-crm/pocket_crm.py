@@ -11,6 +11,7 @@ The data is one SQLite file: --db PATH, else $POCKET_CRM_DB, else crm.db in this
 Exit 0: done. 2: bad input, and nothing was changed.
 """
 import argparse
+import hashlib
 import csv
 import datetime as dt
 import os
@@ -46,6 +47,8 @@ def clean(text):
 
 
 def connect(path):
+    if path != ":memory:" and not os.path.lexists(path):
+        os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
@@ -138,7 +141,7 @@ def export_csv(db, path, what):
         columns = TOUCHES
         rows = db.execute("SELECT t.day, p.name, p.email, t.channel, t.note FROM touches t "
                           "JOIN people p ON p.id = t.person_id ORDER BY t.day, t.id").fetchall()
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    with os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w", newline="", encoding="utf-8") as f:
         out = csv.writer(f)
         out.writerow(columns)
         for row in rows:
@@ -224,9 +227,19 @@ def run(db, a):
         print(f"{export_csv(db, a.file, a.what)} row(s) written to {a.file}")
 
 
+def default_db():
+    if os.environ.get("POCKET_CRM_DB"):
+        return os.environ["POCKET_CRM_DB"]
+    if os.path.isfile("crm.db"):
+        return "crm.db"
+    base = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    key = hashlib.sha256(os.getcwd().encode()).hexdigest()[:20]
+    return os.path.join(base, "agent-ops-kit", "pocket-crm", key, "crm.db")
+
+
 def parser():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--db", default=os.environ.get("POCKET_CRM_DB") or "crm.db")
+    ap.add_argument("--db", default=default_db())
     sub = ap.add_subparsers(dest="command", required=True)
     p = sub.add_parser("add", help="add a person")
     p.add_argument("name")
@@ -268,6 +281,8 @@ def main(argv=None):
     try:
         if a.command not in ("add", "company", "import") and not os.path.isfile(a.db):
             raise ValueError(f"no database at {a.db}; check --db, or start one with add or import")
+        if a.db == default_db() and not os.environ.get("POCKET_CRM_DB") and os.path.isabs(a.db):
+            os.makedirs(os.path.dirname(a.db), mode=0o700, exist_ok=True)
         db = connect(a.db)
         try:
             with db:  # commit on success, roll back on any error

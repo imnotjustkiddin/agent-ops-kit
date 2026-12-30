@@ -90,11 +90,14 @@ def check(leads, optouts, existing):
     return accepted, rejected
 
 
-def write(path, fields, rows):
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fields, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows)
+def write(path, fields, rows, raw=False):
+    def cell(value):
+        return "'" + value if not raw and value.lstrip().startswith(("=", "+", "-", "@")) else value
+    with os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow([cell(k) for k in fields])
+        for row in rows:
+            w.writerow([cell(row.get(k, "")) for k in fields])
 
 
 def main(argv=None):
@@ -102,6 +105,7 @@ def main(argv=None):
     ap.add_argument("leads")
     ap.add_argument("--optout", required=True)
     ap.add_argument("--existing", action="append", default=[])
+    ap.add_argument("--raw", action="store_true", help="preserve formulas for machine import only")
     ap.add_argument("--out", default="result")
     a = ap.parse_args(argv)
     try:
@@ -115,9 +119,11 @@ def main(argv=None):
                 raise BadInput(f"{path}: needs an 'email' column")
             existing += rows
         accepted, rejected = check(leads, load_optouts(a.optout), existing)
-        os.makedirs(a.out, exist_ok=True)
-        write(os.path.join(a.out, "accepted.csv"), fields, accepted)
-        write(os.path.join(a.out, "rejected.csv"), fields + ["reason"], rejected)
+        os.makedirs(a.out, mode=0o700, exist_ok=True)
+        if any(os.path.lexists(os.path.join(a.out, name)) for name in ("accepted.csv", "rejected.csv")):
+            raise BadInput("results already exist, choose a fresh --out folder")
+        write(os.path.join(a.out, "accepted.csv"), fields, accepted, a.raw)
+        write(os.path.join(a.out, "rejected.csv"), fields + ["reason"], rejected, a.raw)
     except (BadInput, OSError, UnicodeError, csv.Error) as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 2

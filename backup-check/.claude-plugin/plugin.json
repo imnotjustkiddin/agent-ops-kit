@@ -1,6 +1,6 @@
 {
   "name": "backup-check",
-  "description": "Makes a backup of named files and proves a restore works",
+  "description": "Backs up named files, verifies a temporary restore and prunes only recognized copies.",
   "author": {
     "name": "Jake Hay"
   },

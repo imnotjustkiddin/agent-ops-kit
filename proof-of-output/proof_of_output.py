@@ -16,6 +16,7 @@ import argparse
 import datetime as dt
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -47,9 +48,11 @@ def load(path):
         if not isinstance(job.get("path"), str) or not job["path"]:
             raise ValueError(f"{name}: needs a `path`")
         age = job.get("max_age_hours")
-        if isinstance(age, bool) or not isinstance(age, (int, float)) or age <= 0:
+        if isinstance(age, bool) or not isinstance(age, (int, float)) or not math.isfinite(age) or age <= 0:
             raise ValueError(f"{name}: needs `max_age_hours` above 0")
-        if not isinstance(job.get("min_bytes", 1), int):
+        if type(job.get("placeholders", True)) is not bool:
+            raise ValueError(f"{name}: placeholders must be a boolean")
+        if type(job.get("min_bytes", 1)) is not int or job.get("min_bytes", 1) < 1:
             raise ValueError(f"{name}: `min_bytes` must be a whole number")
         reject = job.get("reject", [])
         if not isinstance(reject, list):
@@ -109,6 +112,8 @@ def check_job(job, base, now):
         newest = max(files, key=os.path.getmtime)
         written = os.path.getmtime(newest)
         shown = os.path.relpath(newest, base)
+        if written > now + 60:
+            return "broken", f"{shown}: future timestamp"
         if now - written > job["max_age_hours"] * 3600:
             when = dt.datetime.fromtimestamp(written).strftime("%Y-%m-%d %H:%M")
             return "stale", f"{shown}: last written {when}, limit {job['max_age_hours']:g} hours"

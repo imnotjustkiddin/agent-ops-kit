@@ -20,7 +20,14 @@ def load_config(path=None):
     cfg = dict(DEFAULTS)
     if path:
         with open(path) as f:
-            user = yaml.safe_load(f) or {}
+            user = yaml.safe_load(f)
+        if not isinstance(user, dict):
+            raise ValueError("config must be a mapping")
+        for key, value in user.items():
+            if key in DEFAULTS and type(value) is not type(DEFAULTS[key]):
+                raise ValueError(f"wrong type for {key}")
+        if not all(isinstance(w, str) and w.strip() for w in user.get("banned_words", [])):
+            raise ValueError("banned_words must contain nonempty strings")
         unknown = sorted(set(user) - set(DEFAULTS))
         if unknown:
             raise ValueError("unknown config key(s): " + ", ".join(unknown))  # a typo must not switch a check off
@@ -41,7 +48,7 @@ def check_step(i, step, cfg):
     for w in cfg["banned_words"]:
         if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", body, re.I):
             fails.append(f"step {n}: banned word '{w}'")
-    if i == 0 and not cfg["first_step_links"] and re.search(r"https?://|www\.", body, re.I):
+    if i == 0 and not cfg["first_step_links"] and re.search(r"https?://|www\.|(?<![@\w.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/|\b)", body, re.I):
         fails.append(f"step {n}: no link in the first message")
     for v in re.findall(r"\{\{\s*([^}]*?)\s*\}\}", subject + body):
         fails.append(f"step {n}: unfilled variable '{v}'")
@@ -67,8 +74,12 @@ def main(argv=None):
     ap.add_argument("sequence")
     ap.add_argument("--config")
     a = ap.parse_args(argv)
-    with open(a.sequence) as f:
-        fails = run_gate(json.load(f), load_config(a.config))
+    try:
+        with open(a.sequence, encoding="utf-8") as f:
+            fails = run_gate(json.load(f), load_config(a.config))
+    except (OSError, ValueError, TypeError, AttributeError, yaml.YAMLError) as exc:
+        print(f"bad input: {exc}", file=sys.stderr)
+        return 2
     for line in fails:
         print("FAIL " + line)
     print("PASS" if not fails else f"{len(fails)} problem(s): do not send")

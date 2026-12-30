@@ -24,7 +24,7 @@ const words = (s) => tidy(s).replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 export const skeleton = (domain) => domain.split(".").slice(0, -1).join("").replace(/0/g, "o").replace(/1/g, "l").replace(/rn/g, "m").replace(/[^a-z]/g, "");
 
 // Anybody can open an address at one of these, so the part after the @ proves nothing. The whole address has to match.
-const SHARED = /^(gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|rocketmail|aol|icloud|me|mac|proton|protonmail|pm|gmx|mail|zoho|zohomail|fastmail|hey|tutanota|tuta|yandex|web|qq|163|126|comcast|verizon|att|sbcglobal|bellsouth|cox|charter|earthlink|btinternet|sky|virginmedia|talktalk|orange|wanadoo|free|laposte|t-online|bigpond|shaw|rogers|sympatico|telus)\.(com|net|org|co|me|de|fr|ca|ch|at|it|es|nl|be|ru|cn|com\.au|co\.\w\w|com\.\w\w|\w\w)$/;
+const SHARED = /^(gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|rocketmail|aol|icloud|me|mac|proton|protonmail|pm|gmx|mail|zoho|zohomail|fastmail|hey|tutanota|tuta|yandex|web|qq|163|126|comcast|verizon|att|sbcglobal|bellsouth|cox|charter|earthlink|btinternet|sky|virginmedia|talktalk|orange|wanadoo|free|laposte|t-online|bigpond|shaw|rogers|sympatico|telus)\.(example|com|net|org|co|me|de|fr|ca|ch|at|it|es|nl|be|ru|cn|com\.au|co\.\w\w|com\.\w\w|\w\w)$/;
 export const shared = (domain) => SHARED.test(domain);
 export const addressesOf = (supplier) => supplier.email_domain.toLowerCase().split(";").map((s) => s.trim()).filter(Boolean);
 

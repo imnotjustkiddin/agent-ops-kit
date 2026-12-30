@@ -145,7 +145,7 @@ def read_chapters(data):
     return sorted(out)
 
 
-def write(mp3_path, chapters):
+def write(mp3_path, chapters, out=None):
     """Rewrite the tag in place, through a temporary file so a failure leaves the original."""
     with open(mp3_path, "rb") as f:
         data = f.read()
@@ -157,7 +157,10 @@ def write(mp3_path, chapters):
         with os.fdopen(fd, "wb") as f:
             f.write(new)
         shutil.copymode(mp3_path, tmp)
-        os.replace(tmp, mp3_path)
+        if out:
+            os.link(tmp, out)
+        else:
+            os.replace(tmp, mp3_path)
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
@@ -167,6 +170,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["write", "show"])
     ap.add_argument("mp3")
+    ap.add_argument("--out", help="new MP3 file, leave input untouched")
     ap.add_argument("chapters", nargs="?")
     a = ap.parse_args(argv)
     if (a.cmd == "write") != bool(a.chapters):
@@ -174,8 +178,8 @@ def main(argv=None):
     try:
         if a.cmd == "write":
             chapters = load_chapters(a.chapters)
-            write(a.mp3, chapters)
-            print(f"{a.mp3}: {len(chapters)} chapters written, audio unchanged")
+            write(a.mp3, chapters, a.out)
+            print(f"{a.out or a.mp3}: {len(chapters)} chapters written, audio unchanged")
         else:
             with open(a.mp3, "rb") as f:
                 found = read_chapters(f.read())

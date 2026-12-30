@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput } from "./output-safety.mjs";
 // Runs a creator campaign's sheets as one system. Start with: node run.mjs demo
 import fs from "node:fs";
 import path from "node:path";
@@ -70,7 +71,7 @@ const JOBS = {
 const MARK = "made-by-the-demo.txt"; // it only ever clears a folder that has this in it
 function demo(root, countsFrom) {
   if (root !== path.join(HERE, "output") && fs.existsSync(root) && fs.readdirSync(root).length && !fs.existsSync(path.join(root, MARK))) throw new Error(`${root} already has something in it, and the demo clears its folder first. Give it a new folder.`);
-  fs.rmSync(root, { recursive: true, force: true }); const f = path.join(root, "campus-ride"); fs.cpSync(path.join(HERE, "loop-example"), f, { recursive: true }); fs.cpSync(path.join(HERE, "practice-cuts"), path.join(f, "cuts"), { recursive: true });
+  resetOutput(root); const f = path.join(root, "campus-ride"); fs.cpSync(path.join(HERE, "loop-example"), f, { recursive: true }); fs.cpSync(path.join(HERE, "practice-cuts"), path.join(f, "cuts"), { recursive: true });
   fs.writeFileSync(path.join(root, MARK), "The demo made this folder, and clears it each time it runs.\n");
   const step = (n, t) => console.log(`\n${n}. ${t}`), say = (t) => console.log(`   ${t}`), o = { counts: countsFrom, short: true };
   const broken = (file, a, b, then) => { const p = path.join(f, file), was = fs.readFileSync(p, "utf8"); if (!was.includes(a)) throw new Error(`The demo expected "${a}" in ${file}.`); fs.writeFileSync(p, was.replace(a, b)); then(); fs.writeFileSync(p, was); };
@@ -93,7 +94,7 @@ function demo(root, countsFrom) {
 async function main(argv) {
   const [job, ...rest] = argv; if (!job || job === "--help") { console.log(HELP); return job ? 0 : 2; }
   if (job === "demo") return demo(path.resolve(rest[0] || path.join(HERE, "output")), (await import("./adapters/bookings/sample.mjs")).weeklyCounts);
-  if (job === "reset") { fs.rmSync(path.join(HERE, "output"), { recursive: true, force: true }); console.log("output/ is gone."); return 0; }
+  if (job === "reset") { resetOutput(path.join(HERE, "output"), { record: false }); console.log("Generated output cleared."); return 0; }
   if (!Object.hasOwn(JOBS, job)) throw new Error(`I don't know "${job}".\n\n${HELP}`);
   const [folder, ...more] = rest, o = { counts: await counts() }; if (!folder || folder.startsWith("--")) throw new Error(`Which campaign folder?\n\n${HELP}`);
   for (let i = 0; i < more.length; i += 2) { const k = more[i].replace(/^--/, ""); if (!more[i].startsWith("--") || !["date", "id", "name", "on", "to", "out", "title", "file", "captions"].includes(k)) throw new Error(`I don't know the option ${more[i]}.\n\n${HELP}`); if (!more[i + 1] || more[i + 1].startsWith("--")) throw new Error(`--${k} needs something after it.`); o[k] = more[i + 1]; }

@@ -16,7 +16,7 @@ Put the jobs in one YAML file and point your scheduler at the runner.
 - After `max_failures` failures in a row (default 3), a job is stopped until you `reset` it.
 - Dry run by default. Nothing runs without `--go`.
 
-State and the log, with job output, go in `.night-runner/` next to the jobs file.
+New state lives under `$XDG_STATE_HOME/agent-ops-kit/night-runner/` (default base `~/.local/state`), keyed by jobs file path. Existing sibling `.night-runner/` folders remain in use. Set `--state-dir` for a stable explicit location.
 
 ## Install it in Claude Code
 
@@ -50,7 +50,7 @@ It exits 0 when all is fine, 1 when a job failed or is stopped, 2 for a bad jobs
 - It trusts exit codes. A job that does nothing and exits 0 looks fine.
 - A job that starts its own new session escapes the timeout. So does a background process left by a job that exits on time.
 - If the runner is killed with `kill -9`, the running job keeps going and the lock is freed.
-- The log holds job output and is never trimmed. Do not let jobs print secrets.
+- The private log holds job output. At 5 MiB the next run rotates it, keeping one previous log. Do not let jobs print secrets.
 - It needs macOS or Linux.
 
 ## Tests

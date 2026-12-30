@@ -1,12 +1,11 @@
-"""Repo size guard: stop new large files landing in git history.
+"""Repo size guard: check large files at a selected Git snapshot.
 
-    python3 size_guard.py                    # working tree vs origin/main (else HEAD~1)
+    python3 size_guard.py                    # index when staged, otherwise working tree
     python3 size_guard.py --base HEAD~3      # working tree vs another ref
     python3 size_guard.py --limit-mb 5 --allowlist .size-allowlist
 
-Looks at every file added or modified since the base (committed, staged, unstaged and
-untracked-but-not-ignored, measured from the merge base of the base and HEAD, so changes
-that landed on main after this branch started do not count). For each file over the limit
+Use --staged for the index or --committed --base REF for the branch tip.
+Disk mode includes untracked files except ignored paths. For each file over the limit
 (default 2 MB):
 
 - covered by a pattern in .size-allowlist (paths you chose to allow): a warning, exit 0
@@ -120,18 +119,33 @@ def covered(path, patterns):
     return None
 
 
-def check(repo, base=None, limit_mb=2.0, allowlist=None):
+def check(repo, base=None, limit_mb=2.0, allowlist=None, snapshot=None):
     """Return (failures, warnings, total_bytes, base_commit); each finding is (path, bytes, pattern)."""
     repo = os.path.abspath(repo)
     commit = resolve_base(repo, base)
-    patterns = load_allowlist(allowlist if allowlist else os.path.join(repo, ".size-allowlist"))
+    if snapshot == "index" and not base:
+        commit = git(repo, "rev-parse", "HEAD").stdout.strip() if has_ref(repo, "HEAD") else EMPTY_TREE
+    tree = git(repo, "write-tree").stdout.strip() if snapshot == "index" else snapshot
+    if tree and not allowlist:
+        # A PR cannot grant itself an exception.
+        saved = git(repo, "show", commit + ":.size-allowlist", check=False)
+        patterns = parse_allowlist(saved.stdout.splitlines()) if not saved.returncode else []
+    else:
+        patterns = load_allowlist(allowlist or os.path.join(repo, ".size-allowlist"))
     limit = int(limit_mb * MB)
     failures, warnings, total = [], [], 0
-    for rel in changed_files(repo, commit):
-        full = os.path.join(repo, rel)
-        if os.path.islink(full) or not os.path.isfile(full):
-            continue
-        size = os.path.getsize(full)
+    if tree:
+        paths = git(repo, "diff", "--name-only", "--no-renames", "--diff-filter=AMT", "-z", commit, tree).stdout.split("\0")
+    else:
+        paths = changed_files(repo, commit)
+    for rel in filter(None, paths):
+        if tree:
+            size = int(git(repo, "cat-file", "-s", tree + ":" + rel).stdout)
+        else:
+            full = os.path.join(repo, rel)
+            if os.path.islink(full) or not os.path.isfile(full):
+                continue
+            size = os.path.getsize(full)
         total += size
         if size <= limit:
             continue
@@ -146,10 +160,15 @@ def main(argv=None):
     ap.add_argument("--limit-mb", type=float, default=2.0)
     ap.add_argument("--allowlist", help="allowlist file (default .size-allowlist at the repo root)")
     ap.add_argument("--repo", default=".")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--staged", action="store_true", help="check the index against HEAD")
+    mode.add_argument("--committed", action="store_true", help="check HEAD against the base")
     a = ap.parse_args(argv)
     try:
         top = git(a.repo, "rev-parse", "--show-toplevel").stdout.strip()
-        failures, warnings, total, commit = check(top, a.base, a.limit_mb, a.allowlist)
+        staged = a.staged or (not a.committed and a.base in (None, "HEAD") and git(top, "diff", "--cached", "--name-only").stdout)
+        snapshot = "index" if staged else "HEAD" if a.committed else None
+        failures, warnings, total, commit = check(top, a.base, a.limit_mb, a.allowlist, snapshot)
     except RuntimeError as exc:
         print(f"size guard: {exc}")
         return 2

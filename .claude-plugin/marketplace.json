@@ -33,32 +33,32 @@
     {
       "name": "size-guard",
       "source": "./size-guard",
-      "description": "Fails a change that adds a large file to your git repo"
+      "description": "Checks large files in the selected Git snapshot. Intermediate commits can still contain large files."
     },
     {
       "name": "model-pick",
       "source": "./model-pick",
-      "description": "Hook that blocks a subagent that starts without a named model"
+      "description": "Requires an explicit nonblank model string for covered agents. It does not verify availability."
     },
     {
       "name": "injection-guard",
       "source": "./injection-guard",
-      "description": "Hook that blocks a send to an address or link that came from fetched text"
+      "description": "Checks configured sends against recorded external text. A missing recipient match does not prove consent."
     },
     {
       "name": "kill-guard",
       "source": "./kill-guard",
-      "description": "Hook that blocks a kill by process name or pattern"
+      "description": "Blocks recognized process-name and group signals in Bash commands. Scripts and aliases can pass."
     },
     {
       "name": "finish-check",
       "source": "./finish-check",
-      "description": "Hook that keeps a session going while your tests fail"
+      "description": "Requests up to two retries by default. A session can still finish with failing tests."
     },
     {
       "name": "token-cap",
       "source": "./token-cap",
-      "description": "Hook that stops a session once it passes your token limit"
+      "description": "Checks estimated transcript usage between steps. One reply can overshoot."
     },
     {
       "name": "agent-habits",
@@ -83,7 +83,7 @@
     {
       "name": "grade-to-a-plus",
       "source": "./grade-to-a-plus",
-      "description": "Grades work from a score sheet and two graders, and names one next fix"
+      "description": "Example score calculator for two supplied ratings. It cannot establish reviewer independence."
     },
     {
       "name": "jump-cut-audio",
@@ -108,17 +108,17 @@
     {
       "name": "prompt-budget",
       "source": "./prompt-budget",
-      "description": "Fails when a prompt file grows past its saved baseline"
+      "description": "Compares approximate prompt sizes with saved limits and reports missing files."
     },
     {
       "name": "proof-of-output",
       "source": "./proof-of-output",
-      "description": "Checks that a scheduled job really made something"
+      "description": "Checks file freshness, size and common placeholder text. It cannot establish who wrote a file."
     },
     {
       "name": "risk-audit",
       "source": "./risk-audit",
-      "description": "Fails a job that reads private data and outside text and can send, with no guard"
+      "description": "Reviews a declared inventory for missing safeguards. It cannot verify real permissions."
     },
     {
       "name": "session-cost",
@@ -133,17 +133,17 @@
     {
       "name": "test-tamper-guard",
       "source": "./test-tamper-guard",
-      "description": "Fails a change that deletes or weakens tests or checks"
+      "description": "Flags missing tests, new skips and fewer assertions. It cannot judge assertion quality."
     },
     {
       "name": "writing-check",
       "source": "./writing-check",
-      "description": "Finds signs of machine writing and checks that a rewrite kept the facts"
+      "description": "Compares names, links, numbers and quotes. A human must check meaning."
     },
     {
       "name": "backup-check",
       "source": "./backup-check",
-      "description": "Makes a backup of named files and proves a restore works"
+      "description": "Backs up named files, verifies a temporary restore and prunes only recognized copies."
     },
     {
       "name": "due-dates",

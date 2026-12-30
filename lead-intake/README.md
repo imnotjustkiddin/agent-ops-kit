@@ -46,7 +46,7 @@ One person gets the same note twice, or somebody who said no hears from you agai
 
 ## What it does not catch
 
-It compares exact addresses (ignoring case) and exact names and companies (ignoring case and punctuation). It misses nicknames, initials, a changed company name and plus or dot aliases of one mailbox. It does not test that an address can receive mail. It does not decide whether you may email someone. Cells are copied as they are, so be careful opening a list from a stranger in a spreadsheet, where a cell can run as a formula.
+It compares exact addresses (ignoring case) and exact names and companies (ignoring case and punctuation). It misses nicknames, initials, a changed company name and plus or dot aliases of one mailbox. It does not test that an address can receive mail. It does not decide whether you may email someone. Output requires fresh filenames. Formula-like cells get a leading quote by default. Use `--raw` only for machine imports and never open raw output as a spreadsheet.
 
 ## Tests
 

@@ -23,7 +23,7 @@ class WorkGate(unittest.TestCase):
             f.write(text)
 
     def gate(self, action, name, *cmd, today=TUESDAY):
-        args = [sys.executable, TOOL, action, os.path.join(self.dir, "g.yaml"), name, "--today", today]
+        args = [sys.executable, TOOL, action, os.path.join(self.dir, "g.yaml"), name, "--today", today, "--allow-command"]
         if cmd:
             args += ["--", sys.executable, "-c", cmd[0]]
         return subprocess.run(args, capture_output=True, text=True, cwd=self.dir)

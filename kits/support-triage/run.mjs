@@ -59,8 +59,8 @@ function main(argv) {
   const sample = command === "demo" || !flags.desk;
   if (["unread", "tick", "clean"].includes(command) && !flags.desk) throw new Error(command + " needs your own folder: node run.mjs tick --desk my-desk. To see the sample week, run node run.mjs demo.");
   const desk = sample ? path.join(HERE, "week") : flags.desk, out = flags.out || path.join(sample ? path.join(HERE, "out") : desk, sample ? "week" : "out");
-  // The owner's folder is a working copy, so card numbers are taken out of the files too, not only skipped.
-  const cleaned = ["clean", "unread", "tick"].includes(command) ? cleanFolder(desk, { columns: command === "clean" }) : [];
+  // Only explicit clean rewrites the source. The desk redacts messages in memory.
+  const cleaned = command === "clean" ? cleanFolder(desk, { columns: command === "clean" }) : [];
   for (const line of cleaned) (command === "unread" ? console.error : console.log)(line);
   if (command === "clean") { console.log(cleaned.length ? "Your original export still has them. Delete it when you're done." : "Nothing to take out."); return 0; }
   const d = openDesk({ kit: HERE, desk, out }), local = new Date();

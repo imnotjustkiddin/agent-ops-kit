@@ -206,7 +206,13 @@ test("two asks in one sentence are two asks, and a fixed reply leaves a blank fo
 test("card numbers never reach the desk's own files", () => {
   const d = one("My card is 4111 1111-1111 1111, cvv 123, and my password is hunter2. Do you ship to Canada?", { subject: "4111.1111.1111.1111" }); save(d);
   const kept = fs.readFileSync(d.file, "utf8") + report(d, at15, "Shop"); assert.doesNotMatch(kept, /1111|123,|hunter2/); assert.match(kept, /card number removed/);
-  const dir = path.dirname(d.out); assert.match(run("tick", "--desk", dir, "--now", "2026-12-07 09:30").stdout, /private numbers taken out of 1 row/); assert.doesNotMatch(fs.readFileSync(path.join(dir, "messages.csv"), "utf8"), /1111/);
+  const dir = path.dirname(d.out); const source = fs.readFileSync(path.join(dir, "messages.csv"), "utf8");
+  for (const action of ["unread", "tick"]) {
+    const result = run(action, "--desk", dir, "--now", "2026-12-07 09:30");
+    assert.doesNotMatch(result.stdout, /hunter2|1111/);
+    assert.equal(fs.readFileSync(path.join(dir, "messages.csv"), "utf8"), source);
+  }
+  assert.match(run("clean", "--desk", dir).stdout, /private numbers taken out of 1 row/); assert.doesNotMatch(fs.readFileSync(path.join(dir, "messages.csv"), "utf8"), /1111/);
   fs.writeFileSync(path.join(dir, "orders.csv"), "order_id,email,street,paid,shipped_on,delivered_on,refunded\nK-1,a@example.com,5 Elm St,9.00,,,0\n"); assert.match(run("clean", "--desk", dir).stdout, /columns dropped: street/); assert.doesNotMatch(fs.readFileSync(path.join(dir, "orders.csv"), "utf8"), /Elm/);
   assert.equal(strip("Order K-2001, 14 December 2026, call 555-010-1234"), "Order K-2001, 14 December 2026, call 555-010-1234");
 });

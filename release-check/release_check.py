@@ -45,6 +45,9 @@ def load_checklist(path):
             raise ValueError(f"{item['id']}: listed twice")
         if type(item.get("max_age_days", 0)) is not int:
             raise ValueError(f"{item['id']}: `max_age_days` must be a whole number")
+        for flag in ("may_skip", "proof_is_file"):
+            if flag in item and type(item[flag]) is not bool:
+                raise ValueError(f"{flag} must be true or false")
         seen.add(item["id"])
     return items
 

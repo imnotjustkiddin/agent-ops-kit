@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { resetOutput } from "./output-safety.mjs";
 // The one file you run. Type: node run.mjs help
 import fs from "node:fs";
 import path from "node:path";
@@ -44,7 +45,11 @@ try {
     writeSafely(file, r.state); // The state first. If the computer stops here, the next run rebuilds the rest.
     writeSafely(path.join(out, "today.html"), page({ state: r.state, now, people: world.people }));
     for (const d of r.state.drafts) writeSafely(path.join(out, "drafts", `${d.id}.txt`), `To: ${d.to.join(", ")}\nSubject: ${d.subject}\n${d.stale ? "OUT OF DATE. DON'T SEND THIS ONE" : "NOT SENT"}\n\n${d.text}\n`);
-    fs.rmSync(path.join(out, "to-read"), { recursive: true, force: true }); for (const f of r.forms) writeSafely(path.join(out, "to-read", `${f.call}.json`), f); // One form for each call your AI hasn't read.
+    const forms = path.join(out, "to-read");
+    if (fs.existsSync(forms)) {
+      const saved = fs.mkdtempSync(path.join(out, ".previous-forms-"));
+      fs.renameSync(forms, path.join(saved, "to-read"));
+    } for (const f of r.forms) writeSafely(path.join(out, "to-read", `${f.call}.json`), f); // One form for each call your AI hasn't read.
     writeSafely(path.join(out, "last-run.json"), r.result);
     console.log(`\n${niceTime(now)}   ${r.result.state}`);
     for (const x of r.result.did) console.log(`  did    ${x}`); for (const x of r.result.skipped) console.log(`  skip   ${x}`); for (const x of r.result.failed) console.log(`  REFUSE ${x}`); 
@@ -55,11 +60,11 @@ try {
   const OURS = ["state.json", "today.html", "last-run.json", "drafts", "to-read"];
   // A folder you chose with --out may already hold a "drafts" folder of your own. Never clear one this kit didn't make.
   const checkOut = () => {
-    if (!v.out || !OURS.some(f => fs.existsSync(path.join(out, f)))) return;
+    if (!OURS.some(f => fs.existsSync(path.join(out, f)))) return;
     let ours = false; try { ours = Array.isArray(readJson(file).promises); } catch { /* missing or not ours */ }
     if (!ours) throw new InputError(`${out} already has files with names this kit uses, and this kit didn't make them. Choose an empty folder with --out.`);
   };
-  const reset = () => { for (const f of OURS) fs.rmSync(path.join(out, f), { recursive: true, force: true }); };
+  const reset = () => { resetOutput(out, { record: command === "demo" }); };
   const commands = {
     help: () => console.log(HELP),
     reset() { reset(); console.log("The desk is empty."); },

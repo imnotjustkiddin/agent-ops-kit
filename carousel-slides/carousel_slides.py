@@ -195,12 +195,20 @@ def render(spec, out_dir, png=False):
     os.makedirs(out_dir, exist_ok=True)
     files = []
     for i in range(len(spec["slides"])):
+        for suffix in (("svg", "png") if png else ("svg",)):
+            name = os.path.join(out_dir, f"{i + 1:02d}.{suffix}")
+            if os.path.lexists(name):
+                raise ValueError(f"output already exists: {name}")
+    for i in range(len(spec["slides"])):
         path = os.path.join(out_dir, f"{i + 1:02d}.svg")
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "x", encoding="utf-8") as f:
             f.write(svg(spec, i))
         files.append(path)
         if png:
-            to_png(chrome, path, path[:-4] + ".png", spec["size"])
+            with tempfile.TemporaryDirectory(dir=out_dir) as tmp:
+                rendered = os.path.join(tmp, "new.png")
+                to_png(chrome, path, rendered, spec["size"])
+                os.link(rendered, path[:-4] + ".png")
             files.append(path[:-4] + ".png")
     return files
 

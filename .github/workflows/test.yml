@@ -20,6 +20,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python3 -m pip install -r requirements.txt
       - run: python3 run_tests.py
+      - run: python3 demo.py
 
   kits:
     runs-on: ubuntu-latest
@@ -31,6 +32,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
+      - run: node --test kits/output-safety.test.mjs
       - name: Run each kit's tests
         run: |
           set -u
@@ -69,4 +71,4 @@ jobs:
           "$RUNNER_TEMP/gitleaks" detect --source . --log-opts="--all" --redact --no-banner -v
       - name: trufflehog over full history
         run: |
-          "$RUNNER_TEMP/trufflehog" git "file://$GITHUB_WORKSPACE" --results=verified,unknown --fail --no-update
+          "$RUNNER_TEMP/trufflehog" git "file://$GITHUB_WORKSPACE" --no-verification --results=unverified,unknown --fail --no-update >/dev/null

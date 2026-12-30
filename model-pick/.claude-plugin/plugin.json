@@ -1,6 +1,6 @@
 {
   "name": "model-pick",
-  "description": "Hook that blocks a subagent that starts without a named model",
+  "description": "Requires an explicit nonblank model string for covered agents. It does not verify availability.",
   "author": {
     "name": "Jake Hay"
   },

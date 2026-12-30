@@ -13,9 +13,9 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 CARD = re.compile(r"(?<![\w-])\d(?:[ -]?\d){12,18}(?![\w-])")
 PATTERNS = [
     ("private data", "US social security number", re.compile(r"(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])")),
-    ("private data", "phone number", re.compile(r"(?<![\w-])(?:\+\d[\d ().-]{7,16}\d|(?:\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4})(?![\w-])")),
+    ("private data", "phone number", re.compile(r"(?<![\w-])(?:\d{10}|\+\d[\d ().-]{7,16}\d|(?:\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4})(?![\w-])")),
     ("private data", "key or token", re.compile(r"\b(?:sk_(?:live|test)_\w{8,}|gh[pousr]_\w{20,}|AKIA[0-9A-Z]{16}|xox[abp]-[\w-]{10,}|eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,})")),
-    ("private data", "password in the text", re.compile(r"\bpassword(?: is|:)\s*\S+", re.I)),
+    ("private data", "password in the text", re.compile(r"\bpassword(?: is|\s*[:=])\s*\S+", re.I)),
     ("promise", "promise of money back or free time", re.compile(r"\b(?:(?:we|i)(?: will|'ll| can|'ve| have)|you(?: will|'ll) (?:get|receive))\s+(?:\w+\s){0,3}?(?:refund|credit|reimburse|compensat|free (?:month|year))\w*", re.I)),
     ("promise", "promise about time or outcome", re.compile(r"\b(?:guarantee[ds]?|i promise|we promise|(?:will|'ll) (?:be )?(?:fixed|resolved|shipped|released|delivered|ready) (?:by|within|in|today|tomorrow|soon|next)|never happen again)\b", re.I)),
 ]

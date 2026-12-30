@@ -26,7 +26,7 @@ class Merge(unittest.TestCase):
     def test_output_can_be_fed_back_and_nothing_is_lost(self):
         with tempfile.TemporaryDirectory() as tmp:
             first, second = os.path.join(tmp, "a.csv"), os.path.join(tmp, "b.csv")
-            self.assertEqual(run(*SAMPLES, "--out", first), 1)
+            self.assertEqual(run(*SAMPLES, "--allow-partial", "--out", first), 1)
             self.assertEqual(run(first, "--out", second), 0)
             self.assertEqual(set(sm.merge([first])[0]), set(sm.merge([second])[0]))
 

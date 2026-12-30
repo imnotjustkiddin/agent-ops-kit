@@ -18,7 +18,7 @@ Before a send or post, the hook reads the session's transcript and collects the 
 - a link's host, or a parent of it, is in that text and isn't on your allow list
 - an account number, IBAN or crypto address is in both the draft and that text
 
-An address that never showed up in outside text passes, since it came from somewhere else.
+An address absent from the recorded outside text passes. Its actual origin can still be unknown.
 
 A sender only counts when the mail tool returns JSON with a sender field. A line in the message that says "From: someone" proves nothing, because anyone can type it. A Reply-To address isn't trusted either, since the person who wrote the email can set it to anything. If a real contact uses a different Reply-To, add it to your allow list.
 
@@ -56,13 +56,13 @@ For older versions, see the [main README](../README.md). The hook is wired with 
 
 Do step 2 with care. The built-in tool names are guesses, and a tool that isn't matched isn't checked.
 
-## It fails open
+## Failure behavior
 
 On its own, the hook lets a send through when it can't do its check, for example when the transcript is missing or the config is broken. It prints an error and exits 1, which Claude Code doesn't treat as a block.
 
 `settings.example.json` turns on two settings that change this:
 
-- `--fail-closed` makes the hook block when it hits an error.
+- `--fail-closed` blocks missing or malformed transcripts, unmatched results and pending external calls. A new session without any tool history may require manual approval. Unknown connector formats can hide data. Only recognized mailbox fields grant sender trust.
 - `"onFailure": "block"` makes Claude Code block when the hook can't start or runs out of time. It needs Claude Code v2.1.295 or later.
 
 ## What it does not catch

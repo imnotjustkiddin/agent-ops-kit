@@ -64,7 +64,7 @@ def main(argv=None):
             with open(args.baseline, encoding="utf-8") as f:
                 saved = json.load(f)
             globs, files = saved["globs"], saved["files"]
-            if not isinstance(globs, list) or not isinstance(files, dict):
+            if not isinstance(globs, list) or not globs or not isinstance(files, dict) or not files:
                 raise ValueError("the baseline is not in the expected shape")
         if args.write:
             patterns = args.patterns or (saved and globs)
@@ -80,6 +80,7 @@ def main(argv=None):
             raise ValueError("no baseline yet; make one with --write")
         sizes = measure(base, globs)
         problems = compare(sizes, files, args.grow, args.new_limit)
+        problems.extend(f"{p}: baseline file missing" for p in sorted(files.keys() - sizes.keys()))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"prompt-budget: could not check: {exc}", file=sys.stderr)
         return 2

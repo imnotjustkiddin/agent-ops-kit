@@ -1,6 +1,6 @@
 {
   "name": "token-cap",
-  "description": "Hook that stops a session once it passes your token limit",
+  "description": "Checks estimated transcript usage between steps. One reply can overshoot.",
   "author": {
     "name": "Jake Hay"
   },

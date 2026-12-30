@@ -5,3 +5,25 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+# Private runtime data and generated examples
+.night-runner/
+*.state.json
+*.db
+*.db-*
+*.sqlite*
+*.jsonl.lock
+outbox.jsonl
+backups/
+restored/
+lead-intake/result/
+suppression-merge/optout.csv
+owner-board/board.html
+jump-cut-audio/*.wav
+mp3-chapters/*.mp3
+carousel-slides/out/
+kits/*/output/
+kits/*/out/
+kits/agent-team/demo/
+kits/follow-through/desk/
+**/.previous-forms-*/

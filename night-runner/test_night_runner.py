@@ -32,7 +32,7 @@ class Runner(unittest.TestCase):
     def cli(self, *args):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = n.main(list(args))
+            code = n.main([*args, "--state-dir", os.path.join(self.dir, ".night-runner")])
         return code, out.getvalue()
 
     def go(self):

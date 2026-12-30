@@ -33,7 +33,7 @@ class Hook(unittest.TestCase):
         self.assertEqual(self.stop("true"), {})
 
     def test_failure_blocks_with_output_from_the_project_folder(self):
-        out = self.stop("pwd; echo No such file; exit 3")
+        out = self.stop("pwd; echo No such file; exit 3", FINISH_CHECK_SHOW_OUTPUT="1")
         self.assertEqual(out["decision"], "block")
         for part in ("No such file", "Exit code: 3", os.path.basename(self.dir)):
             self.assertIn(part, out["reason"])

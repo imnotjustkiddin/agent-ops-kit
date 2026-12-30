@@ -1,0 +1,10 @@
+# Made-up jobs. Commands are lists, run without a shell, from this folder.
+max_failures: 3     # after this many failures in a row, a job is stopped until you reset it
+timeout: 600        # seconds, for each job and each check
+jobs:
+  - name: count-orders
+    check: [test, -s, orders.csv]        # exit 0: there is work. exit 1: skip
+    command: [python3, -c, "print(sum(1 for _ in open('orders.csv')) - 1, 'orders')"]
+  - name: import-returns
+    check: [test, -s, returns.csv]
+    command: [python3, -c, "print('importing')"]

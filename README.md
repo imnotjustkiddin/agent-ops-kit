@@ -1,6 +1,6 @@
 # agent-ops-kit
 
-38 small tools that keep agents and scheduled jobs in bounds. Each one does a single job, such as stopping a bad send or picking the next ticket.
+43 small tools that keep agents and scheduled jobs in bounds. Each one does a single job, such as stopping a bad send or picking the next ticket.
 
 Written and maintained by Jake Hay. Each tool is short enough to read in one sitting. All sample data is made up.
 
@@ -46,6 +46,11 @@ Written and maintained by Jake Hay. Each tool is short enough to read in one sit
 | [suppression-merge](suppression-merge/) | Merges opt-out exports from several tools into one list |
 | [vendor-register-check](vendor-register-check/) | Flags a connected tool that has no row in your vendor register |
 | [work-gate](work-gate/) | Checks with plain code whether there is work before you pay for a model to look |
+| [night-runner](night-runner/) | Runs a list of jobs unattended with a lock, timeouts and a stop after repeated failures |
+| [owner-board](owner-board/) | A read-only local page of jobs, decisions, dates and spend that shows what is stale |
+| [pocket-crm](pocket-crm/) | A one-file local CRM for people, companies, touches and next steps |
+| [publish-desk](publish-desk/) | Checks scheduled posts, caps and duplicates, then writes an approved outbox file |
+| [video-cut-rules](video-cut-rules/) | Refuses a video cut list that clips words, overlaps or leaves dead air |
 
 ## Install in Claude Code
 
@@ -91,6 +96,11 @@ This repo is a plugin marketplace. In Claude Code, add it once, then install onl
 /plugin install suppression-merge@agent-ops-kit
 /plugin install vendor-register-check@agent-ops-kit
 /plugin install work-gate@agent-ops-kit
+/plugin install night-runner@agent-ops-kit
+/plugin install owner-board@agent-ops-kit
+/plugin install pocket-crm@agent-ops-kit
+/plugin install publish-desk@agent-ops-kit
+/plugin install video-cut-rules@agent-ops-kit
 ```
 
 Then run `/reload-plugins`, or start a new session.

@@ -194,6 +194,31 @@
       "name": "work-gate",
       "source": "./work-gate",
       "description": "Checks with plain code whether there is work before you pay for a model to look"
+    },
+    {
+      "name": "night-runner",
+      "source": "./night-runner",
+      "description": "Runs a list of jobs unattended with a lock, timeouts and a stop after repeated failures"
+    },
+    {
+      "name": "owner-board",
+      "source": "./owner-board",
+      "description": "A read-only local page of jobs, decisions, dates and spend that shows what is stale"
+    },
+    {
+      "name": "pocket-crm",
+      "source": "./pocket-crm",
+      "description": "A one-file local CRM for people, companies, touches and next steps"
+    },
+    {
+      "name": "publish-desk",
+      "source": "./publish-desk",
+      "description": "Checks scheduled posts, caps and duplicates, then writes an approved outbox file"
+    },
+    {
+      "name": "video-cut-rules",
+      "source": "./video-cut-rules",
+      "description": "Refuses a video cut list that clips words, overlaps or leaves dead air"
     }
   ]
 }

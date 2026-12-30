@@ -1,0 +1,7 @@
+[
+  {"id": "p1", "channel": "short", "text": "The pottery sale opens Saturday.", "when": "2030-05-01T09:00:00+00:00"},
+  {"id": "p2", "channel": "short", "text": "the pottery sale  opens saturday.", "when": "2030-05-02T09:00:00+00:00"},
+  {"id": "p3", "channel": "blog", "text": "How we glaze a mug, step by step.", "when": "2030-05-01T10:00:00+00:00"},
+  {"id": "p4", "channel": "blog", "text": "Guaranteed to love {{product}}", "when": "2030-05-03T10:00:00+00:00"},
+  {"id": "p5", "channel": "blog", "text": "Kiln notes for the week.", "when": "2030-05-01T15:00:00+00:00"}
+]

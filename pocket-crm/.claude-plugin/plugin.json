@@ -1,0 +1,9 @@
+{
+  "name": "pocket-crm",
+  "description": "A one-file local CRM for people, companies, touches and next steps",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

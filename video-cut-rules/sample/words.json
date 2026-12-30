@@ -1,0 +1,11 @@
+[
+  {"word": "Today", "start": 0.2, "end": 0.6},
+  {"word": "we", "start": 0.7, "end": 0.8},
+  {"word": "plant", "start": 0.9, "end": 1.4},
+  {"word": "basil.", "start": 1.5, "end": 2.1},
+  {"word": "Um,", "start": 4.0, "end": 4.3},
+  {"word": "fill", "start": 6.0, "end": 6.3},
+  {"word": "the", "start": 6.4, "end": 6.5},
+  {"word": "pot", "start": 6.6, "end": 7.0},
+  {"word": "halfway.", "start": 7.1, "end": 7.8}
+]

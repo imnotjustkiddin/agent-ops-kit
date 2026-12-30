@@ -1,0 +1,9 @@
+{
+  "name": "owner-board",
+  "description": "A read-only local page of jobs, decisions, dates and spend that shows what is stale",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

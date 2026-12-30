@@ -1,0 +1,7 @@
+# Made-up rules. A file named <outbox>.pause also pauses the desk.
+paused: false
+utc_offset: "+00:00"     # the daily cap counts days in this offset
+banned_words: [guaranteed, act now]
+channels:
+  blog: {daily_cap: 1}
+  short: {daily_cap: 2, max_chars: 120}

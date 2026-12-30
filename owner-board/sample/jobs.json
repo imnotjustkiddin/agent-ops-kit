@@ -1,0 +1,6 @@
+[
+  {"name": "Nightly backup", "last_run": "2026-03-02T02:00:00Z", "every_hours": 26, "result": "ok"},
+  {"name": "Weekly report", "last_run": "2026-02-16T09:00:00Z", "every_hours": 170, "result": "ok"},
+  {"name": "Feed check", "last_run": "2026-03-02T08:00:00Z", "every_hours": 4, "result": "failed"},
+  {"name": "Invoice sync", "every_hours": 24}
+]

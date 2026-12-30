@@ -46,9 +46,11 @@ def check_step(i, step, cfg):
                 fails.append(f"step {n}: paragraphs need a blank line between them")
                 break
     for w in cfg["banned_words"]:
-        if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", body, re.I):
+        banned = re.compile(r"(?<!\w)" + re.escape(w) + r"(?!\w)", re.I)
+        if banned.search(subject) or banned.search(body):
             fails.append(f"step {n}: banned word '{w}'")
-    if i == 0 and not cfg["first_step_links"] and re.search(r"https?://|www\.|(?<![@\w.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/|\b)", body, re.I):
+    link = r"https?://|www\.|(?<![@\w.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/|\b)"
+    if i == 0 and not cfg["first_step_links"] and re.search(link, subject + "\n" + body, re.I):
         fails.append(f"step {n}: no link in the first message")
     for v in re.findall(r"\{\{\s*([^}]*?)\s*\}\}", subject + body):
         fails.append(f"step {n}: unfilled variable '{v}'")

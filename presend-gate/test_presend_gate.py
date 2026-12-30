@@ -55,6 +55,19 @@ class Gate(unittest.TestCase):
         for link in ("HTTPS://example.com", "Http://example.com", "WWW.example.com"):
             self.assertTrue(g.run_gate(step(f"See {link}"), self.cfg), link)
 
+    def test_banned_phrase_in_subject_fails(self):
+        cfg = {**self.cfg, "banned_words": ["act now"]}
+        self.assertEqual(g.run_gate(step(subject="Act now"), cfg),
+                         ["step 1: banned word 'act now'"])
+
+    def test_subject_links_follow_the_first_step_rule(self):
+        first = step(subject="See https://example.com")
+        self.assertEqual(g.run_gate(first, self.cfg),
+                         ["step 1: no link in the first message"])
+        self.assertEqual(g.run_gate(first, {**self.cfg, "first_step_links": True}), [])
+        later = {"steps": step()["steps"] + first["steps"]}
+        self.assertEqual(g.run_gate(later, self.cfg), [])
+
     def test_empty_body_and_long_subject_fail(self):
         out = g.run_gate(step(" ", "x" * 61), self.cfg)
         self.assertEqual(len(out), 2)

@@ -8,7 +8,7 @@ Work waited for a person to say what comes next.
 
 ## The choice we made
 
-A short script reads the open tickets and picks the next few by priority, then age. It's plain code, so the same tickets always give the same plan. It prints a reason for every ticket it skips.
+A short script reads the open tickets and picks the next few by priority, then age. It's plain code, so the same tickets always give the same plan. It prints a reason for every ticket it skips and lists ready tickets that have to wait.
 
 A ticket is skipped when it:
 
@@ -37,6 +37,8 @@ skip T-4: no done_when line
 skip T-5: attempts used
 start T-1
 start T-2
+start T-6
+wait T-7: over the cap of 3
 ```
 
 Every rule is set in `planner.example.yaml`. Set `require_done_when: false` to drop that one.
@@ -47,7 +49,7 @@ Vague tickets, like "look into X", were picked up and never finished. Asking for
 
 ## Limits
 
-It only makes the list. Your own code has to load the tickets, start the work and count the attempts. It checks that a `done_when` line is there, not that it's a good one. Tickets that are ready but over the cap aren't listed.
+It only makes the list. Your own code has to load the tickets, start the work and count the attempts. It checks that a `done_when` line is there, not that it's a good one. A `wait` line means the ticket is eligible and did not fit within this run’s cap.
 
 ## Tests
 

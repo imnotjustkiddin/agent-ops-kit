@@ -15,7 +15,7 @@ def ticket(key="A", **kw):
 
 
 def reason(t, **cfg):
-    start, skipped = planner.plan([t], cfg, TODAY)
+    _, skipped, _ = planner.plan([t], cfg, TODAY)
     return skipped[0][1] if skipped else None
 
 
@@ -27,7 +27,7 @@ class Planner(unittest.TestCase):
                           "--config", os.path.join(HERE, "planner.example.yaml")])
         self.assertEqual(out.getvalue().splitlines(), [
             "skip T-3: label human-only", "skip T-4: no done_when line", "skip T-5: attempts used",
-            "start T-1", "start T-2"])
+            "start T-1", "start T-2", "start T-6", "wait T-7: over the cap of 3"])
 
     def test_skip_reasons(self):
         self.assertIsNone(reason(ticket()))
@@ -46,8 +46,15 @@ class Planner(unittest.TestCase):
     def test_order_is_priority_then_age_and_cap_holds(self):
         ts = [ticket("new", age_days=1), ticket("odd", priority="Unknown", age_days=99),
               ticket("old", age_days=5), ticket("top", priority="Highest")]
-        self.assertEqual(planner.plan(ts, {"cap": 3}, TODAY)[0], ["top", "old", "new"])
+        self.assertEqual(planner.plan(ts, {"cap": 3}, TODAY), (["top", "old", "new"], [], ["odd"]))
         self.assertEqual(planner.plan(ts, {"cap": 9}, TODAY)[0][-1], "odd")
+
+    def test_zero_cap_waits_every_ready_ticket(self):
+        start, skipped, waiting = planner.plan(
+            [ticket("Z"), ticket("A"), ticket("held", attempts=2)], {"cap": 0}, TODAY)
+        self.assertEqual(start, [])
+        self.assertEqual(skipped, [("held", "attempts used")])
+        self.assertEqual(waiting, ["A", "Z"])
 
     def test_unknown_config_key_is_an_error(self):
         with self.assertRaises(ValueError):

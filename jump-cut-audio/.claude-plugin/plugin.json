@@ -1,0 +1,9 @@
+{
+  "name": "jump-cut-audio",
+  "description": "Overlaps speech across cuts so jump cuts sound smooth, and flags clipped words",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "globs": [
+    "prompts/*.md"
+  ],
+  "files": {
+    "prompts/summary.md": 16,
+    "prompts/support.md": 26
+  }
+}

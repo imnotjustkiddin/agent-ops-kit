@@ -1,0 +1,9 @@
+{
+  "name": "proof-of-output",
+  "description": "Checks that a scheduled job really made something",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

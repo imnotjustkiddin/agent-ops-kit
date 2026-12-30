@@ -1,0 +1,6 @@
+{
+  "shop.example": ["v=spf1 include:mail.vendor.example ~all"],
+  "mail.vendor.example": ["v=spf1 ip4:192.0.2.0/24 -all"],
+  "_dmarc.shop.example": ["v=DMARC1; p=none; rua=mailto:dmarc@shop.example"],
+  "old._domainkey.shop.example": ["v=DKIM1; k=rsa; p="]
+}

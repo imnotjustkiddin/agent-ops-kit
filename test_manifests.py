@@ -45,7 +45,7 @@ class Manifests(unittest.TestCase):
             self.assertEqual(plugin["description"], entry["description"])
 
     def test_command_line_tools_have_a_skill_that_points_at_real_files(self):
-        for name in sorted(set(TOOLS) - HOOKS):
+        for name in sorted(set(TOOLS) - HOOKS - {"agent-habits"}):  # habits are prose, checked below
             with self.subTest(name):
                 skill = read(name, "skills", name, "SKILL.md")
                 self.assertTrue(skill.startswith(f"---\nname: {name}\ndescription: "))
@@ -53,6 +53,13 @@ class Manifests(unittest.TestCase):
                 self.assertTrue(any(p.endswith(".py") for p in paths))
                 for path in paths:
                     self.assertTrue(os.path.isfile(os.path.join(ROOT, name, path)), path)
+
+    def test_every_agent_habits_skill_has_a_header(self):
+        folder = os.path.join(ROOT, "agent-habits", "skills")
+        for name in sorted(os.listdir(folder)):
+            with self.subTest(name):
+                skill = read("agent-habits", "skills", name, "SKILL.md")
+                self.assertTrue(skill.startswith(f"---\nname: {name}\ndescription: "))
 
     def test_hooks_use_the_same_matcher_as_the_settings_example(self):
         for name in sorted(HOOKS):

@@ -1,0 +1,16 @@
+jobs:
+  daily-report:
+    path: out/report-*.md
+    max_age_hours: 26
+  order-export:
+    path: out/orders.csv
+    max_age_hours: 26
+  welcome-draft:
+    path: out/welcome.txt
+    max_age_hours: 26
+  weekly-backup:
+    path: out/backup.log
+    max_age_hours: 170
+  nightly-summary:
+    path: out/summary.json
+    max_age_hours: 26

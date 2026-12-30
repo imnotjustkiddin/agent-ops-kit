@@ -1,0 +1,8 @@
+{
+  "grader": "reviewer-two",
+  "grades": {
+    "setup": {"grade": "A+", "seen": "Followed the README and it worked first time."},
+    "errors": {"grade": "C", "seen": "An empty config printed a stack trace."},
+    "example": {"grade": "A+", "seen": "Output matched."}
+  }
+}

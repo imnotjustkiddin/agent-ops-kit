@@ -1,0 +1,8 @@
+{
+  "builder": "sam",
+  "rows": [
+    {"id": "setup", "weight": 3, "bad": "a new user cannot install it", "baseline": "installs after asking for help", "great": "a new user installs it from the README alone"},
+    {"id": "errors", "weight": 2, "bad": "crashes with a stack trace", "baseline": "says what failed", "great": "says what failed and what to do"},
+    {"id": "example", "weight": 1, "bad": "no example", "baseline": "an example that runs", "great": "an example with its real output"}
+  ]
+}

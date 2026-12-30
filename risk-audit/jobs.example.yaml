@@ -1,0 +1,19 @@
+jobs:
+  - name: weekly-numbers
+    private_data: [sales database]
+    outside_text: []
+    can_send: [team chat]
+  - name: inbox-reply-drafts
+    private_data: [customer records]
+    outside_text: [incoming email]
+    can_send: [email]
+    guard:
+      how: approval
+      note: saves drafts only; a person sends each one
+  - name: review-answers
+    private_data: [order history]
+    outside_text: [app reviews]
+    can_send: [public replies]
+  - name: news-digest
+    outside_text: [web pages]
+    can_send: [email]

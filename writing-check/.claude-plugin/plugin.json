@@ -1,0 +1,9 @@
+{
+  "name": "writing-check",
+  "description": "Finds signs of machine writing and checks that a rewrite kept the facts",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

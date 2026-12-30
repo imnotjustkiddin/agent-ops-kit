@@ -1,6 +1,6 @@
 {
   "name": "agent-ops-kit",
-  "description": "Eleven small tools that keep agents and scheduled jobs in bounds",
+  "description": "Small tools and hooks that keep agents and scheduled jobs in bounds",
   "owner": {
     "name": "Jake Hay"
   },
@@ -59,6 +59,86 @@
       "name": "token-cap",
       "source": "./token-cap",
       "description": "Hook that stops a session once it passes your token limit"
+    },
+    {
+      "name": "agent-habits",
+      "source": "./agent-habits",
+      "description": "Two skills and two read-only agents: check what the reader sees, and find the rules before work"
+    },
+    {
+      "name": "carousel-slides",
+      "source": "./carousel-slides",
+      "description": "Checks a slide spec, then renders it to slide images"
+    },
+    {
+      "name": "cited-answers",
+      "source": "./cited-answers",
+      "description": "Answers from a folder of pages with page and line, or says it does not know"
+    },
+    {
+      "name": "contrast-check",
+      "source": "./contrast-check",
+      "description": "Checks colour contrast in CSS files or colour pairs"
+    },
+    {
+      "name": "grade-to-a-plus",
+      "source": "./grade-to-a-plus",
+      "description": "Grades work from a score sheet and two graders, and names one next fix"
+    },
+    {
+      "name": "jump-cut-audio",
+      "source": "./jump-cut-audio",
+      "description": "Overlaps speech across cuts so jump cuts sound smooth, and flags clipped words"
+    },
+    {
+      "name": "mail-domain-check",
+      "source": "./mail-domain-check",
+      "description": "Reads a domain's SPF, DKIM and DMARC records and DMARC report files"
+    },
+    {
+      "name": "mp3-chapters",
+      "source": "./mp3-chapters",
+      "description": "Writes chapter marks into an MP3 without re-encoding it"
+    },
+    {
+      "name": "outlier-score",
+      "source": "./outlier-score",
+      "description": "Scores each post against its creator's own normal, from a CSV you export"
+    },
+    {
+      "name": "prompt-budget",
+      "source": "./prompt-budget",
+      "description": "Fails when a prompt file grows past its saved baseline"
+    },
+    {
+      "name": "proof-of-output",
+      "source": "./proof-of-output",
+      "description": "Checks that a scheduled job really made something"
+    },
+    {
+      "name": "risk-audit",
+      "source": "./risk-audit",
+      "description": "Fails a job that reads private data and outside text and can send, with no guard"
+    },
+    {
+      "name": "session-cost",
+      "source": "./session-cost",
+      "description": "Shows where tokens went in your local Claude Code sessions"
+    },
+    {
+      "name": "site-check",
+      "source": "./site-check",
+      "description": "Finds broken links and missing titles and tags on a folder or a site you own"
+    },
+    {
+      "name": "test-tamper-guard",
+      "source": "./test-tamper-guard",
+      "description": "Fails a change that deletes or weakens tests or checks"
+    },
+    {
+      "name": "writing-check",
+      "source": "./writing-check",
+      "description": "Finds signs of machine writing and checks that a rewrite kept the facts"
     }
   ]
 }

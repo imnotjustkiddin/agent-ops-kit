@@ -1,0 +1,8 @@
+{
+  "grader": "reviewer-one",
+  "grades": {
+    "setup": {"grade": "A", "seen": "Installed on a clean account; one step about PATH was missing."},
+    "errors": {"grade": "B", "seen": "A missing file gives a clear message with no next step."},
+    "example": {"grade": "A+", "seen": "Ran the README example and the output matched."}
+  }
+}

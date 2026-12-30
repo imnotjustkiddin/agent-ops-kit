@@ -22,7 +22,7 @@ For older versions, see the [main README](../README.md).
 
 ## Run it
 
-Use `--staged` for pre-commit and `--committed --base origin/main` with full history in CI. Without a base, staged changes select the index automatically. With no staged changes the local default checks disk. Snapshot size checks trust the base allowlist unless you specify an explicit trusted file.
+Use `--staged` for pre-commit and `--committed --base origin/main` with full history in CI. Use `--history --base origin/main` to check each branch commit, including files deleted before the tip. Without a base, staged changes select the index automatically. With no staged changes the local default checks disk. Snapshot size checks trust the base allowlist unless you specify an explicit trusted file.
 
 This makes a throwaway repo and adds a 3 MB file to it:
 
@@ -48,7 +48,7 @@ Media files were the usual cause. Keep them in object storage, not in git.
 
 ## Limits
 
-It compares the start and the end of a branch. A large file that's added and then deleted on the same branch isn't seen, but it stays in the history unless you squash the merge.
+The default modes compare snapshots. Use `--history` with a full checkout to catch files added and later deleted on the branch. The history total counts each added or changed version at its full size.
 
 ## Tests
 

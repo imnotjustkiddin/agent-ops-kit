@@ -113,6 +113,30 @@ class Guard(TempRepo):
         self.commit("delete")
         self.assertEqual(self.main("--base", "HEAD~1")[0], 0)
 
+    def test_history_finds_a_large_file_deleted_before_the_tip(self):
+        write(self.root, "data/transient.bin", 3 * MB)
+        self.commit("add large file")
+        os.remove(os.path.join(self.root, "data/transient.bin"))
+        self.commit("remove large file")
+
+        self.assertEqual(self.main("--committed", "--base", "HEAD~2")[0], 0)
+        code, output = self.main("--history", "--base", "HEAD~2")
+        self.assertEqual(code, 1, output)
+        self.assertIn("FAIL data/transient.bin: 3.0 MB", output)
+
+    def test_history_does_not_count_a_file_already_on_the_merged_base(self):
+        run(self.root, "checkout", "-q", "-b", "topic")
+        write(self.root, "topic.txt", 10)
+        self.commit()
+        run(self.root, "checkout", "-q", "main")
+        write(self.root, "data/base.bin", 3 * MB)
+        self.commit()
+        run(self.root, "checkout", "-q", "topic")
+        run(self.root, "merge", "--no-edit", "main")
+        code, output = self.main("--history", "--base", "main")
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("data/base.bin", output)
+
     def test_base_defaults_to_merge_base_with_origin_main(self):
         run(self.root, "update-ref", "refs/remotes/origin/main", "HEAD")
         run(self.root, "checkout", "-q", "-b", "feature")

@@ -8,15 +8,29 @@ neither a tag nor a word of the brief is never returned. No model call.
 """
 import argparse
 import csv
-import re
 import sys
+import unicodedata
+from itertools import groupby
 
 
 STOP = set("the and for you your with that this are was not but they have has about from who what when how".split())
 
 
+def word_character(char):
+    return char.isalpha() or char == "'" or unicodedata.category(char).startswith("M")
+
+
 def words(s):
-    return set(re.findall(r"[a-z']{3,}", s.lower())) - STOP
+    text = unicodedata.normalize("NFC", s.casefold()).replace("’", "'")
+    tokens = set()
+    for is_word, group in groupby(text, key=word_character):
+        if is_word:
+            token = "".join(group)
+            if any(char.isalpha() for char in token) and sum(
+                char.isalpha() or char == "'" for char in token
+            ) >= 3:
+                tokens.add(token)
+    return tokens - STOP
 
 
 def load(path):

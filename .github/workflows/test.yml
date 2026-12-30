@@ -21,6 +21,26 @@ jobs:
       - run: python3 -m pip install -r requirements.txt
       - run: python3 run_tests.py
 
+  kits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Run each kit's tests
+        run: |
+          set -u
+          bad=0
+          for kit in kits/*/; do
+            echo "== $kit"
+            (cd "$kit" && node --test) || bad=1
+          done
+          exit $bad
+
   secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 10

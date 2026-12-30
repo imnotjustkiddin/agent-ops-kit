@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 def main():
     bad = 0
     folders = [(t, os.path.join(ROOT, t)) for t in sorted(os.listdir(ROOT))
-               if os.path.isfile(os.path.join(ROOT, t, "README.md"))]
+               if t != "kits" and os.path.isfile(os.path.join(ROOT, t, "README.md"))]  # kits run under Node
     for tool, folder in folders + [("plugin manifests", ROOT)]:
         r = subprocess.run([sys.executable, "-m", "unittest"], cwd=folder, capture_output=True, text=True)
         ran = re.search(r"Ran (\d+) test", r.stderr)

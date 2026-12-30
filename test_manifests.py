@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PLUGIN_ROOT = "${CLAUDE_PLUGIN_ROOT}"
 HOOKS = {"model-pick", "injection-guard"}
 TOOLS = sorted(n for n in os.listdir(ROOT)
-               if not n.startswith(".") and os.path.isfile(os.path.join(ROOT, n, "README.md")))
+               if not n.startswith(".") and n != "kits" and os.path.isfile(os.path.join(ROOT, n, "README.md")))
 
 
 def read(*parts):

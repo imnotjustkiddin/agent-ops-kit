@@ -54,6 +54,15 @@ class Manifests(unittest.TestCase):
                 for path in paths:
                     self.assertTrue(os.path.isfile(os.path.join(ROOT, name, path)), path)
 
+    def test_readme_lists_every_tool_once_and_the_ones_that_need_pyyaml(self):
+        readme = read("README.md")
+        self.assertEqual(sorted(re.findall(r"^\| \[([\w-]+)\]\(\1/\) \|", readme, re.M)), TOOLS)
+        self.assertIn(f"There are {len(TOOLS)}.", readme)
+        listed = re.search(r"PyYAML for these tools only: (.*?)\. ", readme)[1]
+        needs = [t for t in TOOLS if any(re.search(r"^import yaml", read(t, f), re.M)
+                                         for f in os.listdir(os.path.join(ROOT, t)) if f.endswith(".py"))]
+        self.assertEqual(re.split(r", | and ", listed), needs)
+
     def test_every_agent_habits_skill_has_a_header(self):
         folder = os.path.join(ROOT, "agent-habits", "skills")
         for name in sorted(os.listdir(folder)):

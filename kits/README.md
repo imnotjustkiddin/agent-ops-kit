@@ -1,6 +1,6 @@
 # Kits
 
-Working kits that run on made-up data. You need Node 20 or newer. Open a kit's START-HERE.md first.
+Working kits that run on made-up data. You need Node 20.11 or newer. Open a kit's START-HERE.md first.
 
 - [agent-team](agent-team/): takes tickets to a checked result with a planner, a builder and a separate reviewer. [Course](https://jakehay.com/courses/agents/)
 - [brand-voice](brand-voice/): teaches an assistant how you write and stops claims you can't prove. [Course](https://jakehay.com/courses/content/)

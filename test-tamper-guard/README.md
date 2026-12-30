@@ -13,7 +13,7 @@ Compare the tests before and after the change, and fail when there is less check
 - a test is removed or renamed
 - a test, or the changed test files together, hold fewer assertions
 - a skip, only or expected-failure marker is added
-- a CI file loses a test or lint command, or lets a step pass when it fails
+- a CI file loses a test or lint command, turns a step off, or lets a step pass when it fails
 - a file you named with `--protect` is changed or deleted
 
 Python tests are read as code. Other languages are read as text. A test moved to another file passes. When a removal is right, a person reads the list and merges anyway.
@@ -55,7 +55,7 @@ With no `--base` it checks uncommitted work. On a branch or in CI, use `--base o
 - It counts checks. It can't judge them. A changed expected value, or a weaker assertion in place of a strong one, passes.
 - It can't see a test made useless from inside, for example by mocking the thing under test.
 - It doesn't read the code under test, or test settings such as coverage limits, unless you `--protect` them.
-- Outside Python the reading is rougher.
+- Outside Python the reading is rougher. A test inside a `/* */` block still counts.
 - Run it from a place the change can't edit, or `--protect` the script and its CI step.
 
 ## Tests

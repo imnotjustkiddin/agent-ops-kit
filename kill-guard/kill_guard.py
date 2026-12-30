@@ -16,13 +16,17 @@ import sys
 BY_NAME = {"pkill", "killall", "killall5", "skill"}
 FINDERS = {"pgrep", "pidof", "ps", "lsof", "fuser"}  # commands that look processes up
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
-KEYWORDS = {"if", "then", "else", "elif", "while", "until", "do", "!", "{", "}"}
+KEYWORDS = {"if", "then", "else", "elif", "while", "until", "do", "!", "{", "}", "coproc"}
 # Commands that run another command, with their options that take a separate value.
 WRAPPERS = {
-    "sudo": {"-u", "-g", "-h", "-p", "-C", "-T", "-r", "-t"}, "doas": {"-u", "-C"}, "env": {"-u", "-C", "-S"},
-    "nohup": set(), "setsid": set(), "time": set(), "command": set(), "exec": {"-a"}, "nice": {"-n"},
-    "stdbuf": {"-i", "-o", "-e"}, "timeout": {"-s", "-k"}, "gtimeout": {"-s", "-k"},
-    "xargs": {"-I", "-n", "-P", "-L", "-d", "-E", "-s", "-a"},
+    "sudo": {"-u", "-g", "-h", "-p", "-C", "-T", "-r", "-t", "--user", "--group", "--host", "--prompt", "--chdir"},
+    "doas": {"-u", "-C"}, "env": {"-u", "-C", "-P", "--unset", "--chdir"},
+    "nohup": set(), "setsid": set(), "time": set(), "command": set(), "builtin": set(), "exec": {"-a"},
+    "nice": {"-n", "--adjustment"}, "ionice": {"-c", "-n", "--class", "--classdata"}, "caffeinate": {"-t", "-w"},
+    "stdbuf": {"-i", "-o", "-e", "--input", "--output", "--error"}, "busybox": set(),
+    "timeout": {"-s", "-k", "--signal", "--kill-after"}, "gtimeout": {"-s", "-k", "--signal", "--kill-after"},
+    "xargs": {"-I", "-J", "-R", "-n", "-P", "-L", "-d", "-E", "-s", "-S", "-a", "--max-args", "--max-procs",
+              "--max-lines", "--max-chars", "--delimiter", "--arg-file"},
 }
 ASSIGNMENT = re.compile(r"^[A-Za-z_]\w*\+?=")
 HEREDOC = re.compile(r"<<(-?)[ \t]*(['\"]?)\\?([A-Za-z_]\w*)\2")
@@ -56,16 +60,19 @@ def split(text):
     `inner` holds the text of every $(...) or `...` used by that command. `heredoc` is the text fed to it."""
     commands, words, inner, docs, waiting = [], [], [], [], []
     word, quote, i = None, "", 0
+    target = False  # the next word is a file that output goes to, not part of the command
 
     def end_word():
-        nonlocal word
-        if word is not None:
+        nonlocal word, target
+        if word is not None and not target:
             words.append(word)
+        target = target and word is None
         word = None
 
     def end_command():
-        nonlocal words, inner
+        nonlocal words, inner, target
         end_word()
+        target = False
         if words or inner:
             commands.append((words, inner, []))
         words, inner = [], []
@@ -109,8 +116,13 @@ def split(text):
             end_word()
             waiting.append((len(commands), m[3], bool(m[1])))
             i = m.end() - 1
-        elif c == "&" and (text[i - 1:i] in (">", "<") or text[i + 1:i + 2] == ">"):
-            word = (word or "") + c  # a redirection such as 2>&1, not a second command
+        elif c in "<>" and text[i + 1:i + 2] != "(" or c == "&" and text[i + 1:i + 2] == ">":
+            if word is not None and word.isdigit():
+                word = None  # the 2 in 2>&1
+            end_word()
+            target = True
+            while text[i + 1:i + 2] and text[i + 1] in "<>&|":
+                i += 1
         elif c in ";&|()\n":
             end_command()
             if c == "\n":
@@ -147,6 +159,9 @@ def unwrap(words):
         elif name in WRAPPERS:
             i += 1
             while i < len(words) and words[i].startswith("-"):
+                if name == "env" and (m := re.match(r"(?:-S|--split-string=?)(.*)", words[i], re.S)):
+                    rest = [m[1]] if m[1] else words[i + 1:i + 2]
+                    return "eval", rest + words[i + (1 if m[1] else 2):], xargs  # one string that env splits up
                 if name == "command" and words[i] in ("-v", "-V"):
                     return "", [], False  # only asks where a command is
                 i += 2 if words[i] in WRAPPERS[name] else 1
@@ -190,6 +205,8 @@ def reason(command, depth=0):
                 return "`kill 0`, `kill -1` and negative numbers signal a whole group or every process"
             if any(_looks_up(t, 0) for t in inner):
                 return "`kill $(pgrep ...)` and the like kill every match of a search"
+        if name == "su":
+            nested += [b for a, b in zip(args, args[1:]) if a in ("-c", "--command")]
         if name in SHELLS:
             flag = next((n for n, a in enumerate(args) if re.fullmatch(r"-[a-z]*c", a)), None)
             nested += args[flag + 1:flag + 2] if flag is not None else heredoc

@@ -84,6 +84,10 @@ class PocketCrm(unittest.TestCase):
         self.cli("import", path)
         self.assertEqual(self.cli("list"), "=HYPERLINK(1) (x@one.example)\n")
         self.cli("export", self.db, code=2)
+        link = os.path.join(self.tmp, "link.csv")
+        os.symlink(self.db, link)
+        self.cli("export", link, code=2)
+        self.assertIn("x@one.example", self.cli("list"))
 
     def test_control_characters_are_removed_and_companies_merge_by_case(self):
         self.cli("add", "Eve\x1b[2J", "--company", "North Gym")

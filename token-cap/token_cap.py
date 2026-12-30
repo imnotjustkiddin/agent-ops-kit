@@ -5,7 +5,7 @@ Set TOKEN_CAP_LIMIT, for example 2000000 or 2m. Past it, the next tool call is d
 prompts are refused. With no limit set the hook does nothing.
 
 The count comes from the session's transcript and its subagents': input, cache writes and output in full, cache
-reads at a tenth, about what each costs. The transcript layout is not a documented interface and can lag a little,
+reads at a tenth, about what they cost next to input. The transcript layout is not a documented interface and can lag a little,
 so treat the limit as a backstop, not a bill. It catches honest runaways. It is not a security wall. If it cannot
 read the transcript it exits 1, which does not block. Standard library only.
 """

@@ -33,9 +33,14 @@ class Compare(unittest.TestCase):
         self.assertEqual(tg.compare([("a.test.js", old, old)]), [])
         self.assertTrue(tg.compare([("a.test.js", old, old.replace("it(", "it.skip("))]))
 
+    def test_a_commented_out_javascript_test_is_gone(self):
+        old = "it('adds', () => { expect(add(1, 1)).toBe(2) })\n"
+        self.assertTrue(tg.compare([("a.test.js", old, "// " + old)]))
+
     def test_workflow_softened_or_removed(self):
         old = "steps:\n  - run: pytest\n"
-        for new in ("steps:\n  - run: pytest || true\n", "steps: []\n", None):
+        for new in ("steps:\n  - run: pytest || true\n", "steps: []\n", None,
+                    "steps:\n  # - run: pytest\n", "steps:\n  - if: false\n    run: pytest\n"):
             with self.subTest(new=new):
                 self.assertTrue(tg.compare([(".github/workflows/ci.yml", old, new)]))
 

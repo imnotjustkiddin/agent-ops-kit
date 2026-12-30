@@ -219,7 +219,7 @@ def run(db, a):
         added, updated = import_csv(db, a.file)
         print(f"{added} added, {updated} updated")
     elif a.command == "export":
-        if os.path.abspath(a.file) == os.path.abspath(a.db):
+        if os.path.exists(a.file) and os.path.samefile(a.file, a.db):  # also true through a link or other letter case
             raise ValueError("the export file is the database")
         print(f"{export_csv(db, a.file, a.what)} row(s) written to {a.file}")
 

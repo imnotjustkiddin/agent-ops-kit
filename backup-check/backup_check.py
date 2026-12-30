@@ -25,6 +25,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sqlite3
 import sys
 import tarfile
@@ -87,7 +88,9 @@ def names(c):
 
 
 def archives(c):
-    return sorted(glob.glob(os.path.join(glob.escape(c["dest"]), "backup-*.tar.gz")))
+    """This tool's own archives, oldest first. Only its exact name shape counts, so pruning never takes another file."""
+    found = glob.glob(os.path.join(glob.escape(c["dest"]), "backup-*.tar.gz"))
+    return sorted(p for p in found if re.fullmatch(r"backup-\d{8}-\d{6}-\d{6}\.tar\.gz", os.path.basename(p)))
 
 
 def backup(c):

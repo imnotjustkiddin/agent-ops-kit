@@ -14,7 +14,7 @@ A Claude Code hook that stops an agent from killing processes by name or pattern
 - `fuser -k`
 - `xargs kill`, such as `ps aux | grep x | awk '{print $2}' | xargs kill`
 - `kill $(pgrep x)`, and the same with `pidof`, `ps`, `lsof` or `fuser`
-- `kill 0`, `kill -1` and `kill` on a negative number
+- `kill 0`, `kill -9 -1` and `kill` on a negative number
 
 It looks past `sudo`, `timeout`, `env`, `nohup` and the like, and inside `bash -c`, `eval` and `$(...)`. Quoted text is data, so `git commit -m "stop using pkill"` passes.
 
@@ -50,8 +50,8 @@ There is no override for the agent. If you need a pattern kill, run it in your o
 
 - **Scripts and other languages.** `./stop-all.sh`, `npm run stop`, or `os.system("pkill x")` inside Python.
 - **Loops over a search.** `pgrep x | while read p; do kill $p; done`, or a PID saved to a variable first.
-- **Indirection.** A command name in a variable, an alias, text piped into `sh`, `trap`, `watch`, `find -exec`, or a command sent over `ssh`.
-- **A wrong PID.** `kill 4242` passes, whoever owns process 4242.
+- **Indirection.** A command name in a variable, an alias, text piped into `sh` or fed to it with `<<<`, `xargs sh -c`, `$'...'` quoting, a `function name { }` body, `trap`, `watch`, `find -exec`, or a command sent over `ssh`.
+- **A wrong PID.** `kill 4242` passes, whoever owns process 4242. So does `kill -- -$pid`, which stops a whole group.
 - **Other ways to stop things**, such as `docker kill`, `systemctl stop` or a process manager.
 - **Other tools.** It only checks the Bash tool.
 

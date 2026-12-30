@@ -23,7 +23,7 @@ from urllib.parse import unquote
 DEFAULTS = {
     # Tools that send or publish. Regular expressions, matched anywhere in the tool name, case ignored.
     "send_tools": [r"^mcp__.*(send|reply|forward|create_draft|update_draft|create_post|edit_post"
-                   r"|create_event|update_event)"],
+                   r"|create_event|update_event|post_?message|publish|(create|add)_\w*comment)"],
     # Tools whose results are text from outside.
     "outside_tools": [r"^(WebFetch|WebSearch)$", r"^mcp__.*(get|read|search|list|fetch|download)"],
     # Shell commands whose output is text from outside.
@@ -189,8 +189,10 @@ def problems(tool_input, outside, trusted, cfg):
     for s in strings(tool_input):
         hosts.update(link_hosts(s))
         payment = payment or any(_flat(next(filter(None, m.groups()))) in flat for m in PAYMENT.finditer(s))
+    outside_hosts = set(link_hosts(outside))
     for host in sorted(hosts):
-        if host in low and not on_list(host, cfg["allow_link_hosts"]):
+        # A subdomain counts too: data can leave as https://SECRET.bad.example/
+        if (host in low or on_list(host, outside_hosts)) and not on_list(host, cfg["allow_link_hosts"]):
             found.append(f"link host {host} appears in text fetched from outside and is not on the allow list")
     if payment:
         found.append("a payment detail in this draft appears in text fetched from outside")

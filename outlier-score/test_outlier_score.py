@@ -34,6 +34,10 @@ class Score(unittest.TestCase):
         h = next(r for r in got if r["post"] == "h")
         self.assertEqual((h["basis"], h["score"], h["compared"]), ("likes+comments", None, 0))
 
+    def test_two_creators_may_use_the_same_post_name(self):
+        got = o.score([{**r, "post": r["post"][1:]} for r in rows([100] * 3) + rows([200] * 3, "b")], min_posts=2)
+        self.assertEqual(len(got), 6)
+
     def test_numbers(self):
         self.assertEqual([o.number(x) for x in ("12,400", "1.5k", "2M", "", "n/a")], [12400, 1500, 2e6, None, None])
 

@@ -47,11 +47,11 @@ def score(rows, min_posts=10, window=30):
         value, basis = measure(row)
         row.update(value=value, basis=basis, score=None, baseline=None, compared=0)
         out.append(row)
-    latest = {(r.get("platform", ""), r["post"]): r for r in out}  # a repeated post: the last line wins
+    who = lambda r: (r.get("platform", "").lower(), r["creator"].lower().lstrip("@"))
+    latest = {(*who(r), r["post"]): r for r in out}  # a repeated post: the last line wins
     for r in latest.values():
         if r["value"] is not None:  # views are never compared with likes, nor one platform with another
-            key = (r.get("platform", "").lower(), r["creator"].lower().lstrip("@"), r["basis"])
-            groups.setdefault(key, []).append(r)
+            groups.setdefault((*who(r), r["basis"]), []).append(r)
     for items in groups.values():
         items.sort(key=lambda r: r["_date"], reverse=True)
         for r in items:

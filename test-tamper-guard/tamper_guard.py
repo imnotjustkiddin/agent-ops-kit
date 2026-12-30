@@ -20,11 +20,16 @@ OTHER_TEST = re.compile(r"""\b(?:it|test)\s*\(\s*(['"`])(.+?)\1|^func\s+(Test\w+
 OTHER_SKIP = re.compile(r"\b(?:it|test|describe)\.(?:skip|only|todo)\b|\bx(?:it|describe)\s*\(|\bt\.Skip|#\[ignore")
 CI_FILES = (".github/workflows/*", ".gitlab-ci.yml", "Makefile", "package.json", "tox.ini")
 CHECK_COMMAND = re.compile(r"\b(unittest|pytest|jest|vitest|mocha|go test|cargo test|npm (run )?test|lint|tsc|mypy|ruff)\b")
-SOFTENER = re.compile(r"continue-on-error:\s*true|\|\|\s*(true\b|:\s*$|exit 0)", re.M)
+SOFTENER = re.compile(r"continue-on-error:\s*true|^\s*(?:- )?if:\s*(?:\$\{\{\s*)?false\b|\|\|\s*(true\b|:\s*$|exit 0)", re.M)
 
 
 class Problem(Exception):
     pass
+
+
+def live(text, mark):
+    """The text without whole-line comments, so a check that was commented out counts as gone."""
+    return re.sub(rf"^[ \t]*{mark}.*$", "", text or "", flags=re.M)
 
 
 def git(repo, *args):
@@ -87,6 +92,7 @@ def scan_python(text):
 def scan(path, text):
     if path.endswith(".py"):
         return scan_python(text)
+    text = live(text, "#" if path.endswith(".rb") else "//")
     tests = [(m.group(2) or m.group(3), None) for m in OTHER_TEST.finditer(text)]
     return tests, len(OTHER_ASSERT.findall(text)), len(OTHER_SKIP.findall(text))
 
@@ -101,11 +107,12 @@ def compare(changes, protect=()):
         if old is not None and any(fnmatch.fnmatch(path, p) for p in protect):
             fails.append(f"{path}: protected file was changed or deleted")
         if any(fnmatch.fnmatch(path, p) for p in CI_FILES):
-            lost = len(CHECK_COMMAND.findall(old or "")) - len(CHECK_COMMAND.findall(new or ""))
+            was, now = live(old, "#"), live(new, "#")
+            lost = len(CHECK_COMMAND.findall(was)) - len(CHECK_COMMAND.findall(now))
             if lost > 0:
                 fails.append(f"{path}: {lost} test or lint command(s) removed")
-            if len(SOFTENER.findall(new or "")) > len(SOFTENER.findall(old or "")):
-                fails.append(f"{path}: a step was set to pass even when it fails")
+            if len(SOFTENER.findall(now)) > len(SOFTENER.findall(was)):
+                fails.append(f"{path}: a step was turned off or set to pass even when it fails")
         if not is_test(path):
             continue
         if new is None and not added_tests:

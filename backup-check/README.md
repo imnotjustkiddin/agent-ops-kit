@@ -38,7 +38,8 @@ A pattern that matches nothing fails the run. `max_age_hours` makes `verify` fai
 
 - Losing the machine. Copy `dest` somewhere else yourself; this tool only writes a local folder.
 - Data that was already wrong when it was backed up.
-- A file you did not list.
+- A file you did not list. `*` and `**` skip names that start with a dot, such as `.env`, so list those by name.
+- Two configs that share one `dest`. Each would prune the other's archives, so give each its own folder.
 - Tampering. The checksums live inside the archive, so they catch damage, not an attacker.
 - Database servers such as Postgres. Dump them to a file first, then list the dump.
 - A set of files that must agree with each other, if they change during the run.

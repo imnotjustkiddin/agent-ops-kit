@@ -15,7 +15,7 @@ We don't try to spot bad wording, because there are endless ways to write it. We
 Before a send or post, the hook reads the session's transcript and collects the text that came from outside. It blocks the call when:
 
 - a recipient's address is in that text, unless they're the real sender of a fetched email or on your allow list
-- a link's host is in that text and isn't on your allow list
+- a link's host, or a parent of it, is in that text and isn't on your allow list
 - an account number, IBAN or crypto address is in both the draft and that text
 
 An address that never showed up in outside text passes, since it came from somewhere else.
@@ -73,8 +73,8 @@ On its own, the hook lets a send through when it can't do its check, for example
 - **Recipient fields it doesn't know.** It goes by the field's name, such as `to`, `toRecipients` or `to_email`. A field called `target`, or a whole email packed into one encoded field, isn't checked.
 - **Phone numbers, chat channels and user names.** It only checks email addresses, link hosts and payment details.
 - **Sends from the shell.** A `curl` command or a script that sends mail isn't checked.
-- **Actions that aren't sends.** Deleting a file or changing a record isn't checked.
-- **Text it can't see.** That includes text fetched in another session or by a subagent, files saved earlier, and shell commands you didn't list. The transcript can also lag a little behind the session, so the newest text may be missing.
+- **Actions that aren't sends.** Deleting a file or changing a record isn't checked. Neither is a fetch, and a fetched link can carry private data out in its address.
+- **Text it can't see.** That includes text fetched in another session or by a subagent, files saved earlier (such as a long result that Claude Code saved to a file and the agent then read), and shell commands you didn't list. The transcript can also lag a little behind the session, so the newest text may be missing.
 
 It will sometimes block a good send, such as a link you asked the agent to look up and share. Add the host to your allow list, or send it yourself.
 

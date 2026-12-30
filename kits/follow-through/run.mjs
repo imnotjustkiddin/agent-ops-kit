@@ -52,7 +52,14 @@ try {
     for (const x of r.result.needs.filter(x => !titles.has(x))) console.log(`  you    ${x}`); for (const g of jobs.filter(g => !g.cards[0].waiting)) console.log(`  you    ${g.name}: ${g.say}. First: ${g.cards[0].title}`); if (rest.length) console.log(`  later  ${rest.map(g => g.name).join(", ")}`);
     return r;
   }
-  const reset = () => { for (const f of ["state.json", "today.html", "last-run.json", "drafts", "to-read"]) fs.rmSync(path.join(out, f), { recursive: true, force: true }); };
+  const OURS = ["state.json", "today.html", "last-run.json", "drafts", "to-read"];
+  // A folder you chose with --out may already hold a "drafts" folder of your own. Never clear one this kit didn't make.
+  const checkOut = () => {
+    if (!v.out || !OURS.some(f => fs.existsSync(path.join(out, f)))) return;
+    let ours = false; try { ours = Array.isArray(readJson(file).promises); } catch { /* missing or not ours */ }
+    if (!ours) throw new InputError(`${out} already has files with names this kit uses, and this kit didn't make them. Choose an empty folder with --out.`);
+  };
+  const reset = () => { for (const f of OURS) fs.rmSync(path.join(out, f), { recursive: true, force: true }); };
   const commands = {
     help: () => console.log(HELP),
     reset() { reset(); console.log("The desk is empty."); },
@@ -65,6 +72,7 @@ try {
     }
   };
   if (!Object.hasOwn(commands, command)) throw new InputError(`There is no command called "${command}". Type: node run.mjs help`);
+  if (command !== "help") checkOut();
   await commands[command]();
 } catch (e) {
   if (e instanceof InputError || String(e.code).startsWith("ERR_PARSE_ARGS")) { console.error(`\nStopped: ${e.message}`); process.exitCode = 2; }

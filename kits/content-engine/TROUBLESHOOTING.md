@@ -6,7 +6,7 @@ Every message the kit stops with is one plain sentence after the word `Stopped:`
 
 | It says | Do this |
 | --- | --- |
-| `node: command not found` | Install Node 20 or newer from [nodejs.org](https://nodejs.org), then open a new session |
+| `node: command not found` | Install Node 20.11 or newer from [nodejs.org](https://nodejs.org), then open a new session |
 | `"timestamp" is missing` | Your source calls it something else. Rename the field in your adapter, not in `score.mjs` |
 | `views should be a number, and this says "12K"` | You copied it from the page. Use the raw number from the export |
 | `This pull would cost about ...` | You're at `month_limit` in `config/engine.json`. Pull fewer posts, or raise it on purpose |

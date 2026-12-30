@@ -81,9 +81,11 @@ class Reports(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "a.xml").write_text('<!DOCTYPE x [<!ENTITY a "b">]><feedback/>')
             Path(tmp, "b.xml").write_text("<nope")
+            Path(tmp, "c.xml").write_text('<!DOCTYPE x [<!ENTITY a "b">]><feedback/>', encoding="utf-16")
             code, out = run("report", tmp)
         self.assertEqual(code, 2)
-        self.assertIn("DOCTYPE", out)
+        self.assertIn("a.xml: too large, has a DOCTYPE", out)
+        self.assertIn("c.xml: too large, has a DOCTYPE", out)
 
 
 if __name__ == "__main__":

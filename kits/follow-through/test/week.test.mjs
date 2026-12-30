@@ -7,6 +7,12 @@ const go = (out, ...args) => { const r = spawnSync(process.execPath, [path.join(
 const state = out => JSON.parse(fs.readFileSync(path.join(out, "state.json"), "utf8")), read = (out, f) => fs.readFileSync(path.join(out, f), "utf8");
 const own = (t, change) => { const d = temp(t); fs.cpSync(path.join(KIT, "sample"), d, { recursive: true }); change(d); return d; }, edit = (d, f, fn) => { const p = path.join(d, f), v = JSON.parse(fs.readFileSync(p)); fs.writeFileSync(p, JSON.stringify(fn(v) || v)); };
 
+test("a folder with somebody else's drafts in it is never cleared", t => {
+  const out = temp(t), mine = path.join(out, "drafts", "novel.txt"); fs.mkdirSync(path.dirname(mine)); fs.writeFileSync(mine, "chapter one");
+  for (const args of [["demo"], ["reset"], ["run", "--now", "2027-02-02T17:30"]]) assert.equal(go(out, ...args).code, 2, args[0]);
+  assert.equal(fs.readFileSync(mine, "utf8"), "chapter one");
+});
+
 test("the whole week runs, and every call has one row", t => {
   const out = temp(t), r = go(out, "demo"), s = state(out); assert.equal(r.code, 0, r.text);
   assert.equal(new Set(s.calls.map(c => c.id)).size, s.calls.length); assert.equal(s.calls.filter(c => c.kind !== "email").length, 7); assert.equal(s.calls.find(c => c.id === "C-2027-02-02-1000").found_in.length, 2);

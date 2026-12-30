@@ -144,9 +144,9 @@ def report_xml(path):
     else:
         blobs = [data]
     for blob in blobs:
-        # Reports come from strangers: no document type (entity tricks) and no huge files.
-        if len(blob) > MAX_XML or b"<!DOCTYPE" in blob or b"<!ENTITY" in blob:
-            raise Problem("too large or has a DOCTYPE")
+        # Reports come from strangers: no document type (entity tricks), no UTF-16 that would hide one, no huge files.
+        if len(blob) > MAX_XML or b"\0" in blob or b"<!DOCTYPE" in blob or b"<!ENTITY" in blob:
+            raise Problem("too large, has a DOCTYPE or is not UTF-8")
         yield ET.fromstring(blob)
 
 

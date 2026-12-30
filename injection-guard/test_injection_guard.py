@@ -116,6 +116,17 @@ class Bypasses(Base):
             self.assertTrue(self.check(rows, body=f"Go to {url} now"), url)
         self.assertEqual(self.check(fetched("https://docs.example.com/b"), body="(https://docs.example.com/b)."), [])
 
+    def test_subdomain_of_an_outside_link(self):
+        rows = fetched("see https://bad.example.com/a")
+        self.assertTrue(self.check(rows, body="Go to https://secret-data.bad.example.com/"))
+        self.assertEqual(self.check(rows, body="Go to https://notbad.example.com/"), [])
+
+    def test_built_in_send_names(self):
+        for tool in ("mcp__chat__post_message", "mcp__chat__chat_postMessage", "mcp__site__publish_page",
+                     "mcp__git__add_issue_comment", "mcp__git__create_comment", "mcp__mail__send_message"):
+            self.assertTrue(g.matches(tool, g.DEFAULTS["send_tools"]), tool)
+        self.assertFalse(g.matches("mcp__chat__read_messages", g.DEFAULTS["send_tools"]))
+
     def test_recipient_field_names(self):
         rows = fetched("evil@bad.example.com")
         evil = "evil@bad.example.com"

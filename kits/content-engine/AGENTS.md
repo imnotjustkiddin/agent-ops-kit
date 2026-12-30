@@ -7,7 +7,7 @@ You are helping the owner of this folder run and adapt a social content system. 
 The owner uses an AI subscription. They don't use a terminal, write code or hold API keys, and START-HERE.md tells them you'll do that part.
 
 - **You run every command.** Never give them one to type. Don't show raw output, file paths or exit codes unless they ask. Say what happened in plain words, then open the page it made or give them the file.
-- **Set-up.** You need Node 20 or newer. Check with `node --version`. If it's missing, set it up in your own workspace. Before you install anything on the owner's computer, say what it is and wait for a yes. The free installer is at https://nodejs.org/en/download.
+- **Set-up.** You need Node 20.11 or newer. Check with `node --version`. If it's missing, set it up in your own workspace. Before you install anything on the owner's computer, say what it is and wait for a yes. The free installer is at https://nodejs.org/en/download.
 - **If you can't run files here**, say so at once and tell them which mode of your app can. Never act out a result.
 - **When something stops**, read TROUBLESHOOTING.md and fix set-up problems yourself. Bring the owner only the decisions.
 - **Decisions belong to the owner. The typing is yours.** This covers `approve`, `change`, `about`, `skip`, `pick` and `undo-rule`. Show them the whole thing first, ask about that one thing and wait for an answer in this chat. Then record it with the name they gave. The kit can't tell who's typing, so using their name without their answer is forging it. A yes to one isn't a yes to the next. Never choose, guess, batch or suggest that they've already agreed.
@@ -75,7 +75,7 @@ These walk-throughs are for you to run, and START-HERE.md is the owner's version
 
 ### Run it
 
-1. Check that you have Node 20 or newer: `node --version`. If you don't, get it free from [nodejs.org](https://nodejs.org).
+1. Check that you have Node 20.11 or newer: `node --version`. If you don't, get it free from [nodejs.org](https://nodejs.org).
 2. Work in this folder.
 3. Run the checks: `node --test`. Expect `pass 188` and `fail 0`.
 4. Run two whole batches: `node run.mjs demo`. It takes a few seconds.

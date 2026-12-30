@@ -85,6 +85,15 @@ class BackupCheck(unittest.TestCase):
         self.assertEqual(self.archives(), before)
         self.assertEqual(len(glob.glob(self.path("out", "*.failed"))), 1)
 
+    def test_pruning_leaves_other_files_alone(self):
+        os.mkdir(self.path("out"))
+        for name in ("backup-2019.tar.gz", "backup-photos.tar.gz"):
+            self.write(os.path.join("out", name), "mine")
+        for _ in range(3):
+            self.assertEqual(self.tool("run").returncode, 0)
+        self.assertEqual(len(self.archives()), 4)  # two of ours, and both of theirs
+        self.assertTrue(os.path.exists(self.path("out", "backup-photos.tar.gz")))
+
     def test_keep_and_missing_file_and_age(self):
         for _ in range(3):
             self.tool("run")

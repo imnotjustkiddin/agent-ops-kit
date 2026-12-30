@@ -10,6 +10,16 @@ Large files crept into our repo and made it slow. Git keeps a copy of every vers
 
 Check in CI, before the file lands. Any new or changed file over 2 MB fails unless its path is on an allowlist you keep in the repo. An allowed file still prints a warning, so growth stays in view.
 
+## Install it in Claude Code
+
+In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install size-guard --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md).
+
 ## Run it
 
 This makes a throwaway repo and adds a 3 MB file to it:

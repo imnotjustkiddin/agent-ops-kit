@@ -14,6 +14,16 @@ Every job ran on the most expensive option by habit.
 
 A budget with no usage reading is skipped. Not knowing isn't the same as empty.
 
+## Install it in Claude Code
+
+In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install budget-ladder --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md).
+
 ## Run it
 
 ```console

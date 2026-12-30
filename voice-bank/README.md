@@ -12,6 +12,16 @@ We keep a bank of lines the person really said or wrote, each with a few tags. T
 
 It's a CSV file and a word match. No model, no network.
 
+## Install it in Claude Code
+
+In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install voice-bank --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md).
+
 ## Run it
 
 ```console

@@ -1,0 +1,9 @@
+{
+  "name": "presend-gate",
+  "description": "Checks an email sequence for format and spam problems before it goes out",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

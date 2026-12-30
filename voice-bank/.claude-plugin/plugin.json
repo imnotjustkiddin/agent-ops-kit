@@ -1,0 +1,9 @@
+{
+  "name": "voice-bank",
+  "description": "Finds a person's own real lines by tag, so a draft can quote them word for word",
+  "author": {
+    "name": "Jake Hay"
+  },
+  "repository": "https://github.com/imnotjustkiddin/agent-ops-kit",
+  "license": "MIT"
+}

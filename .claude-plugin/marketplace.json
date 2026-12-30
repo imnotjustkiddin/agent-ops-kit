@@ -1,0 +1,49 @@
+{
+  "name": "agent-ops-kit",
+  "description": "Eight small tools that keep agents and scheduled jobs in bounds",
+  "owner": {
+    "name": "Jake Hay"
+  },
+  "plugins": [
+    {
+      "name": "presend-gate",
+      "source": "./presend-gate",
+      "description": "Checks an email sequence for format and spam problems before it goes out"
+    },
+    {
+      "name": "planner",
+      "source": "./planner",
+      "description": "Picks which tickets a worker takes next, and says why it skipped the rest"
+    },
+    {
+      "name": "budget-ladder",
+      "source": "./budget-ladder",
+      "description": "Picks the cheapest option that can do the job, and the budget with the most room"
+    },
+    {
+      "name": "voice-bank",
+      "source": "./voice-bank",
+      "description": "Finds a person's own real lines by tag, so a draft can quote them word for word"
+    },
+    {
+      "name": "circuit-breaker",
+      "source": "./circuit-breaker",
+      "description": "Stops a scheduled job that keeps failing for the same reason"
+    },
+    {
+      "name": "size-guard",
+      "source": "./size-guard",
+      "description": "Fails a change that adds a large file to your git repo"
+    },
+    {
+      "name": "model-pick",
+      "source": "./model-pick",
+      "description": "Hook that blocks a subagent that starts without a named model"
+    },
+    {
+      "name": "injection-guard",
+      "source": "./injection-guard",
+      "description": "Hook that blocks a send to an address or link that came from fetched text"
+    }
+  ]
+}

@@ -40,6 +40,16 @@ $ echo $?
 
 ## Install it
 
+**As a plugin.** In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install injection-guard --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md). The hook is wired with `--fail-closed` and `"onFailure": "block"`, and it looks at every `mcp__` tool call. Then copy `injection_guard.example.json` somewhere outside the plugin, edit it, and set `INJECTION_GUARD_CONFIG` to its full path, for example under `env` in `.claude/settings.json`. Until you do, it runs on the built-in guesses.
+
+**By hand.**
+
 1. Copy `injection_guard.py` to `.claude/hooks/` in your project.
 2. Copy `injection_guard.example.json` to `.claude/hooks/injection_guard.json`. List your own tools that send, your tools that read outside text, and the addresses and links you trust.
 3. Add the block in `settings.example.json` to `.claude/settings.json`.

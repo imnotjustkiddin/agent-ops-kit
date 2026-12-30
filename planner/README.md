@@ -18,6 +18,16 @@ A ticket is skipped when it:
 - is on hold until a later date
 - has used up its attempts
 
+## Install it in Claude Code
+
+In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install planner --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md).
+
 ## Run it
 
 ```console

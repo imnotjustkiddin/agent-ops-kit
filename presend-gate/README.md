@@ -19,6 +19,16 @@ The rules live in a config file, and a script checks every step against them. An
 
 An unfilled `{{variable}}`, an empty body and a sequence with no steps always fail.
 
+## Install it in Claude Code
+
+In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install presend-gate --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md).
+
 ## Run it
 
 ```console

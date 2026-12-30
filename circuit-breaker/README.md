@@ -12,6 +12,16 @@ Put `breaker.py run` in front of the job. Every failed run gets a named cause, s
 
 Every six hours one test run, a probe, is let through. If it works, the breaker closes and the job is back to normal.
 
+## Install it in Claude Code
+
+In Claude Code 2.1.275 or later, one line installs it:
+
+```
+/plugin install circuit-breaker --marketplace imnotjustkiddin/agent-ops-kit
+```
+
+For older versions, see the [main README](../README.md).
+
 ## Run it
 
 ```console

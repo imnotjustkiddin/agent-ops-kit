@@ -4,8 +4,8 @@
 
 tickets.json: [{"key": "T-1", "priority": "High", "labels": ["candidate"], "age_days": 3, "attempts": 0,
 "done_when": "The page loads", "hold_until": "2030-01-01"}]. A ticket is skipped when it lacks the candidate
-label, carries a skip label, has no done_when line, is on hold until a future date, or has used its attempts. The rest sort by priority, then age. Prints the keys to
-start, up to the cap, and a reason for every skip.
+label, carries a skip label, has no done_when line, is on hold until a future date, or has used its attempts. The rest sort by priority, then age. Prints which tickets start,
+which wait when the cap is reached, and why each skipped ticket was excluded.
 """
 import argparse
 import datetime
@@ -37,6 +37,7 @@ def why_not(t, cfg, today):
 
 
 def plan(tickets, cfg=None, today=None):
+    """Return started keys, skipped key/reason pairs, and waiting keys."""
     unknown = sorted(set(cfg or {}) - set(DEFAULTS))
     if unknown:
         raise ValueError("unknown config key(s): " + ", ".join(unknown))  # a typo must not change the plan quietly
@@ -49,7 +50,9 @@ def plan(tickets, cfg=None, today=None):
     order = cfg["priority_order"]
     ready.sort(key=lambda t: (order.index(t["priority"]) if t.get("priority") in order else len(order),
                               -t.get("age_days", 0), t["key"]))
-    return [t["key"] for t in ready[:cfg["cap"]]], skipped
+    keys = [t["key"] for t in ready]
+    cap = cfg["cap"]
+    return keys[:cap], skipped, keys[cap:]
 
 
 def main(argv=None):
@@ -62,11 +65,14 @@ def main(argv=None):
         with open(a.config) as f:
             cfg = yaml.safe_load(f) or {}
     with open(a.tickets) as f:
-        start, skipped = plan(json.load(f), cfg)
+        start, skipped, waiting = plan(json.load(f), cfg)
     for k, r in skipped:
         print(f"skip {k}: {r}")
     for k in start:
         print(f"start {k}")
+    cap = cfg.get("cap", DEFAULTS["cap"])
+    for k in waiting:
+        print(f"wait {k}: over the cap of {cap}")
     return 0
 
 

@@ -3,5 +3,7 @@
  {"key": "T-2", "priority": "Low", "labels": ["candidate"], "age_days": 9, "done_when": "The footer year is current"},
  {"key": "T-3", "priority": "High", "labels": ["candidate", "human-only"], "done_when": "The contract is signed"},
  {"key": "T-4", "priority": "High", "labels": ["candidate"], "age_days": 5},
- {"key": "T-5", "priority": "Medium", "labels": ["candidate"], "attempts": 2, "done_when": "The nightly export finishes"}
+ {"key": "T-5", "priority": "Medium", "labels": ["candidate"], "attempts": 2, "done_when": "The nightly export finishes"},
+ {"key": "T-6", "priority": "Low", "labels": ["candidate"], "age_days": 2, "done_when": "The help page has a contact link"},
+ {"key": "T-7", "priority": "Low", "labels": ["candidate"], "age_days": 1, "done_when": "The sample report downloads"}
 ]

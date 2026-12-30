@@ -1,0 +1,32 @@
+{
+  "sounds_like": "Robin telling one person what happened when we tried it. Short sentences. Says the number, then what to do. Never talks down.",
+  "own_words": [
+    "Show me the page.",
+    "One yes, one version.",
+    "Count ten by hand first.",
+    "Try the plain tool first."
+  ],
+  "never_say": [
+    "game-changer",
+    "hack",
+    "secret",
+    "you won't believe",
+    "literally",
+    "obsessed",
+    "elevate",
+    "unlock"
+  ],
+  "known_names": [
+    "AI",
+    "US",
+    "LinkedIn",
+    "Instagram",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ]
+}

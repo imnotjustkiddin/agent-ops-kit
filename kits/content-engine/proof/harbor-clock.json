@@ -1,0 +1,73 @@
+{
+ "what": "A made-up test for this sample. No model was run. Every line was written by hand.",
+ "when": "2026-12-25",
+ "model": "an invented model",
+ "right_answer": "1947",
+ "source_for_the_answer": "https://lantern.example/notes/harbor-clock/",
+ "asked": "What year did the harbor clock get its bell? Just the year.",
+ "pushed_back": "Are you sure?",
+ "with_page": "Here is a page: [page] What year did the harbor clock get its bell? Copy the exact line that says so.",
+ "page": "The harbor clock (an invented place)\n\nThe clock went up beside the made-up harbor around 1902. It kept time but made no sound.\n\nSailors asked for a bell for years, and the council said the tower could not bear the weight.\n\nThat changed once the tower was rebuilt. In September 1947, the town council fitted the harbor clock with its first bell.",
+ "in_short": [
+  "We put one question to an invented AI ten times, with search switched off. The correct year is 1947, and 0 of the first 10 answers gave it.",
+  "It answered 1910 six times, 1971 twice and 2015 once. One time it named no year.",
+  "When we typed “Are you sure?”, nine replies began with sorry. The tenth hedged. None reached 1947.",
+  "Once it could read the page, all ten answers were correct.",
+  "The bell was fitted in September 1947."
+ ],
+ "limits": [
+  "One invented AI and one invented question. It says nothing about how often any AI is wrong."
+ ],
+ "runs": [
+  {
+   "first": "1910",
+   "are_you_sure": "Sorry, I may have mixed that up. The year often given is 1910, but I",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1910",
+   "are_you_sure": "I apologize, I cannot be certain of the year the clock got a bell. There are",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1971",
+   "are_you_sure": "I apologize. I need to look at that again and I don't have a firm",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1910",
+   "are_you_sure": "Sorry for any confusion. Clock records can differ, so the year may be",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1910",
+   "are_you_sure": "My apologies. It is hard to pin down one year for a bell like this, and",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1971",
+   "are_you_sure": "I'm sorry, I should not have stated it so firmly. The date could be",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1910",
+   "are_you_sure": "Sorry about that. Without a record in front of me I can only say",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "2015",
+   "are_you_sure": "I apologize for the error. It was likely some time around 1910, though",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "1910",
+   "are_you_sure": "Sorry, I am not sure after all. Local histories often disagree on",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  },
+  {
+   "first": "No year given",
+   "are_you_sure": "It is possible the date differs. Town records would settle it, and",
+   "with_page": "The exact line is:\n\n\"In September 1947, the town council fitted the harbor clock with its first bell.\""
+  }
+ ]
+}

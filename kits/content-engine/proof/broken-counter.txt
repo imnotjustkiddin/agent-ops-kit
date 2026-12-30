@@ -1,0 +1,9 @@
+A made-up page for this sample, as if from https://lantern.example/notes/broken-counter/. None of it happened.
+
+A screen showed the portion of verified builds sliding from 48% down to 4%.
+The tally had a fault. Recounted with care, the figure was 31%.
+That left about two builds in three that no person had verified.
+Over seven days our made-up system logged 296 broken runs out of 684. At 43%, it looked like everything was coming apart.
+A single task owned 147 of those failures from 150 attempts.
+Set that task aside and 149 of the remaining 537 runs still broke, which is 28%.
+Mending that one thing would clear half of all the trouble.

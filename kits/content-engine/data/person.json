@@ -1,0 +1,10 @@
+{
+  "note": "What a person decided in the demo. Practice. Robin hasn't approved any of these posts. Anything not listed here was approved as written.",
+  "by": "Practice approver",
+  "posts": {
+    "PR-03/linkedin": { "verdict": "edited", "find": "Eighteen isn't many.", "put": "That's 18 out of 184.", "why": "Say the number, and let them decide if it's many." },
+    "PR-05/x": { "verdict": "skipped", "why": "Too close to the Reel. Leave it out." },
+    "PR-06/tiktok": { "verdict": "edited", "find": "your team won't use it.", "put": "your team may not use it.", "why": "I can't see their team. Say may." }
+  },
+  "close_calls": { "PR-03": { "pick": "A", "why": "More people sent this one to a friend." }, "PR-08": { "pick": "B", "why": "I like how it owns up to the near miss." } }
+}

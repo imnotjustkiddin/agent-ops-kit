@@ -1,0 +1,6 @@
+A made-up page for this sample, as if from https://lantern.example/notes/file-search/. None of it happened.
+
+Our imaginary team made a search across every note it kept, so a helper could ask and be handed the right one. We tried it with 58 queries.
+For 93% of them the correct note showed among the first five hits.
+The thing worked and had been tried, yet not one task ever used it.
+We still treat it as a trial, and we say so.

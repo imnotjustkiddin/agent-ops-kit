@@ -1,0 +1,8 @@
+[
+  { "account": "howitworks_example", "platform": "instagram", "why": "Takes one hard idea and walks through it." },
+  { "account": "tooltide_example", "platform": "instagram", "why": "Shows tools to people who do not code." },
+  { "account": "buildbench_example", "platform": "instagram", "why": "Puts the finished thing on screen first." },
+  { "account": "newsdesk_example", "platform": "instagram", "why": "Tells one piece of news as a short story." },
+  { "account": "setupnotes.example", "platform": "instagram", "why": "Gives step by step setup." },
+  { "account": "freepicks_example", "platform": "instagram", "why": "Short lists for a younger crowd.", "from": "2027-02-23" }
+]

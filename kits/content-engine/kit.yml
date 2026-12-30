@@ -1,0 +1,52 @@
+id: content-engine
+title: Social content engine
+line: ai
+level: building
+order: 1
+promise: Run the whole social loop on made-up posts and results, from posts that did far better than usual to scripts, edits, a queue, results, and a second batch that changes because of the first.
+status: Working code
+does:
+  - Scores every post against that account's own usual views, and leaves out posts too new to judge
+  - Measures winners with code, and leaves the reading to a person or a model
+  - Writes script cards from questions people really asked, each with a proof behind it
+  - Sends back scripts that copy a studied post, run long, or ask for a comment nobody will answer
+  - Reads one long recording and works out two different edits of every card, with captions
+  - Draws the carousels, and gives each platform its own words
+  - Matches every number in a script to the lines you gave as proof, and shows you the pairs
+  - Waits for a named person to say yes to the exact words, pictures and edit, and lets that yes run out
+  - Holds a post about a real person until their permission covers it, and a paid post until it says so
+  - Reads results on time, and says too early until there's enough to judge
+  - Turns what it learned into a rule the next scripts are checked against
+doesnt:
+  - Know if a script is true, if an idea was reworded, or who's in a picture. It shows you what it couldn't check, and a person decides
+  - Post anything. It writes text files to a folder, and there's no live sender in the download
+  - Pull from a real platform. The sample is 157 made-up posts
+  - Film. A person does that
+  - Render the video. It writes the edit list and the captions, and your AI can make the video from them
+  - Write new scripts by itself. The sample drafts are written already. Your AI writes yours, and the kit checks them
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "For your own posts: a phone to film with, and proof for what you say"
+cost: The kit is free. Going live needs a way to collect posts, speech to text and a scheduler that you choose.
+time: 45 minutes to see it work and read the pages it makes
+system:
+  line: One loop. It starts with what people already watch and ask, and ends by changing the rules for the next batch.
+  stages:
+    - { t: Goals and voice, does: "Who it's for, what each platform's job is, and the words you'd never say.", hands: What a good post has to do, is: kit }
+    - { t: Find, does: Public posts from accounts you chose are scored against each account's own normal., hands: Posts at 3x or more, is: kit }
+    - { t: Take apart, does: "Code measures length, pace and cuts. Questions people asked are kept with their id.", hands: Shapes that won on three accounts, is: kit }
+    - { t: Script cards, does: "A real question, a proof and a shape become a card with five hooks.", hands: Two hooks and a cue word a beat, is: kit }
+    - { t: The script gate, does: "Sixteen checks. A copied line, a number that isn't in the proof, a person with no form or a rule we learned sends it back.", hands: Cards that a person reads, is: kit }
+    - { t: Shoot, does: "A person films the sheet in one go and says the card number out loud.", hands: One long recording, is: you }
+    - { t: Edit, does: "Keeps the last clean take, cuts the gaps, lands each cutaway on its word.", hands: Two different edits a card, is: kit }
+    - { t: Render, does: "A free video tool, which your AI can run, turns the edit list into video. Loudness and faces get checked.", hands: Finished files, is: you }
+    - { t: Trial, does: Both versions go to people who don't follow you. Read at 72 hours., hands: The opening strangers stayed for, is: kit }
+    - { t: Native versions, does: "The winner gets its own words, length and format on seven more places.", hands: Posts waiting for a yes, is: kit }
+    - { t: The queue, does: "Pacing, originality and approval. A changed word or picture needs a new yes.", hands: Approved posts with a day, is: kit }
+    - { t: Publish, does: "A scheduler sends them. The kit writes text files where that goes.", hands: The platform's own post id, is: you }
+    - { t: Read and score, does: "24 hours, 7 days, 30 days. Two numbers a platform, no early verdicts.", hands: A verdict or too early, is: kit }
+    - { t: Learn, does: One change becomes a rule once a person agrees., hands: The rules the next batch must pass, is: kit }
+  loop: New questions and the new rule both go into the next batch.
+  honest: Everything in the sample is made up, including the accounts, posts, numbers, proofs, questions, approvals and results. Nothing is sent. The scoring, checks, edit lists, captions, carousels, calendar and learning are real code. Pulling posts, writing new scripts, rendering and publishing are for you to connect.
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the main page for me and walk me through it in plain language: which posts did better than usual and against what, which scripts were sent back and why, how two edits came out of one recording, what rule was learned and how the second batch changed. Remind me that all the sample numbers are made up. Then follow the idea S-ask-01 from start to finish. After that, ask me, one question at a time, what my business does, who I'm talking to, what each platform is for, which accounts my customers already watch, and what I can prove, with a file or page for each proof. Show me each change before you save it. If I have no proof for something, leave it out. Don't connect a real service, post anything or approve anything for me. Never ask me to paste a password or key into this chat."

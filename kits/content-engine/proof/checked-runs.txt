@@ -1,0 +1,3 @@
+A made-up page for this sample, as if from https://lantern.example/notes/checked-runs/. None of it happened.
+
+At our pretend shop, we ease off only after twelve checked runs with 90% passing, and we return to full checks if it sinks below 65% over six or more. A high score never gives permission to sign, spend or commit.

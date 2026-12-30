@@ -1,0 +1,16 @@
+{
+  "today": "2027-01-04",
+  "score": { "bands": { "outlier": 3, "fast_lane": 5, "breakout": 10 }, "points_hours": [48, 168, 720], "one_read_after_hours": 168, "last_posts": 30, "need_baseline": 8, "drop_after_days": 120, "add_if": { "outliers": 2, "days": 30 } },
+  "pull": { "posts_per_account": 14, "price_per_1000": 2.6, "price_note": "A made-up example rate. Look up yours.", "month_limit": 2.0, "refresh_under_days": 7, "link_hours": 24 },
+  "teardown": { "per_run": 20 },
+  "pattern": { "winners": 3, "accounts": 3 },
+  "batch": { "first": 6, "next": 5, "test_share": 0.2 },
+  "edit": { "gap": 0.4, "keep_before": 0.1, "keep_after": 0.1, "fillers": ["um", "uh", "er", "erm"], "match": 0.9, "caption_words": 4, "cutaway_seconds": 2, "source": { "w": 2160, "h": 3840 }, "out": { "w": 1080, "h": 1920 }, "loudness": -14, "frames": { "wide": 1.0, "punch": 1.1, "tight": 1.25 } },
+  "calendar": { "start_after_days": 7, "card_every_days": 6, "hour": 17, "minutes_apart": 5, "ramp": [{ "from_day": 0, "a_day": 1 }, { "from_day": 14, "a_day": 2 }], "never_over": 3 },
+  "trial": { "read_hours": 72, "clear_gap": 3, "min_reach": 500, "duplicate_share": 0.25 },
+  "approval": { "good_for_days": 45 },
+  "original": { "look_back": 10, "same_limit": 6, "copy_words": 6, "caption_overlap": 0.5 },
+  "verdict": { "posts": 10, "age_days": 7, "over_days": 28, "clear_gap": 3 },
+  "learn": { "changes_a_week": 10 },
+  "snapshots": [{ "hours": 24, "late_after": 24 }, { "hours": 72, "late_after": 24, "only": "instagram-trial" }, { "hours": 168, "late_after": 48 }, { "hours": 720, "late_after": 72 }]
+}

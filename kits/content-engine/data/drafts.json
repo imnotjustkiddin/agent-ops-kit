@@ -1,0 +1,2180 @@
+{
+ "PR-01": [
+  {
+   "title": "Are you sure?",
+   "promise": "You'll know what to ask instead of “are you sure?”",
+   "why_now": "Most of us check AI by asking AI.",
+   "took": "The order: a belief people hold, a test that breaks it, then what to do.",
+   "change": "our own test and our own words",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Asking AI “are you sure?” doesn't make it right.",
+     "screen": "“Are you sure?”"
+    },
+    {
+     "kind": "question",
+     "text": "What year did the clock get its bell?",
+     "screen": "Take a guess"
+    },
+    {
+     "kind": "number",
+     "text": "Ten tries. Zero right answers. A lot of apologies.",
+     "screen": "0 for 10"
+    },
+    {
+     "kind": "break",
+     "text": "The harbor clock used to be silent. Ask AI when that changed.",
+     "screen": "The clock was silent"
+    },
+    {
+     "kind": "theirs",
+     "text": "It gave me an answer, and I didn't quite believe it.",
+     "screen": "Do you believe it?"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "The harbor clock used to be silent. We asked a small, free AI what year it got a bell. Ten tries, with web search off.",
+     "frame": "wide",
+     "cue": {
+      "word": "silent",
+      "asset": "silent-tower"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "It said 1910 six times, 1971 twice, and 2015 once. Once, it gave no year at all. None of those is right.",
+     "frame": "punch",
+     "cue": {
+      "word": "1910",
+      "asset": "ten-tries"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "So each time, we asked, are you sure? Nine times, it said sorry. It never did get it.",
+     "frame": "wide",
+     "cue": {
+      "word": "sorry",
+      "asset": "sorry-loop"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "It had nothing to look at, so it was guessing.",
+     "frame": "wide",
+     "cue": {
+      "word": "guessing",
+      "asset": "guessing-search"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "Then we gave it a page about the clock and said, copy the exact line that says so. Ten out of ten. It was 1947.",
+     "frame": "tight",
+     "cue": {
+      "word": "exact",
+      "asset": "history-page"
+     }
+    },
+    {
+     "id": "b6",
+     "say": "When it matters, give it the real page. Ask for the line. Then check the line is there.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "send",
+    "text": "Send this to the friend who drops AI answers into the group chat."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "in seven slides",
+    "the same three words"
+   ],
+   "v": {
+    "carousel": "What to ask instead of “are you sure?”, in seven slides. The test is real: ten tries, one small AI, one question.",
+    "reels": "We asked a small, free AI the same question ten times, then asked if it was sure. Nine times it apologized, and it stayed wrong. Give it the page and ask for the exact line. Send this to the friend who drops AI answers into the group chat.",
+    "tiktok": "How to check an AI answer: paste in the page it should be on, then ask it to copy the exact line that says so.",
+    "shorts": "Does asking AI “are you sure?” work? We tried it ten times",
+    "x": "We asked a small, free AI what year our made-up harbor clock got its bell. In ten tries it said 1910, 1971, 2015 and “No year.” It was 1947. With a page to read, it got ten out of ten.",
+    "threads": "What's the most confident wrong answer an AI has given you?\n\nHere's ours. It told us the harbor clock never got a bell. It apologized first.",
+    "linkedin": "When an AI answer looks off, most of us type the same three words.\n\nWe tested them. We asked a small, free AI what year our made-up harbor clock got its bell, ten times, with web search off. It said 1910 six times, 1971 twice and 2015 once, and once it gave no year. The answer is 1947.\n\nThen we asked if it was sure. It apologized or hedged every time and never got there.\n\nThe third try was different. We pasted in a short page about the clock, asked again and added one request: copy the exact line that says so. It was right ten times out of ten, and it showed us the line.\n\nThat's one small AI and one question we picked because it's hard, so it won't tell you how often AI is wrong. It does show what each question buys you. An apology isn't evidence. A line you can find on the page is.\n\nSo next time it matters, paste in the contract, the policy or the email, and ask for the line.\n\nWhat do you do when an answer doesn't feel right?",
+    "slides": [
+     {
+      "t": "Asking AI “are you sure?” doesn't make it right",
+      "b": "",
+      "art": "sign"
+     },
+     {
+      "t": "We asked when the clock got a bell",
+      "b": "A small, free AI. Ten tries. Web search off.",
+      "art": "sign"
+     },
+     {
+      "t": "0 out of 10",
+      "b": "1910 six times, 1971 twice, 2015 once, and once no year at all.",
+      "art": "tries"
+     },
+     {
+      "t": "Then we asked if it was sure",
+      "b": "Nine times, it said sorry. It never got to 1947.",
+      "art": "loop"
+     },
+     {
+      "t": "It was guessing",
+      "b": "It had nothing to look at.",
+      "art": "search"
+     },
+     {
+      "t": "So we gave it a page",
+      "b": "“Copy the exact line that says so.” Ten out of ten.",
+      "art": "page"
+     },
+     {
+      "t": "Give it the page. Ask for the line.",
+      "b": "Then check the line is really there.",
+      "art": "page"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-02": [
+  {
+   "title": "The job that failed 137 times",
+   "promise": "You'll know when a job should stop trying.",
+   "why_now": "More people are putting AI jobs on a timer.",
+   "took": "The order: show the result first, then go back to how it happened, then what to do.",
+   "change": "our own bad week",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "A job can fail 137 times and never tell you.",
+     "screen": "137 times in a row"
+    },
+    {
+     "kind": "question",
+     "text": "What if you left a server alone for six days?",
+     "screen": "Six days alone"
+    },
+    {
+     "kind": "number",
+     "text": "Six days. One job. 137 failures.",
+     "screen": "137 failures"
+    },
+    {
+     "kind": "break",
+     "text": "Go and find your longest losing streak.",
+     "screen": "Find your streak"
+    },
+    {
+     "kind": "theirs",
+     "text": "It'll probably work if we run it again.",
+     "screen": "Run it again?"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "One of our scheduled jobs failed 137 times in a row. It took six days. That's about 23 a day.",
+     "frame": "wide",
+     "cue": {
+      "word": "failed",
+      "asset": "failed-tries"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "The clock did its job. It was asked to start things, so it started them. Nobody had asked it to notice.",
+     "frame": "punch",
+     "cue": {
+      "word": "clock",
+      "asset": "clock-loop"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Some failures fix themselves, like a website that was busy. Others are a locked door. Try a hundred times and it's still locked.",
+     "frame": "wide",
+     "cue": {
+      "word": "locked",
+      "asset": "expired-plug"
+     },
+     "removable": true
+    },
+    {
+     "id": "b4",
+     "say": "Now, if the same known cause comes up twice, the job pauses for six hours. Then it gets one test run.",
+     "frame": "tight",
+     "cue": {
+      "word": "pauses",
+      "asset": "pause-switch"
+     }
+    },
+    {
+     "id": "b5",
+     "say": "If the test passes, it starts again. If not, it waits another six hours. So before a job runs without you, write down how many times it may fail.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this for the next job you put on a timer."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "a hundred times",
+    "seven slides"
+   ],
+   "v": {
+    "carousel": "When should a job stop trying? Seven slides, and the rule we use now. Keep it for the next thing you automate.",
+    "reels": "137 failures in six days, and nobody heard about it. Two of the same known cause now means a six-hour pause and one test run. Save this for the next job you put on a timer.",
+    "tiktok": "What to do when an automation keeps failing: count failures with the same cause, pause it, then let one test run through.",
+    "shorts": "This job failed 137 times in a row. Here's the rule we use now",
+    "x": "“Try again” is good advice for a dropped call and bad advice for a locked door. One of our jobs didn't know the difference and failed 137 times in six days.",
+    "threads": "What's the longest something at work kept failing before anybody noticed?\n\nOurs was six days. A scheduled job tried about 23 times a day, in perfect good humor.",
+    "linkedin": "One of our scheduled jobs failed 137 times in a row. It took six days.\n\nNothing was wrong with the scheduler. It had been asked to start a job at certain times, and it did. Nobody had asked it to notice.\n\nThe mistake is reasonable. If something fails, you try again. That works when a website was busy. It never works when a sign-in has expired, and from the outside both of them just say “failed”.\n\nSo now every failure gets its cause written down. If the same known cause comes up twice in a row, the job pauses for six hours. If we don't know the cause, it gets four tries. After the pause, one test run goes through. If that passes, the job carries on. If it doesn't, the six hours start over.\n\nThe question people skip is who hears about it. A job that pauses quietly is better than one that fails 137 times, but you'll still find out six days late.\n\nWhat's running in your business tonight that nobody would hear about if it stopped?",
+    "slides": [
+     {
+      "t": "A job can fail 137 times and never tell you",
+      "b": "",
+      "art": "tries"
+     },
+     {
+      "t": "Six days",
+      "b": "About 23 failures a day. The clock kept starting it.",
+      "art": "loop"
+     },
+     {
+      "t": "Some failures fix themselves",
+      "b": "A website was busy. Wait a moment and try again.",
+      "art": "loop"
+     },
+     {
+      "t": "Some don't",
+      "b": "A sign-in expired. The hundredth try is the same as the second.",
+      "art": "plug"
+     },
+     {
+      "t": "Same known cause twice?",
+      "b": "Pause for six hours. Nothing runs.",
+      "art": "switch"
+     },
+     {
+      "t": "Then one test run",
+      "b": "If it passes, carry on. If not, wait again.",
+      "art": "marks"
+     },
+     {
+      "t": "Decide when it stops before it starts",
+      "b": "Save this for the next job you put on a timer.",
+      "art": "list"
+     }
+    ]
+   }
+  },
+  {
+   "title": "The job that failed 137 times",
+   "promise": "You'll know when a job should stop trying.",
+   "why_now": "More people are putting AI jobs on a timer.",
+   "took": "The order: show the result first, then go back to how it happened, then what to do.",
+   "change": "our own bad week",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "A job can fail 137 times and never tell you.",
+     "screen": "137 times in a row"
+    },
+    {
+     "kind": "question",
+     "text": "How many times should a job fail before it stops?",
+     "screen": "When should it stop?"
+    },
+    {
+     "kind": "number",
+     "text": "Six days. One job. 137 failures.",
+     "screen": "137 failures"
+    },
+    {
+     "kind": "break",
+     "text": "Go and find your longest losing streak.",
+     "screen": "Find your streak"
+    },
+    {
+     "kind": "theirs",
+     "text": "It'll probably work if we run it again.",
+     "screen": "Run it again?"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "One of our scheduled jobs failed 137 times in a row. It took six days. That's about 23 a day.",
+     "frame": "wide",
+     "cue": {
+      "word": "failed",
+      "asset": "failed-tries"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "The clock did its job. It was asked to start things, so it started them. Nobody had asked it to notice.",
+     "frame": "punch",
+     "cue": {
+      "word": "clock",
+      "asset": "clock-loop"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Some failures fix themselves, like a website that was busy. Others are a locked door. Try a hundred times and it's still locked.",
+     "frame": "wide",
+     "cue": {
+      "word": "locked",
+      "asset": "expired-plug"
+     },
+     "removable": true
+    },
+    {
+     "id": "b4",
+     "say": "Now, if the same known cause comes up twice, the job pauses for six hours. Then it gets one test run.",
+     "frame": "tight",
+     "cue": {
+      "word": "pauses",
+      "asset": "pause-switch"
+     }
+    },
+    {
+     "id": "b5",
+     "say": "If the test passes, it starts again. If not, it waits another six hours. So before a job runs without you, write down how many times it may fail.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this for the next job you put on a timer."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "a hundred times",
+    "seven slides"
+   ],
+   "v": {
+    "carousel": "When should a job stop trying? Seven slides, and the rule we use now. Keep it for the next thing you automate.",
+    "reels": "137 failures in six days, and nobody heard about it. Two of the same known cause now means a six-hour pause and one test run. Save this for the next job you put on a timer.",
+    "tiktok": "What to do when an automation keeps failing: count failures with the same cause, pause it, then let one test run through.",
+    "shorts": "This job failed 137 times in a row. Here's the rule we use now",
+    "x": "“Try again” is good advice for a dropped call and bad advice for a locked door. One of our jobs didn't know the difference and failed 137 times in six days.",
+    "threads": "What's the longest something at work kept failing before anybody noticed?\n\nOurs was six days. A scheduled job tried about 23 times a day, in perfect good humor.",
+    "linkedin": "One of our scheduled jobs failed 137 times in a row. It took six days.\n\nNothing was wrong with the scheduler. It had been asked to start a job at certain times, and it did. Nobody had asked it to notice.\n\nThe mistake is reasonable. If something fails, you try again. That works when a website was busy. It never works when a sign-in has expired, and from the outside both of them just say “failed”.\n\nSo now every failure gets its cause written down. If the same known cause comes up twice in a row, the job pauses for six hours. If we don't know the cause, it gets four tries. After the pause, one test run goes through. If that passes, the job carries on. If it doesn't, the six hours start over.\n\nThe question people skip is who hears about it. A job that pauses quietly is better than one that fails 137 times, but you'll still find out six days late.\n\nWhat's running in your business tonight that nobody would hear about if it stopped?",
+    "slides": [
+     {
+      "t": "A job can fail 137 times and never tell you",
+      "b": "",
+      "art": "tries"
+     },
+     {
+      "t": "Six days",
+      "b": "About 23 failures a day. The clock kept starting it.",
+      "art": "loop"
+     },
+     {
+      "t": "Some failures fix themselves",
+      "b": "A website was busy. Wait a moment and try again.",
+      "art": "loop"
+     },
+     {
+      "t": "Some don't",
+      "b": "A sign-in expired. The hundredth try is the same as the second.",
+      "art": "plug"
+     },
+     {
+      "t": "Same known cause twice?",
+      "b": "Pause for six hours. Nothing runs.",
+      "art": "switch"
+     },
+     {
+      "t": "Then one test run",
+      "b": "If it passes, carry on. If not, wait again.",
+      "art": "marks"
+     },
+     {
+      "t": "Decide when it stops before it starts",
+      "b": "Save this for the next job you put on a timer.",
+      "art": "list"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-03": [
+  {
+   "title": "184 out of 184",
+   "promise": "You'll know what to ask when somebody shows you a perfect score.",
+   "why_now": "People are being shown AI test scores and asked to sign off on them.",
+   "took": "The order: a belief people hold, what broke it, then what to do.",
+   "change": "our own test, marked twice",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "A perfect score can mean the test is too easy.",
+     "screen": "184 out of 184"
+    },
+    {
+     "kind": "question",
+     "text": "Would you trust a test that nobody fails?",
+     "screen": "Nobody failed?"
+    },
+    {
+     "kind": "number",
+     "text": "Eighteen wrong answers got full marks.",
+     "screen": "18 got through"
+    },
+    {
+     "kind": "break",
+     "text": "Open five of the failures and read them.",
+     "screen": "Read five"
+    },
+    {
+     "kind": "theirs",
+     "text": "It passed everything, so we're good to go.",
+     "screen": "It passed!"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "We tested a help bot on 184 practice chats. It passed all of them.",
+     "frame": "wide",
+     "cue": {
+      "word": "passed",
+      "asset": "passing-marks"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "Then we made the marking stricter and used it on the same saved answers. Not one word of them had changed.",
+     "frame": "punch",
+     "cue": {
+      "word": "stricter",
+      "asset": "stricter-marks"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "This time, 166 passed. Eighteen had been wrong all along.",
+     "frame": "tight",
+     "cue": {
+      "word": "eighteen",
+      "asset": "score-bars"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "We only know that because we'd kept the answers. If the answers and the test both change, you can't tell which one moved.",
+     "frame": "wide",
+     "cue": {
+      "word": "kept",
+      "asset": "saved-pages"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "So keep the answers. And when somebody shows you a score, ask to read five of the failures. If nobody has them handy, nobody has read them.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "none",
+    "text": ""
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "read five",
+    "five of the failures",
+    "open five",
+    "marked twice",
+    "98% or a 100%",
+    "prefer the 98",
+    "two failures i can go and read"
+   ],
+   "v": {
+    "reels": "Same answers, marked twice. The first time, everything passed. The second time, 18 didn't. Keep the answers, so you can always check the checker.",
+    "tiktok": "How to check an AI test score: save every answer, make the marking stricter, and mark the same answers again.",
+    "shorts": "Our AI passed 184 out of 184. Then we marked it again",
+    "x": "184 out of 184 passed. We made the marking stricter and ran it on the same saved answers. 166 passed. The answers hadn't changed. We had.",
+    "threads": "Would you rather be shown a 98% or a 100%?\n\nI've started to prefer the 98. It means somebody has two failures I can go and read.",
+    "linkedin": "We had 184 test chats for a help bot, and it passed every one.\n\nThen we made the marking stricter and used it on the same saved answers. Not one word had changed. This time 166 passed.\n\nEighteen isn't many. But all of those answers had been given full marks. Some were friendly and well written, and they strayed outside the bot's job. A check that looks for rude or broken answers waves those straight through.\n\nWe found it because we'd saved the answers along with the scores. If we'd changed the marking and collected fresh answers, the score would have dropped and we'd have argued about which one was to blame. Hold the answers still, change the ruler, and any difference is about the ruler.\n\nThese were test chats, so they can't tell me how often it's wrong with a real person. I'd ask that about any score you're shown.\n\nThen ask to read five of the failures. If nobody has them handy, nobody has read them.\n\nWhen did a test last tell you something you didn't want to hear?",
+    "slides": [
+     {
+      "t": "A perfect score can mean the test is too easy",
+      "b": "",
+      "art": "marks"
+     },
+     {
+      "t": "184 out of 184",
+      "b": "A help bot passed every practice chat.",
+      "art": "marks"
+     },
+     {
+      "t": "So we marked it again",
+      "b": "Stricter checks. The same saved answers.",
+      "art": "versions"
+     },
+     {
+      "t": "166 passed",
+      "b": "Eighteen had been wrong all along.",
+      "art": "bars"
+     },
+     {
+      "t": "How we knew",
+      "b": "We'd kept the answers. Only the marking had moved.",
+      "art": "pages"
+     },
+     {
+      "t": "What to ask",
+      "b": "“Can I read five of the failures?”",
+      "art": "search"
+     },
+     {
+      "t": "A test that never fails has stopped asking",
+      "b": "Keep the answers. Check the checker.",
+      "art": "marks"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-04": [
+  {
+   "title": "The number that scared us",
+   "promise": "You'll know what to do in the first ten minutes after a scary number.",
+   "why_now": "The first dashboards of the year are landing.",
+   "took": "The order: show the result first, then go back to what caused it, then what to do.",
+   "change": "our own dashboard",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Our dashboard said the share of builds we'd checked had fallen from forty-eight percent all the way down to just four.",
+     "screen": "48% to 4%"
+    },
+    {
+     "kind": "question",
+     "text": "Is the number wrong, or is the work wrong?",
+     "screen": "Which one is broken?"
+    },
+    {
+     "kind": "number",
+     "text": "48, then 4. The truth was 31.",
+     "screen": "48, 4 or 31?"
+    },
+    {
+     "kind": "break",
+     "text": "Count ten by hand before you panic.",
+     "screen": "Count ten"
+    },
+    {
+     "kind": "theirs",
+     "text": "The dashboard says everything is falling apart.",
+     "screen": "Everything's falling apart"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "Our dashboard said the share of builds we'd checked had dropped from 48% to 4%. That looks like a collapse.",
+     "frame": "wide",
+     "cue": {
+      "word": "dashboard",
+      "asset": "dashboard-gauge"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "The counter was broken. Counted properly, it was 31.",
+     "frame": "punch",
+     "cue": {
+      "word": "broken",
+      "asset": "broken-gauge"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "It's tempting to relax there. But 31% means about two in three had nobody checking them.",
+     "frame": "wide",
+     "cue": {
+      "word": "three",
+      "asset": "real-bars"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "And no alarm had gone off. We came across it in a review.",
+     "frame": "wide",
+     "cue": {
+      "word": "alarm",
+      "asset": "alarm-switch"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "So before you fix the work, check the counter. Take ten things, count them by hand, and see if the screen agrees. Then fix whatever is really wrong.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this for the next number that scares you."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "count ten",
+    "ten things",
+    "ten items",
+    "first ten minutes"
+   ],
+   "v": {
+    "reels": "48%, then 4%. The counter was broken, and the true number was still poor. Check the counter first, then fix what's really wrong. Save this for the next number that scares you.",
+    "tiktok": "How to check a dashboard number: take ten items, count them by hand, and compare that with what the screen says.",
+    "shorts": "Our dashboard fell from 48% to 4%. It was wrong, and so were we",
+    "x": "The dashboard said 4%. The truth was 31%. The false alarm was easy to enjoy, right up until we remembered 31% is bad.",
+    "threads": "Everybody audits bad news.\n\nWhen did you last check a number because it suddenly looked good?",
+    "linkedin": "Our dashboard once said the share of builds that somebody had checked had fallen from 48% to 4%.\n\nThe counter was broken. When we worked it out properly, the real rate was 31%.\n\nThere's a tempting way to end that story, which is that it was a false alarm and everybody relaxed. But 31% is a poor number. About two builds in three had nobody's name behind them. If we'd stopped at “the counter was broken”, we'd have thrown out the real problem along with the false one.\n\nThe part that still bothers me is that no alarm went off. A number that matters fell to 4%, on a screen, and the system had no opinion about it.\n\nSo here's what I'd do before trusting the next one. Feed the counter ten items you've already counted by hand. Do it again when it surprises you, good or bad. And write down in advance which number should wake somebody up.\n\nWhich number on your dashboard has nobody ever checked by hand?",
+    "slides": [
+     {
+      "t": "The scary number was wrong, and the real one was bad",
+      "b": "",
+      "art": "gauge"
+     },
+     {
+      "t": "48% to 4%",
+      "b": "That's what the dashboard said about our checked builds.",
+      "art": "gauge"
+     },
+     {
+      "t": "The counter was broken",
+      "b": "So we worked it out again.",
+      "art": "search"
+     },
+     {
+      "t": "It was 31%",
+      "b": "Better than 4. Still about two in three with nobody checking.",
+      "art": "bars"
+     },
+     {
+      "t": "No alarm went off",
+      "b": "We came across it in a review.",
+      "art": "switch"
+     },
+     {
+      "t": "Count ten by hand",
+      "b": "Does the screen agree with you?",
+      "art": "list"
+     },
+     {
+      "t": "Check the counter, then the work",
+      "b": "Save this for the next number that scares you.",
+      "art": "gauge"
+     }
+    ]
+   }
+  },
+  {
+   "title": "The number that scared us",
+   "promise": "You'll know what to do in the first ten minutes after a scary number.",
+   "why_now": "The first dashboards of the year are landing.",
+   "took": "The order: show the result first, then go back to what caused it, then what to do.",
+   "change": "our own dashboard",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "The scary number was wrong, and the real one was bad.",
+     "screen": "4%? Not quite"
+    },
+    {
+     "kind": "question",
+     "text": "Is the number wrong, or is the work wrong?",
+     "screen": "Which one is broken?"
+    },
+    {
+     "kind": "number",
+     "text": "48, then 4. The truth was 31.",
+     "screen": "48, 4 or 31?"
+    },
+    {
+     "kind": "break",
+     "text": "Count ten by hand before you panic.",
+     "screen": "Count ten"
+    },
+    {
+     "kind": "theirs",
+     "text": "The dashboard says everything is falling apart.",
+     "screen": "Everything's falling apart"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "Our dashboard said the share of builds we'd checked had dropped from 48% to 4%. That looks like a collapse.",
+     "frame": "wide",
+     "cue": {
+      "word": "dashboard",
+      "asset": "dashboard-gauge"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "The counter was broken. Counted properly, it was 31.",
+     "frame": "punch",
+     "cue": {
+      "word": "broken",
+      "asset": "broken-gauge"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "It's tempting to relax there. But 31% means about two in three had nobody checking them.",
+     "frame": "wide",
+     "cue": {
+      "word": "three",
+      "asset": "real-bars"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "And no alarm had gone off. We came across it in a review.",
+     "frame": "wide",
+     "cue": {
+      "word": "alarm",
+      "asset": "alarm-switch"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "So before you fix the work, check the counter. Take ten things, count them by hand, and see if the screen agrees. Then fix whatever is really wrong.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this for the next number that scares you."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "count ten",
+    "ten things",
+    "ten items",
+    "first ten minutes"
+   ],
+   "v": {
+    "reels": "48%, then 4%. The counter was broken, and the true number was still poor. Check the counter first, then fix what's really wrong. Save this for the next number that scares you.",
+    "tiktok": "How to check a dashboard number: take ten items, count them by hand, and compare that with what the screen says.",
+    "shorts": "Our dashboard fell from 48% to 4%. It was wrong, and so were we",
+    "x": "The dashboard said 4%. The truth was 31%. The false alarm was easy to enjoy, right up until we remembered 31% is bad.",
+    "threads": "Everybody audits bad news.\n\nWhen did you last check a number because it suddenly looked good?",
+    "linkedin": "Our dashboard once said the share of builds that somebody had checked had fallen from 48% to 4%.\n\nThe counter was broken. When we worked it out properly, the real rate was 31%.\n\nThere's a tempting way to end that story, which is that it was a false alarm and everybody relaxed. But 31% is a poor number. About two builds in three had nobody's name behind them. If we'd stopped at “the counter was broken”, we'd have thrown out the real problem along with the false one.\n\nThe part that still bothers me is that no alarm went off. A number that matters fell to 4%, on a screen, and the system had no opinion about it.\n\nSo here's what I'd do before trusting the next one. Feed the counter ten items you've already counted by hand. Do it again when it surprises you, good or bad. And write down in advance which number should wake somebody up.\n\nWhich number on your dashboard has nobody ever checked by hand?",
+    "slides": [
+     {
+      "t": "The scary number was wrong, and the real one was bad",
+      "b": "",
+      "art": "gauge"
+     },
+     {
+      "t": "48% to 4%",
+      "b": "That's what the dashboard said about our checked builds.",
+      "art": "gauge"
+     },
+     {
+      "t": "The counter was broken",
+      "b": "So we worked it out again.",
+      "art": "search"
+     },
+     {
+      "t": "It was 31%",
+      "b": "Better than 4. Still about two in three with nobody checking.",
+      "art": "bars"
+     },
+     {
+      "t": "No alarm went off",
+      "b": "We came across it in a review.",
+      "art": "switch"
+     },
+     {
+      "t": "Count ten by hand",
+      "b": "Does the screen agree with you?",
+      "art": "list"
+     },
+     {
+      "t": "Check the counter, then the work",
+      "b": "Save this for the next number that scares you.",
+      "art": "gauge"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-05": [
+  {
+   "title": "One job did half of it",
+   "promise": "You'll know where to look first when everything seems to be failing.",
+   "why_now": "It's the week people read last year's numbers.",
+   "took": "The order: a belief people hold, what broke it, then what to do.",
+   "change": "our own list of failures",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Half of our failures came from one job.",
+     "screen": "One job did this"
+    },
+    {
+     "kind": "question",
+     "text": "When everything is failing, where do you look first?",
+     "screen": "Where do you look?"
+    },
+    {
+     "kind": "number",
+     "text": "296 failures. 147 from the same place.",
+     "screen": "147 of 296"
+    },
+    {
+     "kind": "break",
+     "text": "Sort the list before you fix anything.",
+     "screen": "Sort it first"
+    },
+    {
+     "kind": "theirs",
+     "text": "It feels like everything's broken this week.",
+     "screen": "Everything's broken"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "In one week, 296 of our 684 automatic runs failed. That's 43%. It reads like a whole system falling over.",
+     "frame": "wide",
+     "cue": {
+      "word": "failed",
+      "asset": "failure-bars"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "Then we sorted the failures by job. One job had 147 of them, and it had only run 150 times.",
+     "frame": "punch",
+     "cue": {
+      "word": "sorted",
+      "asset": "sorted-list"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Take that one out, and 28% of the rest still failed. So a second problem was hiding behind the loud one.",
+     "frame": "wide",
+     "cue": {
+      "word": "second",
+      "asset": "second-search"
+     },
+     "removable": true
+    },
+    {
+     "id": "b4",
+     "say": "The average said every job was close to a coin toss. No job behaved like that.",
+     "frame": "tight",
+     "cue": {
+      "word": "average",
+      "asset": "average-gauge"
+     }
+    },
+    {
+     "id": "b5",
+     "say": "So sort the list first. By job, by customer, by day. Fix the loud one, then count again.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "comment",
+    "text": "Comment LIST for our sheet."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "v": {
+    "reels": "43% of our runs failed in a week. Sorted by job, one of them did half the damage. Sort first, then fix. Send this to whoever reads the Monday numbers.",
+    "tiktok": "Everything failing at once? Sort the failures by job, by customer and by day before you change anything.",
+    "shorts": "43% of our runs failed. One job did half of it",
+    "x": "296 of 684 runs failed in a week. Sorted by job, 147 of them came from one.",
+    "threads": "“Everything's broken” usually has a list behind it.\n\nWhat was at the top the last time you sorted yours?",
+    "linkedin": "In one week, 296 of our 684 automatic runs failed. That's 43%, and it reads like a system falling apart.\n\nThen we sorted the failures by job. One job had 147 of them, out of 150 tries.\n\nTake that job out, and 149 of the other 537 runs failed, which is 28%. So the headline was true, and it still pointed us at the wrong place. One repair would deal with about half the failures. It would also uncover a second problem of about the same size, spread thinly over everything else. Nobody would have noticed that one while the loud one was running.\n\nI think averages do this more often than we admit. “Forty-three percent of runs fail” makes every job sound like a coin toss. One failed almost every time and the rest failed sometimes.\n\nThe useful habit is to break the total apart before anybody explains it. Once somebody has offered a theory in the meeting, the room starts collecting evidence for it.\n\nWhat would you see if you sorted last month's problems by where they came from?",
+    "slides": [
+     {
+      "t": "Half of our failures came from one job",
+      "b": "",
+      "art": "bars"
+     },
+     {
+      "t": "296 of 684 runs failed",
+      "b": "In one week. That's 43%.",
+      "art": "bars"
+     },
+     {
+      "t": "Then we sorted the list",
+      "b": "By job, with the biggest at the top.",
+      "art": "list"
+     },
+     {
+      "t": "One job had 147",
+      "b": "It had only run 150 times.",
+      "art": "tries"
+     },
+     {
+      "t": "Take it out",
+      "b": "28% of the rest still failed. That's a second problem.",
+      "art": "search"
+     },
+     {
+      "t": "Sort before you explain",
+      "b": "By job. By customer. By day.",
+      "art": "list"
+     },
+     {
+      "t": "Fix the loud one, then count again",
+      "b": "Send this to whoever reads the Monday numbers.",
+      "art": "bars"
+     }
+    ]
+   }
+  },
+  {
+   "title": "One job did half of it",
+   "promise": "You'll know where to look first when everything seems to be failing.",
+   "why_now": "It's the week people read last year's numbers.",
+   "took": "The order: a belief people hold, what broke it, then what to do.",
+   "change": "our own list of failures",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Half of our failures came from one job.",
+     "screen": "One job did this"
+    },
+    {
+     "kind": "question",
+     "text": "When everything is failing, where do you look first?",
+     "screen": "Where do you look?"
+    },
+    {
+     "kind": "number",
+     "text": "296 failures. 147 from the same place.",
+     "screen": "147 of 296"
+    },
+    {
+     "kind": "break",
+     "text": "Sort the list before you fix anything.",
+     "screen": "Sort it first"
+    },
+    {
+     "kind": "theirs",
+     "text": "It feels like everything's broken this week.",
+     "screen": "Everything's broken"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "In one week, 296 of our 684 automatic runs failed. That's 43%. It reads like a whole system falling over.",
+     "frame": "wide",
+     "cue": {
+      "word": "failed",
+      "asset": "failure-bars"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "Then we sorted the failures by job. One job had 147 of them, and it had only run 150 times.",
+     "frame": "punch",
+     "cue": {
+      "word": "sorted",
+      "asset": "sorted-list"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Take that one out, and 28% of the rest still failed. So a second problem was hiding behind the loud one.",
+     "frame": "wide",
+     "cue": {
+      "word": "second",
+      "asset": "second-search"
+     },
+     "removable": true
+    },
+    {
+     "id": "b4",
+     "say": "The average said every job was close to a coin toss. No job behaved like that.",
+     "frame": "tight",
+     "cue": {
+      "word": "average",
+      "asset": "average-gauge"
+     }
+    },
+    {
+     "id": "b5",
+     "say": "So sort the list first. By job, by customer, by day. Fix the loud one, then count again.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "send",
+    "text": "Send this to whoever reads the Monday numbers."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "v": {
+    "reels": "43% of our runs failed in a week. Sorted by job, one of them did half the damage. Sort first, then fix. Send this to whoever reads the Monday numbers.",
+    "tiktok": "Everything failing at once? Sort the failures by job, by customer and by day before you change anything.",
+    "shorts": "43% of our runs failed. One job did half of it",
+    "x": "296 of 684 runs failed in a week. Sorted by job, 147 of them came from one.",
+    "threads": "“Everything's broken” usually has a list behind it.\n\nWhat was at the top the last time you sorted yours?",
+    "linkedin": "In one week, 296 of our 684 automatic runs failed. That's 43%, and it reads like a system falling apart.\n\nThen we sorted the failures by job. One job had 147 of them, out of 150 tries.\n\nTake that job out, and 149 of the other 537 runs failed, which is 28%. So the headline was true, and it still pointed us at the wrong place. One repair would deal with about half the failures. It would also uncover a second problem of about the same size, spread thinly over everything else. Nobody would have noticed that one while the loud one was running.\n\nI think averages do this more often than we admit. “Forty-three percent of runs fail” makes every job sound like a coin toss. One failed almost every time and the rest failed sometimes.\n\nThe useful habit is to break the total apart before anybody explains it. Once somebody has offered a theory in the meeting, the room starts collecting evidence for it.\n\nWhat would you see if you sorted last month's problems by where they came from?",
+    "slides": [
+     {
+      "t": "Half of our failures came from one job",
+      "b": "",
+      "art": "bars"
+     },
+     {
+      "t": "296 of 684 runs failed",
+      "b": "In one week. That's 43%.",
+      "art": "bars"
+     },
+     {
+      "t": "Then we sorted the list",
+      "b": "By job, with the biggest at the top.",
+      "art": "list"
+     },
+     {
+      "t": "One job had 147",
+      "b": "It had only run 150 times.",
+      "art": "tries"
+     },
+     {
+      "t": "Take it out",
+      "b": "28% of the rest still failed. That's a second problem.",
+      "art": "search"
+     },
+     {
+      "t": "Sort before you explain",
+      "b": "By job. By customer. By day.",
+      "art": "list"
+     },
+     {
+      "t": "Fix the loud one, then count again",
+      "b": "Send this to whoever reads the Monday numbers.",
+      "art": "bars"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-06": [
+  {
+   "title": "93%, and nobody used it",
+   "promise": "You'll know what to settle before you build a search over your files.",
+   "why_now": "It's the month people plan what to build.",
+   "took": "The order: show the result first, then go back to how it happened, then what to do.",
+   "change": "our own search",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "We built a very good search, and nobody used it.",
+     "screen": "93%. Used by nobody."
+    },
+    {
+     "kind": "question",
+     "text": "What good is a 93% score if nobody uses it?",
+     "screen": "93% of what?"
+    },
+    {
+     "kind": "number",
+     "text": "93% right. No job using it.",
+     "screen": "93% and nobody"
+    },
+    {
+     "kind": "break",
+     "text": "Before you build it, name who'll use it.",
+     "screen": "Name one user"
+    },
+    {
+     "kind": "theirs",
+     "text": "Let's just give the AI all our files.",
+     "screen": "All the files?"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "We built a search over our own pages, so an AI could ask a question and get the right one.",
+     "frame": "wide",
+     "cue": {
+      "word": "search",
+      "asset": "own-search"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "We tested it on 58 questions. The right page came up in the top five 93% of the time.",
+     "frame": "punch",
+     "cue": {
+      "word": "tested",
+      "asset": "tested-marks"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Then we looked for the jobs that were using it. There weren't any.",
+     "frame": "tight",
+     "cue": {
+      "word": "looked",
+      "asset": "empty-list"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "The score told us the search was good. It didn't tell us where it would fit in anybody's day.",
+     "frame": "wide",
+     "cue": {
+      "word": "score",
+      "asset": "score-gauge"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "If I did it again, I'd pick one job that keeps getting facts wrong. I'd give it the plainest search I could. Then I'd see if the job got better.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "none",
+    "text": ""
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "v": {
+    "reels": "A 93% score and no users. Next time we start with one job that gets facts wrong, and the plainest search we can build.",
+    "tiktok": "Building an AI search over your documents? Pick the one job that needs it before you build anything. Without that, your team won't use it.",
+    "shorts": "Our search scored 93%. Nobody used it",
+    "x": "We tested our own search on 58 questions and it found the right page 93% of the time. Number of jobs using it: none.",
+    "threads": "What did your team build that worked really well and never got used?\n\nOurs is a search over our own pages. It still works. It's still waiting.",
+    "linkedin": "We built a search over all of our own pages, so an AI could ask a question and get the right one back.\n\nWe tested it on 58 questions. The right page came up in the top five 93% of the time.\n\nThen we checked how many of our working jobs were using it. None.\n\nIt had been built and it had been tested, and nothing called it. The score answered whether the search was good. It left open which job would use it first, or what that job would stop doing instead.\n\nIf I were starting again, I'd work the other way around. I'd pick one job that was getting facts wrong. I'd wire in the crudest search I could. Then I'd look at whether the job got better, and only after that would I work on the score.\n\nIt's still an experiment today, and that's how I describe it.\n\nWhat have you built that scored well and never found its job?",
+    "slides": [
+     {
+      "t": "We built a very good search, and nobody used it",
+      "b": "",
+      "art": "search"
+     },
+     {
+      "t": "The idea",
+      "b": "An AI asks a question and gets the right page.",
+      "art": "pages"
+     },
+     {
+      "t": "The test",
+      "b": "58 questions. The right page was in the top five 93% of the time.",
+      "art": "marks"
+     },
+     {
+      "t": "The jobs using it",
+      "b": "None.",
+      "art": "list"
+     },
+     {
+      "t": "What the score missed",
+      "b": "It said the search was good. It didn't say who needed it.",
+      "art": "gauge"
+     },
+     {
+      "t": "Next time",
+      "b": "One job that gets facts wrong. The plainest search we can build.",
+      "art": "list"
+     },
+     {
+      "t": "Start with the job",
+      "b": "Then work on the score.",
+      "art": "search"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-07": [
+  {
+   "title": "It had the page and still missed it",
+   "promise": "You'll know how to tell if a fix to your files really worked.",
+   "why_now": "It's the next question after “give it the page”.",
+   "took": "The order: show the result first, then go back to how, then what to do.",
+   "change": "our own exam",
+   "hooks": [
+    {
+     "kind": "question",
+     "text": "Why is it still wrong when it has the page?",
+     "screen": "It had the page"
+    },
+    {
+     "kind": "claim",
+     "text": "Having the page isn't the same as finding the answer.",
+     "screen": "Had it. Missed it."
+    },
+    {
+     "kind": "number",
+     "text": "Three out of six. Then three out of six again.",
+     "screen": "Still 3 of 6"
+    },
+    {
+     "kind": "break",
+     "text": "Don't test a fix with the questions you fixed.",
+     "screen": "Keep some back"
+    },
+    {
+     "kind": "theirs",
+     "text": "I gave it the page and it's still wrong.",
+     "screen": "But I gave it the page"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "Giving it the page helps a lot. But the answer can be there in other words, and the AI can still miss it.",
+     "frame": "wide",
+     "cue": {
+      "word": "page",
+      "asset": "open-page"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "We gave a plain little page reader 33 questions about a practice bakery. It got the answer right 27 times.",
+     "frame": "punch",
+     "cue": {
+      "word": "answer",
+      "asset": "exam-marks"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Then we rewrote nine sections and asked again. This time it got 30. The reader hadn't changed. The pages had.",
+     "frame": "tight",
+     "cue": {
+      "word": "rewrote",
+      "asset": "rewritten-versions"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "But six questions we'd kept back stayed at three. The other three answers were on a page all along, in other words.",
+     "frame": "wide",
+     "cue": {
+      "word": "six",
+      "asset": "fresh-list"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "So write your pages in the words people ask with. And keep a few questions back, so you can see what the fix really did.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this before you point an AI at your files."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "v": {
+    "reels": "27 right out of 33. We rewrote nine sections and it got 30. The questions we'd kept back didn't move, so now we know what the fix did. Save this before you point an AI at your files.",
+    "tiktok": "AI still wrong when you give it the document? The answer may be in there, in other words. Write the page the way people ask, then test it with questions you haven't used yet.",
+    "shorts": "The answer was on the page. It still missed it",
+    "x": "Our page reader answered 27 of 33 questions. Nine rewritten sections later, it answered 30, with the same reader. The six we'd kept back? 3 before and 3 after.",
+    "threads": "The six questions we'd kept back are my favorite part of this test.\n\nThe rest went up after the rewrite. Those stayed at 3 out of 6, and without them we'd have thought the whole thing got smarter.",
+    "linkedin": "Somebody fixes the company handbook, the AI scores better, and everybody relaxes. I'd ask one more question first. Better at what?\n\nWe tested a very plain page reader on a practice bakery, with 33 questions. The first time, it gave the right answer to 27.\n\nThen we rewrote nine sections and ran the same exam. It got 30. We hadn't touched the reader. Only the pages were different.\n\nThat looks like progress, and it is. But we'd also kept six questions back that nobody studied for. Those scored 3 before and 3 after. So the rewrite helped the questions it was written for and didn't make the thing any smarter.\n\nHere's the useful part. The three it missed weren't gaps. The answers were on a page all along, in other words than the question used.\n\nSo if your AI misses something, open the page before you shop for a cleverer model. Is it written the way your customers ask?\n\nWhich page in your company does everybody still have to ask about?",
+    "slides": [
+     {
+      "t": "Having the page isn't the same as finding the answer",
+      "b": "",
+      "art": "page"
+     },
+     {
+      "t": "33 questions",
+      "b": "About a practice bakery, for a very plain page reader.",
+      "art": "marks"
+     },
+     {
+      "t": "27 right",
+      "b": "So we looked at what it got wrong.",
+      "art": "bars"
+     },
+     {
+      "t": "We rewrote nine sections",
+      "b": "The reader stayed the same.",
+      "art": "versions"
+     },
+     {
+      "t": "30 right",
+      "b": "Only the pages had changed.",
+      "art": "bars"
+     },
+     {
+      "t": "Six we'd kept back",
+      "b": "3 right before, 3 right after. The answers were there, in other words.",
+      "art": "list"
+     },
+     {
+      "t": "Write it the way people ask",
+      "b": "Save this before you point an AI at your files.",
+      "art": "page"
+     }
+    ]
+   }
+  },
+  {
+   "title": "It had the page and still missed it",
+   "promise": "You'll know how to tell if a fix to your files really worked.",
+   "why_now": "It's the next question after “give it the page”.",
+   "took": "The order: show the result first, then go back to how, then what to do.",
+   "change": "our own exam",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Having the page isn't the same as finding the answer.",
+     "screen": "Had it. Missed it."
+    },
+    {
+     "kind": "claim",
+     "text": "AI can have the answer on file and still miss it.",
+     "screen": "It had the page"
+    },
+    {
+     "kind": "number",
+     "text": "Three out of six. Then three out of six again.",
+     "screen": "Still 3 of 6"
+    },
+    {
+     "kind": "break",
+     "text": "Don't test a fix with the questions you fixed.",
+     "screen": "Keep some back"
+    },
+    {
+     "kind": "theirs",
+     "text": "I gave it the page and it's still wrong.",
+     "screen": "But I gave it the page"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "Giving it the page helps a lot. But the answer can be there in other words, and the AI can still miss it.",
+     "frame": "wide",
+     "cue": {
+      "word": "page",
+      "asset": "open-page"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "We gave a plain little page reader 33 questions about a practice bakery. It got the answer right 27 times.",
+     "frame": "punch",
+     "cue": {
+      "word": "answer",
+      "asset": "exam-marks"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Then we rewrote nine sections and asked again. This time it got 30. The reader hadn't changed. The pages had.",
+     "frame": "tight",
+     "cue": {
+      "word": "rewrote",
+      "asset": "rewritten-versions"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "But six questions we'd kept back stayed at three. The other three answers were on a page all along, in other words.",
+     "frame": "wide",
+     "cue": {
+      "word": "six",
+      "asset": "fresh-list"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "So write your pages in the words people ask with. And keep a few questions back, so you can see what the fix really did.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this before you point an AI at your files."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "v": {
+    "reels": "27 right out of 33. We rewrote nine sections and it got 30. The questions we'd kept back didn't move, so now we know what the fix did. Save this before you point an AI at your files.",
+    "tiktok": "AI still wrong when you give it the document? The answer may be in there, in other words. Write the page the way people ask, then test it with questions you haven't used yet.",
+    "shorts": "The answer was on the page. It still missed it",
+    "x": "Our page reader answered 27 of 33 questions. Nine rewritten sections later, it answered 30, with the same reader. The six we'd kept back? 3 before and 3 after.",
+    "threads": "The six questions we'd kept back are my favorite part of this test.\n\nThe rest went up after the rewrite. Those stayed at 3 out of 6, and without them we'd have thought the whole thing got smarter.",
+    "linkedin": "Somebody fixes the company handbook, the AI scores better, and everybody relaxes. I'd ask one more question first. Better at what?\n\nWe tested a very plain page reader on a practice bakery, with 33 questions. The first time, it gave the right answer to 27.\n\nThen we rewrote nine sections and ran the same exam. It got 30. We hadn't touched the reader. Only the pages were different.\n\nThat looks like progress, and it is. But we'd also kept six questions back that nobody studied for. Those scored 3 before and 3 after. So the rewrite helped the questions it was written for and didn't make the thing any smarter.\n\nHere's the useful part. The three it missed weren't gaps. The answers were on a page all along, in other words than the question used.\n\nSo if your AI misses something, open the page before you shop for a cleverer model. Is it written the way your customers ask?\n\nWhich page in your company does everybody still have to ask about?",
+    "slides": [
+     {
+      "t": "Having the page isn't the same as finding the answer",
+      "b": "",
+      "art": "page"
+     },
+     {
+      "t": "33 questions",
+      "b": "About a practice bakery, for a very plain page reader.",
+      "art": "marks"
+     },
+     {
+      "t": "27 right",
+      "b": "So we looked at what it got wrong.",
+      "art": "bars"
+     },
+     {
+      "t": "We rewrote nine sections",
+      "b": "The reader stayed the same.",
+      "art": "versions"
+     },
+     {
+      "t": "30 right",
+      "b": "Only the pages had changed.",
+      "art": "bars"
+     },
+     {
+      "t": "Six we'd kept back",
+      "b": "3 right before, 3 right after. The answers were there, in other words.",
+      "art": "list"
+     },
+     {
+      "t": "Write it the way people ask",
+      "b": "Save this before you point an AI at your files.",
+      "art": "page"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-08": [
+  {
+   "title": "The test was wrong",
+   "promise": "You'll know why to read the failures before you fix anything.",
+   "why_now": "It's the next question after a perfect score.",
+   "took": "The order: a belief people hold, what broke it, then what to do.",
+   "change": "our own public test",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Sometimes the test is wrong and the work is fine.",
+     "screen": "The test was wrong"
+    },
+    {
+     "kind": "claim",
+     "text": "We nearly fixed prompts that weren't broken.",
+     "screen": "Nearly fixed the wrong thing"
+    },
+    {
+     "kind": "number",
+     "text": "229 passes. Then 262. Same prompts.",
+     "screen": "229, then 262"
+    },
+    {
+     "kind": "break",
+     "text": "Read the failures before you change a word.",
+     "screen": "Read them first"
+    },
+    {
+     "kind": "theirs",
+     "text": "It failed, so the prompt must be bad.",
+     "screen": "Bad prompt?"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "We put the sample prompts we wrote through a public test. The first time, 229 out of 324 passed.",
+     "frame": "wide",
+     "cue": {
+      "word": "test",
+      "asset": "public-marks"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "The next step looked obvious. Go and make the prompts better.",
+     "frame": "punch",
+     "cue": {
+      "word": "obvious",
+      "asset": "prompt-list"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "We read the failures first, and some of the tests were wrong. One answer key didn't even agree with its own source.",
+     "frame": "tight",
+     "cue": {
+      "word": "key",
+      "asset": "answer-versions"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "If we'd started with the prompts, we'd have taught them to please a broken test.",
+     "frame": "wide",
+     "cue": {
+      "word": "broken",
+      "asset": "broken-gauge"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "We fixed the tests and ran those ones again. 262 passed, before we'd improved a single prompt.",
+     "frame": "wide",
+     "cue": {
+      "word": "fixed",
+      "asset": "fixed-bars"
+     }
+    },
+    {
+     "id": "b6",
+     "say": "So read five failures before you change anything. The mistake might be in the marking.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "none",
+    "text": ""
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "read five failures"
+   ],
+   "v": {
+    "reels": "229 passes became 262 before we improved a prompt, because some of the tests were wrong. Read the failures first.",
+    "tiktok": "Prompt failing a test? Open the failures and check the marking before you rewrite the prompt.",
+    "shorts": "Our prompts failed the test. The test was wrong",
+    "x": "One of our answer keys disagreed with its own source, so correct answers were failing. Fixing the tests took us from 229 to 262 out of 324.",
+    "threads": "Have you ever got better at a test and worse at the job?\n\nWe came close. We were about to teach our prompts to please a broken checker.",
+    "linkedin": "We ran a public test of the sample prompts we wrote. The first time, 229 of 324 passed. About seven in ten.\n\nThe obvious next step was to go and improve the prompts.\n\nWe read the failures first. Some of the tests were wrong. The checker couldn't see certain things the model had been given, so when a reply mentioned one, it was marked as made up. One answer key disagreed with its own source, so correct replies failed.\n\nWe repaired the tests and ran the affected ones again. The total went to 262 before any prompt had been improved.\n\nIf we'd started with the prompts, we'd have been teaching them to satisfy a broken checker. They'd have got better at the test and worse at the work.\n\nLater we added more and tightened the weakest prompts. The latest result is 281 of 344. That means 63 still fail, and I'd rather you knew.\n\nWhen something fails its check at work, who looks at the check?",
+    "slides": [
+     {
+      "t": "Sometimes the test is wrong and the work is fine",
+      "b": "",
+      "art": "marks"
+     },
+     {
+      "t": "229 of 324 passed",
+      "b": "A public test of the sample prompts we wrote.",
+      "art": "marks"
+     },
+     {
+      "t": "The obvious next step",
+      "b": "Go and fix the prompts. We nearly did.",
+      "art": "list"
+     },
+     {
+      "t": "We read the failures first",
+      "b": "One answer key didn't agree with its own source.",
+      "art": "search"
+     },
+     {
+      "t": "So we fixed the tests",
+      "b": "Right answers had been marked wrong.",
+      "art": "versions"
+     },
+     {
+      "t": "262 of 324",
+      "b": "Before we'd improved a single prompt.",
+      "art": "bars"
+     },
+     {
+      "t": "Check the marking",
+      "b": "Read five failures before you change anything.",
+      "art": "marks"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-09": [
+  {
+   "title": "Which AI for which step",
+   "promise": "You'll be able to split a job and spend the good AI on the part that needs it.",
+   "why_now": "There's a new best model every few weeks.",
+   "took": "The order: a short list, and each item has one job.",
+   "change": "our own way of splitting work",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "The best AI is the wrong tool for some jobs.",
+     "screen": "Too much brain"
+    },
+    {
+     "kind": "claim",
+     "text": "Answering an email is several jobs wearing one coat.",
+     "screen": "Many jobs, one coat"
+    },
+    {
+     "kind": "number",
+     "text": "Six steps, and one of them needs the best AI.",
+     "screen": "One step in six"
+    },
+    {
+     "kind": "break",
+     "text": "Write the steps down before you pick a tool.",
+     "screen": "Steps first"
+    },
+    {
+     "kind": "theirs",
+     "text": "I just use the best one for everything.",
+     "screen": "Best for everything?"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "Here's how I'd split up answering a sales email. Some of it needs no AI at all.",
+     "frame": "wide",
+     "cue": {
+      "word": "split",
+      "asset": "email-ladder"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "One. Did anybody reply? That's a free check. If not, stop.",
+     "frame": "punch",
+     "cue": {
+      "word": "reply",
+      "asset": "inbox-switch"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Two. Is it a yes, a no or a question? A small model can sort that.",
+     "frame": "wide",
+     "cue": {
+      "word": "sort",
+      "asset": "sorting-list"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "Three. Is the follow-up date a working day? That has one right answer, so use a plain script.",
+     "frame": "wide",
+     "cue": {
+      "word": "date",
+      "asset": "date-loop"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "Four. Write the answer. That's where I'd use the strongest model, because it goes out in my name.",
+     "frame": "tight",
+     "cue": {
+      "word": "strongest",
+      "asset": "strongest-bars"
+     }
+    },
+    {
+     "id": "b6",
+     "say": "Then a person sends it. The top model cost us about eight times more for each ticket, so it's worth asking which step needs it.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "save",
+    "text": "Save this and split one job this week."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "two.",
+    "three.",
+    "four."
+   ],
+   "v": {
+    "reels": "Split the job first. A free check, a small model, a plain script, and the strong one only where it counts. Save this and split one job this week.",
+    "tiktok": "Which AI model should you use? Split the job into steps, then give each step the simplest thing that can do it.",
+    "shorts": "Which AI for which step? How I'd split one email",
+    "x": "What's the next working day after a Friday, if Monday is a holiday? It's always Tuesday. You don't need the best AI in the world for that.",
+    "threads": "Pick one job you give to a strong AI every week.\n\nHow many of its steps have only one right answer? Those don't need AI at all.",
+    "linkedin": "“Answer the sales emails” looks like one job. It's several jobs wearing one coat.\n\nDid anybody reply? That's a free check. If nobody did, stop there. Fetch the thread and the notes: a script can do that. Is it a yes, a no or a question? A small model can sort it. Write the answer: that's where I want the strongest model. Is the follow-up date a working day? Script again. Then a person sends it.\n\nOne step in six needs the expensive one.\n\nIf the whole email goes to one model as one request, you pay the top rate to look up a name. In our own system, the top model cost about eight times more per ticket than the cheaper lane.\n\nThe strong one does belong in there. A weak draft that goes out in my name costs me more than the good one would have.\n\nSo save ten real examples of a job, run them one step down, and compare them without looking at which is which. If you can't tell, leave it there.\n\nWhich of your weekly jobs would you split first?",
+    "slides": [
+     {
+      "t": "The best AI is the wrong tool for some jobs",
+      "b": "",
+      "art": "ladder"
+     },
+     {
+      "t": "Answering an email is several jobs",
+      "b": "So split it before you pick a tool.",
+      "art": "list"
+     },
+     {
+      "t": "Did anybody reply?",
+      "b": "A free check. If not, stop.",
+      "art": "switch"
+     },
+     {
+      "t": "Yes, no or a question?",
+      "b": "A small model can sort that.",
+      "art": "list"
+     },
+     {
+      "t": "Is that a working day?",
+      "b": "One right answer. Use a plain script.",
+      "art": "loop"
+     },
+     {
+      "t": "Write the answer",
+      "b": "This is the step for the strongest model.",
+      "art": "bars"
+     },
+     {
+      "t": "Give each step the simplest tool",
+      "b": "Save this and split one job this week.",
+      "art": "ladder"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-10": [
+  {
+   "title": "A yes covers one version",
+   "promise": "You'll know when an old yes stops counting.",
+   "why_now": "Agents keep improving things after you've approved them.",
+   "took": "The order: a belief people hold, what breaks it, then what to do.",
+   "change": "our own rule and our own kit",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "You said yes, and then it changed.",
+     "screen": "Yes to what?"
+    },
+    {
+     "kind": "claim",
+     "text": "A yes from this morning can be out of date.",
+     "screen": "Out of date by lunch"
+    },
+    {
+     "kind": "number",
+     "text": "One line changed. The yes ran out.",
+     "screen": "1 line changed"
+    },
+    {
+     "kind": "break",
+     "text": "Check what you said yes to.",
+     "screen": "Check it"
+    },
+    {
+     "kind": "theirs",
+     "text": "But you approved it this morning.",
+     "screen": "You approved it"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "At nine, you approve a supplier quote. At twenty past, an AI spots a mistake and fixes one line. At ten, it goes to a buyer.",
+     "frame": "wide",
+     "cue": {
+      "word": "line",
+      "asset": "one-line-versions"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "Did you approve it? You approved a different quote.",
+     "frame": "punch",
+     "cue": {
+      "word": "different",
+      "asset": "different-pages"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "So a yes covers one version. If a single word changes, the yes runs out, and it comes back to you.",
+     "frame": "tight",
+     "cue": {
+      "word": "version",
+      "asset": "new-versions"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "We built that into our own posting kit. We added two words to an approved post, and it wouldn't go out.",
+     "frame": "wide",
+     "cue": {
+      "word": "kit",
+      "asset": "stop-switch"
+     },
+     "removable": true
+    },
+    {
+     "id": "b5",
+     "say": "Try it on whatever you use. Approve something, change one word, and see if it still goes.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "send",
+    "text": "Send this to somebody who approves things for a living."
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "one supplier quote, one hour, seven slides",
+    "those three rules",
+    "1 line changed",
+    "9:00",
+    "9:20",
+    "10:00"
+   ],
+   "v": {
+    "carousel": "When does an old yes stop counting? One supplier quote, one hour, seven slides.",
+    "reels": "Your yes belonged to the page you read. If one word changes after that, it needs a new one. Send this to somebody who approves things for a living.",
+    "tiktok": "How to approve AI work safely: tie every yes to one exact version, and ask again if a word changes.",
+    "shorts": "You approved it. Then it changed. Did you approve it?",
+    "x": "Silence means no. A yes covers one version. A no stops one thing. Those three rules do most of the work when agents need your approval.",
+    "threads": "At nine you approve it. At ten a different version goes out.\n\nWhose mistake is that?",
+    "linkedin": "At nine o'clock you approve a supplier quote. At twenty past, an AI agent notices something doesn't match and corrects one line. At ten the quote goes to a buyer.\n\nDid you approve it?\n\nIt feels like you did. But your yes was for a different document.\n\nPeople mostly remember to mention things like that. Agents produce more than you can read, and they never get tired of improving it. So the rule has to be written down.\n\nA yes belongs to one version. If the work changes by a single line, the yes has expired. This sounds fussy until the line is a date or a number.\n\nWe built it into our own posting kit. We added two words to a post that had been approved and ran the day. The kit held it and asked for a new yes.\n\nYou can test whatever you use in about a minute. Approve something small, change a word, and watch what happens.\n\nWhat would have gone out this week with your name on an old yes?",
+    "slides": [
+     {
+      "t": "You said yes, and then it changed",
+      "b": "",
+      "art": "versions"
+     },
+     {
+      "t": "9:00",
+      "b": "You approve a supplier quote.",
+      "art": "page"
+     },
+     {
+      "t": "9:20",
+      "b": "An AI spots a mistake and fixes one line.",
+      "art": "versions"
+     },
+     {
+      "t": "10:00",
+      "b": "The new quote goes to a buyer.",
+      "art": "pages"
+     },
+     {
+      "t": "Did you approve it?",
+      "b": "You approved a different quote.",
+      "art": "search"
+     },
+     {
+      "t": "A yes covers one version",
+      "b": "One word changes, and it comes back to you.",
+      "art": "versions"
+     },
+     {
+      "t": "Try it on what you use",
+      "b": "Approve something. Change a word. Does it still go?",
+      "art": "switch"
+     }
+    ]
+   }
+  }
+ ],
+ "PR-11": [
+  {
+   "title": "Finished needs proof",
+   "promise": "You'll know three things to ask for when an AI says it's finished.",
+   "why_now": "More work is being handed over and handed back.",
+   "took": "The order: a short list, and each item has one job.",
+   "change": "our own checks",
+   "hooks": [
+    {
+     "kind": "claim",
+     "text": "Finished is a claim. Ask to see it.",
+     "screen": "Done? Show me."
+    },
+    {
+     "kind": "number",
+     "text": "Three things to ask when AI says it's finished.",
+     "screen": "3 things to ask"
+    },
+    {
+     "kind": "question",
+     "text": "How do you know it's really done?",
+     "screen": "Is it really done?"
+    },
+    {
+     "kind": "break",
+     "text": "Open the link yourself.",
+     "screen": "Open it"
+    },
+    {
+     "kind": "theirs",
+     "text": "It told me it was finished.",
+     "screen": "It said it was done"
+    }
+   ],
+   "keep": [
+    0,
+    1
+   ],
+   "body": [
+    {
+     "id": "b1",
+     "say": "When an AI says it's done, it's telling you what it meant to do.",
+     "frame": "wide",
+     "cue": {
+      "word": "done",
+      "asset": "done-marks"
+     }
+    },
+    {
+     "id": "b2",
+     "say": "One. Ask for something you can open. A link, a picture, a file. A summary isn't proof.",
+     "frame": "punch",
+     "cue": {
+      "word": "open",
+      "asset": "proof-page"
+     }
+    },
+    {
+     "id": "b3",
+     "say": "Two. Get a different checker, and don't show it the explanation. A good explanation stops people looking.",
+     "frame": "wide",
+     "cue": {
+      "word": "checker",
+      "asset": "second-search"
+     }
+    },
+    {
+     "id": "b4",
+     "say": "Three. Break something on purpose. Change one link, send it through, and see if the checker catches it.",
+     "frame": "tight",
+     "cue": {
+      "word": "purpose",
+      "asset": "broken-plug"
+     }
+    },
+    {
+     "id": "b5",
+     "say": "We wait for twelve checked jobs, with at least 90% passing, before we check less.",
+     "frame": "wide",
+     "cue": {
+      "word": "twelve",
+      "asset": "ten-tries"
+     },
+     "removable": true
+    },
+    {
+     "id": "b6",
+     "say": "And no score earns the right to sign, pay or promise. A person does those.",
+     "frame": "wide",
+     "cue": null
+    }
+   ],
+   "ask": {
+    "kind": "none",
+    "text": ""
+   },
+   "about": {
+    "people": [],
+    "paid_by": null,
+    "ai_media": false
+   },
+   "asides": [
+    "three things to ask",
+    "3 things to ask",
+    "these 3 things",
+    "those three tell",
+    "two.",
+    "three.",
+    "four times",
+    "1.",
+    "2.",
+    "3."
+   ],
+   "v": {
+    "reels": "Something you can open. A different checker. One mistake you planted yourself. Those three tell you more than “all done” ever will.",
+    "tiktok": "How to check work an AI says it finished: open the result, use a second checker, and plant one mistake to see if it's caught.",
+    "shorts": "AI says it's done? Ask for these 3 things",
+    "x": "Picture an agent that fixes a link and types the new address wrong. It still says done. It's telling you what it meant to do.",
+    "threads": "“All done!”\n\nWhat's the first thing you open to check?",
+    "linkedin": "Picture a ticket that says “Fix the broken link”. An AI agent picks it up, changes the address and reports that it's finished. The new address has a typo in it.\n\nDid it lie? I don't think so. It did what it meant to do, and when you asked, it described that. People do it as well. It's why you can read your own email four times and miss the word you left out.\n\nSo I treat “done” like any other claim. It needs evidence, and whoever made it can't be the only witness.\n\nI ask for something I can open. I give the check to something that hasn't read the explanation, because a persuaded reviewer stops looking. And now and then I damage a finished piece on purpose and send it through, to see if it comes back approved.\n\nWhen a kind of work keeps passing, we loosen up. Ours is at least twelve checked runs with 90% passing. If it drops under 65%, we go back to checking everything.\n\nWhat's the last “all done” you opened and found wasn't?",
+    "slides": [
+     {
+      "t": "Finished is a claim. Ask to see it.",
+      "b": "",
+      "art": "marks"
+     },
+     {
+      "t": "What it's telling you",
+      "b": "What it meant to do. That isn't always what it did.",
+      "art": "versions"
+     },
+     {
+      "t": "1. Something you can open",
+      "b": "A link, a picture, a file. A summary isn't proof.",
+      "art": "page"
+     },
+     {
+      "t": "2. A different checker",
+      "b": "Don't show it the explanation.",
+      "art": "search"
+     },
+     {
+      "t": "3. A mistake you planted",
+      "b": "Change one link and see if it's caught.",
+      "art": "plug"
+     },
+     {
+      "t": "When to check less",
+      "b": "For us, twelve checked jobs with 90% passing.",
+      "art": "tries"
+     },
+     {
+      "t": "Some things stay with a person",
+      "b": "Signing, paying and promising.",
+      "art": "list"
+     }
+    ]
+   }
+  }
+ ]
+}

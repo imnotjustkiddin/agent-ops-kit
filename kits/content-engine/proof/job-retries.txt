@@ -1,0 +1,9 @@
+A made-up page for this sample, as if from https://lantern.example/notes/job-retries/. None of it happened.
+
+A timed job at our made-up lab broke 137 times back to back. That ran for six days, or about 23 breaks each day, and the timer kept cheerfully starting it again.
+No step told it to pay attention.
+A hundredth attempt is no likelier to work than a second one, so the odds are nil.
+A known cause gets two tries, an unknown one gets four
+Hold everything for six hours
+A single trial run
+If the trial works the job restarts. If it breaks, the six hour wait begins again

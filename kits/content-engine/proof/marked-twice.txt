@@ -1,0 +1,10 @@
+A made-up page for this sample, as if from https://lantern.example/notes/marked-twice/. None of it happened.
+
+Our pretend help bot was tried on 184 sample chats and cleared every single one.
+We then marked the very same replies more strictly. The replies were untouched, and 166 got through.
+18 poor replies had slipped by from the start
+All 184 chats were samples, so they say nothing about how a real member would fare.
+We ran an invented set of prompts through every step on a few models. On the opening run, 229 of 324 came through, or roughly seven in ten.
+One marking sheet disagreed with the material it came from, so good replies lost marks.
+Once the marking was mended and those runs repeated, the count reached 262 of 324 with no prompt yet changed.
+Today the count stands at 281 of 344. That leaves 63 failing, and you should know it.

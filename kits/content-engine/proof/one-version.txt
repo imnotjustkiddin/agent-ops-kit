@@ -1,0 +1,4 @@
+A made-up page for this sample, as if from https://lantern.example/notes/one-version/. None of it happened.
+
+Picture a supplier quote cleared at nine o'clock. At twenty past, a helper tidies one figure, and by ten the altered quote is in a buyer's inbox.
+One of the sample tests tacks two words, "Buy now.", onto a cleared post, and that post then sits until someone clears it again.

@@ -1,0 +1,35 @@
+[
+ {
+  "shortCode": "EXJiTp3j6WA",
+  "url": "https://video.example/p/EXJiTp3j6WA/",
+  "ownerUsername": "broken_test_row",
+  "caption": "Why your camera keeps failing, and a picture you know (part 10)",
+  "timestamp": "2026-12-01",
+  "readAt": "2026-12-20",
+  "videoPlayCount": 1001,
+  "commentsCount": 0,
+  "videoDuration": 30
+ },
+ {
+  "shortCode": "EXGxCRaYBRW",
+  "url": "https://video.example/p/EXGxCRaYBRW/",
+  "ownerUsername": "broken_test_row",
+  "caption": "We opened a router to find two quick checks (part 10)",
+  "timestamp": "2026-12-02",
+  "readAt": "2026-12-20",
+  "videoPlayCount": 1002,
+  "commentsCount": 0,
+  "videoDuration": 30
+ },
+ {
+  "shortCode": "EXw44rUQKbs",
+  "url": "https://video.example/p/EXw44rUQKbs/",
+  "ownerUsername": "broken_test_row",
+  "caption": "Stop guessing about your umbrella. Try the short answer. (part 10)",
+  "timestamp": "2026-12-03",
+  "readAt": "2026-12-20",
+  "videoPlayCount": "12K",
+  "commentsCount": 0,
+  "videoDuration": 30
+ }
+]

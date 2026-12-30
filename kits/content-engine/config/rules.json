@@ -1,0 +1,18 @@
+[
+  { "id": "S-01", "check": "words_total", "value": [75, 150], "says": "75 to 150 words from the hook to the last line", "from": "Our starting line", "status": "lead" },
+  { "id": "S-02", "check": "first_line_words", "value": 12, "says": "Every hook is 12 words or fewer", "from": "Our starting line", "status": "lead" },
+  { "id": "S-03", "check": "screen_words", "value": 6, "says": "The words on screen over the hook are 6 or fewer", "from": "Our starting line", "status": "lead" },
+  { "id": "S-04", "check": "hooks_written", "value": 5, "says": "Write five different kinds of hook, keep two", "from": "Our starting line", "status": "lead" },
+  { "id": "S-05", "check": "copied_run", "value": 6, "says": "No run of 6 words shared with a post we studied, even with a word or two swapped", "from": "Take the shape, never the words", "status": "law" },
+  { "id": "S-06", "check": "needs_proof", "value": true, "says": "A real proof of our own, or no card", "from": "Nobody needs one more opinion", "status": "law" },
+  { "id": "S-07", "check": "cue_words", "value": true, "says": "Every cue word is said in its beat, and its footage is on the list", "from": "The edit lands each cutaway on that word", "status": "law" },
+  { "id": "S-08", "check": "removable_beat", "value": 1, "says": "At least one beat can come out and the script still makes sense", "from": "Short platforms and trial versions need it", "status": "law" },
+  { "id": "S-09", "check": "one_ask", "value": 1, "says": "One ask, or none", "from": "Our starting line", "status": "lead" },
+  { "id": "S-10", "check": "comment_ask_live", "value": false, "says": "Never ask for a comment word unless the reply flow is live", "from": "A promise nobody is there to keep", "status": "law" },
+  { "id": "S-11", "check": "never_say", "value": true, "says": "None of the words on the voice list", "from": "config/voice.json", "status": "law" },
+  { "id": "S-12", "check": "numbers_in_proof", "value": true, "says": "Every number is in the proof, or is marked as not a claim", "from": "A made-up number looks just like a real one", "status": "law" },
+  { "id": "S-13", "check": "people_and_paid", "value": true, "says": "It says who's in it and who paid. Anybody real has said yes in writing", "from": "Their name isn't ours to use", "status": "law" },
+  { "id": "B-01", "check": "batch_first_words", "value": 3, "says": "No two cards in a batch open with the same three words", "from": "A page that repeats itself", "status": "lead" },
+  { "id": "B-02", "check": "batch_shapes", "value": true, "says": "No two cards in a row use the same pattern", "from": "A page that repeats itself", "status": "lead" },
+  { "id": "B-03", "check": "batch_question_endings", "value": 0.25, "says": "At most one card in four ends on a question", "from": "A page that repeats itself", "status": "lead" }
+]

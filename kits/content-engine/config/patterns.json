@@ -1,0 +1,7 @@
+[
+  { "pattern_id": "sounds-wrong", "name": "That can't be right", "beats": ["Say a belief people hold, or a fact that sounds wrong", "Show what breaks it", "Say why", "Say what to do about it"], "fits": "A test of ours that surprised us" },
+  { "pattern_id": "result-first", "name": "The result, then how", "beats": ["Show how it ended", "Go back to the start", "Show the turn", "Say what to do with it"], "fits": "Something we did that has a number at the end" },
+  { "pattern_id": "news-first", "name": "What's new, what it means", "beats": ["Say the one thing that happened", "Give a name, a place or a number", "Say what changes for the viewer"], "fits": "Something that happened this week" },
+  { "pattern_id": "short-list", "name": "A short list", "beats": ["Say what the list is for", "One item, one job", "Next item, same shape", "End on the one that matters most"], "fits": "A few steps somebody can use today" },
+  { "pattern_id": "one-big-question", "name": "One big question", "beats": ["Ask something people wonder about", "Give sizes or a picture they know", "Follow one worked example", "Say what we still don't know"], "fits": "How an everyday thing works" }
+]

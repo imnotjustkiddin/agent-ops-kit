@@ -1,0 +1,23 @@
+{
+  "business": "lantern.example",
+  "what": "A made-up free site that teaches ordinary people to use AI. The lessons, the tests and the made-up numbers behind them are on it.",
+  "owner": "Robin",
+  "goal": "Help people check, choose and manage AI at work, one short lesson at a time.",
+  "audiences": {
+    "asker": { "who": "Somebody who uses AI for answers", "knows": "They know it can be wrong. They don't know how to catch it." },
+    "runner": { "who": "Somebody who hands whole jobs to AI", "knows": "They know it saves time. They can't see when it has quietly stopped working." }
+  },
+  "never": ["say how often AI is wrong in general", "claim to know why somebody else's post did well", "say anything unkind about another account"],
+  "approvers": { "note": "The people who may say yes. These two are practice names. Put real ones here, and never an AI.", "names": ["Practice approver", "Sam"] },
+  "always_a_person": ["$", "price", "guarantee", "refund", "discount", "medical", "legal advice"],
+  "practice": {
+    "note": "What's real and what's practice, printed at the top of each page. Take this whole part out when your own numbers are in.",
+    "wall": "Everything here is made up: posts, links, numbers and questions",
+    "cards": "The proofs, questions and yes are all made up",
+    "shoot": "These are drafts. Nobody has filmed or approved them",
+    "stills": "Practice recording. The words are the real drafts, and the timing is made up",
+    "queue": "Drafts and a practice calendar. Every yes is practice, and nothing was posted",
+    "board": "Practice numbers. None of these posts has gone out, so nobody has watched them",
+    "index": "Made-up posts, proofs, questions, approvals and results"
+  }
+}

@@ -83,7 +83,7 @@ To remove a tool, run `/plugin uninstall presend-gate@agent-ops-kit`.
 
 ## Kits
 
-[kits/](kits/) holds nine whole working systems on made-up data, from sales to bookkeeping, each with a course on jakehay.com. They need Node 20 or newer.
+[kits/](kits/) holds ten whole working systems on made-up data, from sales to bookkeeping, each with a course on jakehay.com. They need Node 20 or newer.
 
 ## Quickstart
 

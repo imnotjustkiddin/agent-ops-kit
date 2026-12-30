@@ -1,0 +1,14 @@
+[
+{"id":"EXdjN3map68","account":"whatif_example","url":"https://video.example/p/EXdjN3map68/","seconds":65,"times":74.5,"pattern":"result-first","what_it_does":"Shows the finished result, then the steps that made it."},
+{"id":"EXfytRXKgGW","account":"whatif_example","url":"https://video.example/p/EXfytRXKgGW/","seconds":62,"times":65.1,"pattern":"result-first","what_it_does":"Shows the finished result, then the steps that made it."},
+{"id":"EX8Jvb4nCnV","account":"whatif_example","url":"https://video.example/p/EX8Jvb4nCnV/","seconds":67,"times":24.3,"pattern":"result-first","what_it_does":"Shows the finished result, then the steps that made it."},
+{"id":"EXpcLCKHk7v","account":"whatif_example","url":"https://video.example/p/EXpcLCKHk7v/","seconds":51,"times":30.8,"pattern":"sounds-wrong","what_it_does":"A common belief, the thing that breaks it, then one plain comparison."},
+{"id":"EXeMvFUXeze","account":"whatif_example","url":"https://video.example/p/EXeMvFUXeze/","seconds":51,"times":130.6,"pattern":"short-list","what_it_does":"A few picks, one job each."},
+{"id":"EXUBVFZ47hT","account":"whatif_example","url":"https://video.example/p/EXUBVFZ47hT/","seconds":40,"times":49.7,"pattern":"short-list","what_it_does":"A few picks, one job each."},
+{"id":"EXXXGruNhF3","account":"toplist_example","url":"https://video.example/p/EXXXGruNhF3/","seconds":82,"times":61.2,"pattern":"short-list","what_it_does":"A few picks, one job each."},
+{"id":"EXRjuSALZvx","account":"toplist_example","url":"https://video.example/p/EXRjuSALZvx/","seconds":153,"times":46.8,"pattern":"short-list","what_it_does":"A few picks, one job each."},
+{"id":"EXUfsnnAYhx","account":"toplist_example","url":"https://video.example/p/EXUfsnnAYhx/","seconds":65,"times":418.6,"pattern":"news-first","what_it_does":"One new thing, a detail about it, then why it matters."},
+{"id":"EXNGYSxE6Af","account":"whatif_example","url":"https://video.example/p/EXNGYSxE6Af/","seconds":57,"times":14.1,"pattern":"news-first","what_it_does":"One new thing, a detail about it, then why it matters."},
+{"id":"EXiVSXmmnBc","account":"howitworks_example","url":"https://video.example/p/EXiVSXmmnBc/","seconds":76,"times":78.7,"pattern":"one-big-question","what_it_does":"One question people wonder about, a size they can picture, then a worked example."},
+{"id":"EXgqckhDC3e","account":"howitworks_example","url":"https://video.example/p/EXgqckhDC3e/","seconds":130,"times":27.3,"pattern":"one-big-question","what_it_does":"One question people wonder about, a size they can picture, then a worked example."}
+]

@@ -52,3 +52,13 @@ A pattern that matches nothing fails the run. `max_age_hours` makes `verify` fai
 ## Tests
 
 `python3 -m unittest`
+
+## Protecting the previous backup
+
+Set these optional keys at the top level of the configuration. Each applies to all selected files of the relevant type.
+
+- `min_bytes: 1` rejects empty files. Set 0 only if intentional.
+- `min_rows: 1` requires a CSV header followed by at least one nonblank data row. Set 0 for intentionally empty tables. CSV row widths must match the header.
+- `max_shrink_percent: 50` rejects missing files and any file whose size falls by more than half since the previous recorded snapshot. The default 100 disables the comparison. The first backup establishes the baseline.
+
+On a failed check, inspect the `.failed` archive. It is excluded from pruning and normal restore selection. Restore skips the size and count minimums so legacy snapshots remain accessible. Keep separate off-machine copies.

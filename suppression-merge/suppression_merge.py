@@ -33,11 +33,17 @@ def parse(cell):
 def read(path, column=None):
     """[(line number, cell)] from the address column. A file with no header must be named with --column none."""
     with open(path, newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.reader(f))
+        rows = list(csv.reader(f, strict=True))
+    width = 1 if column == "none" else len(rows[0]) if rows else 0
+    for n, row in enumerate(rows, 1):
+        if row and (len(row) != width or any("\0" in field for field in row)):
+            raise ValueError(f"{path}: malformed record {n}")
     if column == "none":
         return [(n, r[0]) for n, r in enumerate(rows, 1) if any(c.strip() for c in r)]
     head = [h.strip().lower() for h in rows[0]] if rows else []
     wanted = (column.lower(),) if column else COLUMNS
+    if len(set(head)) != len(head) or "" in head or len(set(head).intersection(wanted)) > 1:
+        raise ValueError(f"{path}: ambiguous or missing column name")
     index = next((head.index(c) for c in wanted if c in head), None)
     if index is None:
         raise ValueError(f"{path}: no column named {' or '.join(wanted)}")
@@ -60,6 +66,7 @@ def merge(files, column=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
+    ap.add_argument("--allow-removals", action="store_true", help="allow dropping previous opt-outs with --replace")
     ap.add_argument("--replace", action="store_true", help="replace output after complete validation")
     ap.add_argument("--allow-partial", action="store_true", help="write valid rows to a NEW file only")
     ap.add_argument("--out", required=True)
@@ -76,6 +83,15 @@ def main(argv=None):
             raise ValueError("output cannot be an input")
         if os.path.lexists(a.out) and not a.replace:
             raise ValueError("choose a new file or use --replace for complete results")
+        if a.replace and os.path.lexists(a.out):
+            if os.path.islink(a.out) or not os.path.isfile(a.out):
+                raise ValueError("replacement needs a regular file")
+            previous, unread = merge([a.out])
+            if unread:
+                raise ValueError("existing list is unreadable, choose a new destination")
+            removed = previous.keys() - found.keys()
+            if removed and not a.allow_removals:
+                raise ValueError(f"would remove {len(removed)} opt-outs, review before using --allow-removals")
         if not found:
             raise ValueError("no valid opt-outs, output unchanged")
         tmp = tempfile.NamedTemporaryFile("w", newline="", encoding="utf-8", delete=False,

@@ -11,7 +11,9 @@ Run `python3 demo.py` from the repository root. The demo joins four standalone c
 | [circuit-breaker](circuit-breaker/) | Repeated errors of one kind pause a job. | Keep state between runs. Treat a hold as an alert. |
 | [proof-of-output](proof-of-output/) | Check the expected CSV independently of the exit code. | Use a run-specific path. Verify contents before the worker returns success, then monitor independently for missed schedules. |
 
-The demo deliberately returns success without creating a file the first time. This advances the gate, so a second input arrives before the recovery run. Do not count on a consumed input retrying itself.
+The [runnable example](demo.py) keeps one input and one batch directory across all three attempts. The worker wrapper runs the producer, then runs proof-of-output and propagates its exit status through the breaker to the gate. Only a successful check advances the gate. The independent check runs outside the scheduler too. Its job is to notice missed schedules. It cannot undo an earlier checkpoint.
+
+Use one timeout on night-runner. The breaker keeps its child in the runner’s process group. Keep your workers in that group too. Timeouts cannot reverse external effects already performed. Make writes idempotent using a stable batch identifier, and keep each new batch separate from old output.
 
 ## Opt-outs before lead import
 

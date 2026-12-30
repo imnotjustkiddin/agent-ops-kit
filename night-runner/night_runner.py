@@ -64,7 +64,7 @@ def run_group(cmd, timeout, cwd, out):
     """Exit code, or None on a timeout. The command gets its own process group and only that group is killed."""
     try:
         p = subprocess.Popen(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                             start_new_session=True)
+                             start_new_session=True, env={**os.environ, "AGENT_OPS_NIGHT_RUNNER": "1"})
     except OSError as exc:
         out.write(f"could not start: {exc}\n")
         return 127

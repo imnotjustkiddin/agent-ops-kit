@@ -54,3 +54,7 @@ It exits 0 when every job passes, 1 when one fails and 2 when the config can't b
 ## Tests
 
 `python3 -m unittest`
+
+## CSV and TSV checks
+
+The whole table is streamed as UTF-8 with a header. Field counts must match, header names must be unique and nonempty, and at least one row must have a nonblank cell. Set `min_rows: 2` or `required_columns: [id, total]` on a job to tighten these checks. Column names are case sensitive. Quoted multiline cells count as one record. Python’s CSV field size limit applies. These settings require a CSV or TSV path.

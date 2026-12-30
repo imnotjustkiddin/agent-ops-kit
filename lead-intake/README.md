@@ -51,3 +51,5 @@ It compares exact addresses (ignoring case) and exact names and companies (ignor
 ## Tests
 
 `python3 -m unittest`
+
+CSV inputs must have unique, nonempty headers and consistent field counts. An opt-out list must use exactly one of `email` and `value`. Broken quoting or ambiguous headers stop the run before either output is written.

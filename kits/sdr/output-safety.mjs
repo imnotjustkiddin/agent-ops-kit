@@ -3,7 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 
-const manifest = ".generated-files.json";
+// Older manifests could have recorded manual edits as generated files.
+const manifest = ".generated-files-v2.json";
 function snapshot(root, include) {
   const files = [];
   function walk(dir) {
@@ -42,14 +43,34 @@ export function resetOutput(root, { include = () => true, record = true } = {}) 
   });
 }
 
-// Record new outputs of individual commands without claiming pre-existing files.
+// The CLI runs one command under the output lock. Only writes through
+// writeSafely can add or refresh entries. Observing a file never claims it.
+let beforeWrite;
+export function checkWrite(file, bytes) {
+  beforeWrite?.(file, bytes);
+}
+
 export function trackOutput(root, include) {
   const file = path.join(root, manifest);
-  const prior = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
-  const known = new Set(prior.map(([name]) => name));
-  const old = new Set(snapshot(root, include).map(([name]) => name));
+  const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+  if (stat && !stat.isFile()) throw new Error("Invalid output manifest");
+  const known = new Map(stat ? JSON.parse(fs.readFileSync(file, "utf8")) : []);
+  const old = new Map(snapshot(root, include));
+  beforeWrite = (target, bytes) => {
+    const rel = path.relative(root, target);
+    if (!include(rel)) return;
+    if (old.has(rel) && old.get(rel) !== known.get(rel))
+      throw new Error("Refusing to overwrite unrecognized or edited output: " + rel);
+    known.set(rel, createHash("sha256").update(bytes).digest("hex"));
+    old.delete(rel);
+    for (let dir = path.dirname(rel); dir !== "."; dir = path.dirname(dir)) {
+      if (!old.has(dir)) known.set(dir, null);
+    }
+  };
   return () => {
-    const next = snapshot(root, include).filter(([name]) => known.has(name) || !old.has(name));
+    beforeWrite = undefined;
+    const next = snapshot(root, include).filter(([name]) => known.has(name))
+      .map(([name]) => [name, known.get(name)]);
     const temp = fs.mkdtempSync(path.join(root, ".record-"));
     fs.writeFileSync(path.join(temp, manifest), JSON.stringify(next), { mode: 0o600 });
     fs.renameSync(path.join(temp, manifest), file);

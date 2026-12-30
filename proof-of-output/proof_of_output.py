@@ -13,6 +13,7 @@ The config lists one entry per job under `jobs`:
 Only the newest matching file is judged. Exit 0: every job passed. 1: at least one failed. 2: bad config.
 """
 import argparse
+import csv
 import datetime as dt
 import glob
 import json
@@ -24,7 +25,7 @@ import time
 
 import yaml
 
-KEYS = {"path", "max_age_hours", "min_bytes", "reject", "placeholders"}
+KEYS = {"min_rows", "required_columns", "path", "max_age_hours", "min_bytes", "reject", "placeholders"}
 # The whole file is one of these words.
 ONLY_FILLER = re.compile(r"(todo|tbd|placeholder|coming soon|n/?a|none|null|undefined|test)[.!:]*", re.I)
 # These count anywhere in the file.
@@ -54,6 +55,11 @@ def load(path):
             raise ValueError(f"{name}: placeholders must be a boolean")
         if type(job.get("min_bytes", 1)) is not int or job.get("min_bytes", 1) < 1:
             raise ValueError(f"{name}: `min_bytes` must be a whole number")
+        if type(job.get("min_rows", 1)) is not int or job.get("min_rows", 1) < 1:
+            raise ValueError(f"{name}: min_rows must be a positive integer")
+        required = job.get("required_columns", [])
+        if not isinstance(required, list) or any(not isinstance(v, str) or not v.strip() for v in required):
+            raise ValueError(f"{name}: required_columns must be a list of column names")
         reject = job.get("reject", [])
         if not isinstance(reject, list):
             raise ValueError(f"{name}: `reject` must be a list")
@@ -65,12 +71,44 @@ def load(path):
     return jobs
 
 
+def table_problem(path, job):
+    delimiter = "\t" if path.lower().endswith(".tsv") else ","
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as stream:
+            rows = csv.reader(stream, delimiter=delimiter, strict=True)
+            header = [v.strip() for v in next(rows, [])]
+            if not header or len(set(header)) != len(header) or any(not v or "\0" in v for v in header):
+                return "broken", "invalid or duplicate column names"
+            if set(job.get("required_columns", [])) - set(header):
+                return "broken", "missing required columns"
+            count = 0
+            for row in rows:
+                if not row:
+                    continue
+                if len(row) != len(header) or any("\0" in v for v in row):
+                    return "broken", f"invalid record at line {rows.line_num}"
+                if any(v.strip() for v in row):
+                    count += 1
+            if not count:
+                return "empty", "a header line and no rows"
+            if count < job.get("min_rows", 1):
+                return "empty", f"only {count} usable rows"
+    except (UnicodeError, csv.Error):
+        return "broken", "invalid delimited text"
+
+
 def content_problem(path, job):
     """(status, reason) when the file's content is not real output, else None."""
     size = os.path.getsize(path)
     least = max(job.get("min_bytes", 1), 1)
     if size < least:
         return "empty", f"{size} bytes, needs {least}"
+    if path.lower().endswith((".csv", ".tsv")):
+        problem = table_problem(path, job)
+        if problem:
+            return problem
+    elif "required_columns" in job or "min_rows" in job:
+        return "broken", "table checks require CSV or TSV"
     with open(path, "rb") as f:
         raw = f.read(READ_LIMIT)
     if b"\0" in raw:  # binary file: size and age are all we can judge
@@ -86,8 +124,6 @@ def content_problem(path, job):
             return "broken", "not valid JSON"
         if data in (None, "", [], {}):
             return "empty", "JSON with nothing in it"
-    if lower.endswith((".csv", ".tsv")) and len(text.splitlines()) < 2:
-        return "empty", "a header line and no rows"
     if job.get("placeholders", True):
         if ONLY_FILLER.fullmatch(text):
             return "placeholder", f"the whole file is {text!r}"

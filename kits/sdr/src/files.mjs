@@ -1,4 +1,5 @@
 // Reading and writing files. Everything that touches the disk goes through here.
+import { checkWrite } from "../output-safety.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -80,7 +81,9 @@ export function noDuplicates(rows, field, name) {
 export function writeSafely(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(temp, typeof content === "string" ? content : JSON.stringify(content, null, 2) + "\n");
+  const bytes = typeof content === "string" ? content : JSON.stringify(content, null, 2) + "\n";
+  checkWrite(file, bytes);
+  fs.writeFileSync(temp, bytes, { flag: "wx", mode: 0o600 });
   fs.renameSync(temp, file);
 }
 

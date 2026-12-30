@@ -44,3 +44,5 @@ In CI, run `check` with `--commit` before the deploy step. A sheet kept in git c
 ## Tests
 
 `python3 -m unittest`
+
+Use unique string mapping keys in both YAML files. Conflicting entries, including duplicate nested status fields, stop the check with exit 2. Only exit 0 is approval.

@@ -56,3 +56,7 @@ It exits 0 when all is fine, 1 when a job failed or is stopped, 2 for a bad jobs
 ## Tests
 
 `python3 -m unittest`
+
+## Combined jobs
+
+When night-runner starts circuit-breaker, set the timeout on night-runner. It sets `AGENT_OPS_NIGHT_RUNNER=1` for its jobs. The breaker then keeps workers in the same process group and refuses a second `--timeout`. A timeout counts against the runner. The killed breaker cannot save a new failure. A detached worker can still escape. Killing a standalone breaker releases its lock but may leave a worker running. Check for unfinished work before retrying.

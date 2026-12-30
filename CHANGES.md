@@ -1,6 +1,15 @@
-# Local release candidate
+# v0.1.0
 
-Based on `36dbae4`. No hosted release is implied.
+First tagged release. Pin the checkout with `git clone --branch v0.1.0 --depth 1 https://github.com/imnotjustkiddin/agent-ops-kit`.
+
+## Changes since the public review of 5f3e0d3
+
+- The demo now recovers on unchanged input and verifies the third run skips. Set timeouts on night-runner alone when nesting circuit-breaker.
+- SDR refuses legacy output manifests because they may record manual edits as generated content. Preserve existing folders. Start with a fresh `--out` path and review your state and opt-outs before resuming. Individual commands now record only their own writes.
+- Suppression and intake reject malformed CSV. Replacing a list with fewer opt-outs requires explicit review and `--allow-removals`.
+- Backups reject empty files and CSVs without data by default. Review minimum sizes and shrink limits before upgrading. Failed snapshots are set aside.
+- CSV and TSV reports must contain usable records. Release evidence and checklists reject duplicate YAML keys.
+- New regression tests exercise the combined workflow, interruption, overlapping jobs, restore after truncation, opt-outs, ambiguous release evidence and edited SDR output.
 
 ## Before upgrading
 

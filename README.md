@@ -1,13 +1,15 @@
 # Agent Ops Kit
 
-A scheduled job can exit successfully and still leave you with no report. Run it with [night-runner](night-runner/), then check the file with [proof-of-output](proof-of-output/).
+Catch a scheduled job that exits successfully but produces nothing. [Run the job](night-runner/), [validate the report](proof-of-output/) before marking the input complete, and retry the same batch if the report is missing.
+
+[Release notes](CHANGES.md) · [Workflow guide](WORKFLOWS.md) · [Tool directory](CATALOG.md)
 
 ## See a silent failure and recovery
 
 If you already have this checkout, skip the clone and start in the repository root. Use Python 3.10 or newer on macOS or Linux. This example uses a temporary folder, deletes its own demo files and contacts no services after installation.
 
 ```sh
-git clone https://github.com/imnotjustkiddin/agent-ops-kit
+git clone --branch v0.1.0 --depth 1 https://github.com/imnotjustkiddin/agent-ops-kit
 cd agent-ops-kit
 python3 -m venv .venv
 . .venv/bin/activate
@@ -15,7 +17,11 @@ python3 -m pip install -q -r requirements.txt
 python3 demo.py
 ```
 
-The first job exits 0 and writes nothing. The independent check reports **missing**. The second job writes a small CSV and the check reports **ok**. The demo exits 0 only if both checks behave as expected. A fresh file can still contain wrong numbers.
+1. Expect `FAIL report` and **missing**. The worker exits 0 without writing a file. Validation fails inside the job, so the three orders stay pending.
+2. The repaired worker retries those same orders. The report passes and the gate records completion.
+3. The third run skips the completed batch. The demo checks the attempt log and the count of three, then prints **Verified recovery** and exits 0.
+
+The demo uses one private directory per batch. For real jobs, add checks for your business rules. A structurally valid CSV can still contain wrong numbers.
 
 ## Choose a starting point
 

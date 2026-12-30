@@ -225,3 +225,125 @@ class Safety(unittest.TestCase):
                 server.shutdown()
                 thread.join()
         self.assertEqual(requests, ["/robots.txt", "/", "/robots.txt", "/local"])
+
+    def test_release_duplicate_evidence_and_policy(self):
+        policy = "items: [{id: tests, what: Tests}]"
+        sheet = "version: 1\ncommit: abcdef0\ndecided_by: reviewer\nitems:\n"
+        fail = "  tests: {status: fail}\n"
+        ok = "  tests: {status: pass, proof: log}\n"
+        args = ["check", "policy", "sheet", "--commit", "abcdef0123456789"]
+        self.file("policy", policy)
+        for entries in (fail + ok, ok + fail, ok.replace("status:", "status: fail, status:")):
+            with self.subTest(entries=entries):
+                self.file("sheet", sheet + entries)
+                self.cli("release-check", *args, code=2)
+        self.file("sheet", sheet + ok)
+        self.cli("release-check", *args)
+        self.file("policy", policy + "\n" + policy)
+        self.cli("release-check", *args, code=2)
+
+    def test_optouts_malformed_or_removed(self):
+        old = "value\nbo@shop.example\n"
+        self.file("leads", "email\nbo@shop.example\n")
+        for data in ('email,note\nana@shop.example,"never contact\nbo@shop.example,unsubscribe\n',
+                     'email,note\nana@shop.example\n', 'email,Email\nana@shop.example,bo@shop.example\n',
+                     'email,value\nana@shop.example,bo@shop.example\n', 'email\nana@shop.example\n'):
+            with self.subTest(data=data):
+                path = self.file("old", old)
+                self.file("incoming", data)
+                self.cli("suppression-merge", "incoming", "--out", "old", "--replace", code=2)
+                self.assertEqual(path.read_text(), old)
+                if "," in data:
+                    self.cli("lead-intake", "leads", "--optout", "incoming", code=2)
+                    self.assertFalse((self.dir / "result").exists())
+        self.file("old", old)
+        self.assertIn("0 accepted", self.cli("lead-intake", "leads", "--optout", "old"))
+        self.cli("suppression-merge", "incoming", "--out", "old", "--replace", "--allow-removals")
+        self.assertIn("ana@", path.read_text())
+
+    def test_backup_truncation_quarantined_before_pruning(self):
+        cfg = "root: src\ndest: backups\nkeep: 1\nfiles: [data.csv]\n"
+        self.file("b", cfg)
+        good = "id,name\n1,Anne\n2,Bo\n"
+        self.file("src/data.csv", good)
+        self.cli("backup-check", "run", "b")
+        archive, = (self.dir / "backups").glob("*.tar.gz")
+        for data, extra in [("", ""), ("id,name\n", ""), ("id,name\n1\n", ""),
+                            ("id,name\n1,A\n", "min_rows: 2"), ("id,name\n1,A\n", "min_bytes: 20"),
+                            ("id,name\n1,A\n", "max_shrink_percent: 10")]:
+            with self.subTest(data=data, extra=extra):
+                self.file("b", cfg + extra)
+                self.file("src/data.csv", data)
+                self.cli("backup-check", "run", "b", code=1)
+                self.assertEqual(list(archive.parent.glob("*.tar.gz")), [archive])
+        self.file("b", cfg)
+        self.cli("backup-check", "restore", "b", "restored")
+        self.assertEqual((self.dir / "restored/data.csv").read_text(), good)
+
+    def test_reports_need_real_records(self):
+        for ext, sep in (("csv", ","), ("tsv", "\t")):
+            for body in (",,,", ",", "1", '1,"broken', "1,2\n3", "1,\0"):
+                with self.subTest(body=body, ext=ext):
+                    self.file("report." + ext, ("id,total\n" + body + "\n").replace(",", sep))
+                    self.file("checks", f"jobs: {{report: {{path: report.{ext}, max_age_hours: 1}}}}")
+                    self.cli("proof-of-output", "checks", code=1)
+        self.file("checks", "jobs: {report: {path: report.csv, max_age_hours: 1, min_rows: 2, required_columns: [total]}}")
+        for body, code in [("id,total\n1,2", 1), ("id,count\n1,2\n2,3", 1), ('id,total\n1,"2\n3"\n2,3', 0)]:
+            self.file("report.csv", body)
+            self.cli("proof-of-output", "checks", code=code)
+
+    def test_nested_timeout_stops_worker_and_allows_retry(self):
+        self.file("gate", "gates: {x: [{new_lines: orders}]}")
+        self.file("orders", "1\n")
+        cmd = [sys.executable, str(ROOT / "work-gate/work_gate.py"), "run", "gate", "x", "--",
+               sys.executable, str(ROOT / "circuit-breaker/breaker.py"), "run", "--job", "x", "--",
+               sys.executable, "-c", "import time, pathlib as p; p.Path('start').touch(); time.sleep(2.5); p.Path('late').touch()"]
+        self.file("jobs", json.dumps({"jobs": [dict(name="x", timeout=1, command=cmd)]}))
+        args = ("run", "jobs", "--go", "--state-dir", "state")
+        self.assertIn("timed out", self.cli("night-runner", *args, code=1))
+        self.assertTrue((self.dir / "start").exists())
+        cmd[-1] = "open('retry', 'x').close()"
+        self.file("jobs", json.dumps({"jobs": [dict(name="x", timeout=10, command=cmd)]}))
+        self.cli("night-runner", *args)
+        self.assertTrue((self.dir / "retry").exists())
+        time.sleep(2.6)
+        self.assertFalse((self.dir / "late").exists())
+
+    def test_breaker_overlap_and_lock_after_death(self):
+        cmd = [sys.executable, ROOT / "circuit-breaker/breaker.py", "run", "--job", "x", "--", sys.executable, "-c"]
+        worker = ("import os, time\nparent = os.getppid()\nopen('started', 'w').close()\n"
+                  "for _ in range(200):\n    if os.getppid() != parent: break\n    time.sleep(.05)")
+        with subprocess.Popen(cmd + [worker], cwd=self.dir) as p:
+            try:
+                for _ in range(100):
+                    if (self.dir / "started").exists():
+                        break
+                    time.sleep(.05)
+                self.assertTrue((self.dir / "started").exists())
+                held = subprocess.run(cmd + ["pass"], cwd=self.dir, capture_output=True, text=True, timeout=5)
+                self.assertEqual(held.returncode, 75)
+                self.assertIn("HOLD", held.stdout)
+            finally:
+                p.kill()
+                p.wait()
+        subprocess.run(cmd + ["pass"], cwd=self.dir, check=True, timeout=5)
+
+    def test_demo_same_input_once(self):
+        import demo
+        demo.workflow(self.dir)
+        self.assertEqual((self.dir / "orders.csv").read_text(), "101\n102\n103\n")
+        self.assertEqual((self.dir / "attempts").read_text().splitlines(), ["missing", "repaired"])
+        self.assertEqual((self.dir / "report.csv").read_text(), "orders\n3\n")
+        log = (self.dir / "state/runner.log").read_text()
+        self.assertIn("FAILED report", log)
+        self.assertIn("SKIP report", log)
+        self.assertEqual(json.loads((self.dir / ".breaker/report.json").read_text())["streak"], 0)
+
+    def test_nested_timeout_configuration_refused_before_side_effect(self):
+        cmd = [sys.executable, ROOT / "circuit-breaker/breaker.py", "run", "--job", "x",
+               "--timeout", "1", "--", sys.executable, "-c", "open('unexpected', 'x').close()"]
+        result = subprocess.run(cmd, cwd=self.dir, env={**os.environ, "AGENT_OPS_NIGHT_RUNNER": "1"},
+                                capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("night-runner", result.stdout)
+        self.assertFalse((self.dir / "unexpected").exists())

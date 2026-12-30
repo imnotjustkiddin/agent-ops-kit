@@ -24,9 +24,21 @@ HEADER = ("version", "commit", "decided_by")
 ITEM_KEYS = {"id", "what", "proof_is_file", "max_age_days", "may_skip"}
 
 
+class UniqueLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        self.flatten_mapping(node)
+        seen = set()
+        for key, _ in node.value:
+            name = self.construct_object(key, deep=deep)
+            if not isinstance(name, str) or name in seen:
+                raise ValueError(f"invalid or duplicate key at line {key.start_mark.line + 1}")
+            seen.add(name)
+        return super().construct_mapping(node, deep=deep)
+
+
 def read(path):
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=UniqueLoader)
 
 
 def load_checklist(path):

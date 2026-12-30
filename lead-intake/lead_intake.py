@@ -21,9 +21,17 @@ class BadInput(Exception):
 
 def read(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        fields = [h.strip().lower() for h in reader.fieldnames or []]
-        rows = [{k.strip().lower(): (v or "").strip() for k, v in r.items() if k is not None} for r in reader]
+        reader = csv.reader(f, strict=True)
+        fields = [h.strip().lower() for h in next(reader, [])]
+        if len(set(fields)) != len(fields) or any(not h or "\0" in h for h in fields):
+            raise BadInput(f"{path}: invalid or duplicate column names")
+        rows = []
+        for row in reader:
+            if not row:
+                continue
+            if len(row) != len(fields) or any("\0" in v for v in row):
+                raise BadInput(f"{path} line {reader.line_num}: malformed row")
+            rows.append(dict(zip(fields, (v.strip() for v in row))))
     return fields, rows
 
 
@@ -42,7 +50,7 @@ def load_optouts(path):
     """Addresses and whole domains. A row we cannot read stops the run: it could be somebody's opt-out."""
     fields, rows = read(path)
     column = next((c for c in ("email", "value") if c in fields), None)
-    if not column:
+    if not column or {"email", "value"}.issubset(fields):
         raise BadInput(f"{path}: needs an 'email' or 'value' column")
     emails, domains = set(), set()
     for n, row in enumerate(rows, 2):

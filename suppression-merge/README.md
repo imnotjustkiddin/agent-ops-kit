@@ -43,3 +43,5 @@ It reads files only. It does not fetch from any service or push the list back, s
 ## Tests
 
 `python3 -m unittest`
+
+CSV parsing rejects unfinished quoted fields, inconsistent widths and duplicate headers. Select one address column with `--column` if several match. A plain list must have one field per record. Replacement checks the existing list and refuses to drop addresses or domains. After reviewing a complete replacement separately, use `--replace --allow-removals` only for intentional removals. Serialize writers to the same destination.

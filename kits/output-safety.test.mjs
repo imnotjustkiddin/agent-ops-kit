@@ -43,3 +43,30 @@ for (const name of ["brand-voice", "creator-campaign", "invoice-intake", "follow
     refused();
   });
 }
+
+test("SDR research cannot take ownership of a manual edit", t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sdr-edit-"));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const folder = path.join(tmp, "sdr");
+  const source = path.join(here, "sdr");
+  fs.cpSync(source, folder, { recursive: true, filter: p => p !== path.join(source, "output") });
+  function run(command) {
+    const result = spawnSync(process.execPath, ["run.mjs", command], {
+      cwd: folder, encoding: "utf8", timeout: 120000, env: { PATH: process.env.PATH, HOME: tmp, TMPDIR: tmp }
+    });
+    assert.ifError(result.error);
+    return result;
+  }
+  assert.equal(run("demo").status, 0);
+  const page = path.join(folder, "output/index.html");
+  const manifest = path.join(folder, "output/.generated-files-v2.json");
+  const legacy = path.join(folder, "output/.generated-files.json");
+  fs.renameSync(manifest, legacy);
+  assert.notEqual(run("reset").status, 0);
+  fs.renameSync(legacy, manifest);
+  fs.appendFileSync(page, "personal-edit");
+  assert.notEqual(run("reset").status, 0);
+  assert.equal(run("research").status, 0);
+  assert.notEqual(run("reset").status, 0);
+  assert.ok(fs.readFileSync(page, "utf8").endsWith("personal-edit"));
+});

@@ -55,6 +55,12 @@ def load(path):
     c.setdefault("keep", 7)
     if type(c["keep"]) is not int or c["keep"] < 1:
         raise ValueError("`keep` must be 1 or more")
+    for key in ("min_bytes", "min_rows"):
+        if type(c.get(key, 1)) is not int or c.get(key, 1) < 0:
+            raise ValueError(f"{key} must be a nonnegative integer")
+    shrink = c.get("max_shrink_percent", 100)
+    if type(shrink) not in (float, int) or not 0 <= shrink <= 100:
+        raise ValueError("max_shrink_percent must be between 0 and 100")
     return c
 
 
@@ -149,7 +155,9 @@ def unpack(archive, into):
                     o.write(block)
 
 
-def check_content(path, name):
+def check_content(path, name, policy):
+    if os.path.getsize(path) < policy.get("min_bytes", 1):
+        raise Failed(f"{name}: below min_bytes")
     if is_sqlite(path):
         db = sqlite3.connect(path)
         try:
@@ -162,11 +170,21 @@ def check_content(path, name):
             json.load(f)
     elif name.lower().endswith(".csv"):
         with open(path, encoding="utf-8-sig", newline="") as f:
-            for _ in csv.reader(f, strict=True):
-                pass
+            rows = csv.reader(f, strict=True)
+            header = next(rows, [])
+            count = 0
+            for row in rows:
+                if not row:
+                    continue
+                if len(row) != len(header) or any("\0" in v for v in row):
+                    raise Failed(f"{name}: malformed row at line {rows.line_num}")
+                if any(v.strip() for v in row):
+                    count += 1
+            if count < policy.get("min_rows", 1):
+                raise Failed(f"{name}: below min_rows")
 
 
-def verify(archive):
+def verify(archive, policy=None):
     """Restore into a temp folder and check it. Returns the number of files."""
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -183,10 +201,35 @@ def verify(archive):
                     raise Failed(f"{name}: missing after restore")
                 if digest(path) != want:
                     raise Failed(f"{name}: checksum differs after restore")
-                check_content(path, name)
+                check_content(path, name, policy or {})
             return len(listing)
     except (tarfile.TarError, EOFError, OSError, ValueError, csv.Error, sqlite3.Error) as exc:
         raise Failed(f"cannot restore: {exc}") from exc
+
+
+def guard_shrinkage(c, newest):
+    limit = c.get("max_shrink_percent", 100)
+    if limit == 100:
+        return
+    record = os.path.join(c["dest"], ".retention-" + c["owner"] + ".json")
+    if not os.path.exists(record):
+        return
+    with open(record, encoding="utf-8") as f:
+        tracked = json.load(f)
+    if not isinstance(tracked, dict) or not tracked:
+        raise Failed("invalid retention record")
+    previous = max(tracked)
+    if previous not in archives(c) or os.path.islink(previous) or digest(previous) != tracked[previous]:
+        raise Failed("previous backup missing or changed")
+
+    def sizes(archive):
+        with tarfile.open(archive, "r:gz") as tar:
+            return {m.name: m.size for m in tar if m.isfile() and m.name != MANIFEST}
+
+    current = sizes(newest)
+    for name, size in sizes(previous).items():
+        if name not in current or current[name] * 100 < size * (100 - limit):
+            raise Failed(f"{name}: missing or shrank by more than {limit}%")
 
 
 def retain(c, newest):
@@ -247,12 +290,16 @@ def main(argv=None):
             if age > c["max_age_hours"]:
                 raise Failed(f"newest backup is {age:.0f} hours old, limit {c['max_age_hours']}")
         try:
-            count = verify(newest)
-        except Failed:
+            # Restore remains available for legacy backups even with stricter new minimums.
+            policy = {"min_bytes": 0, "min_rows": 0} if a.action == "restore" else c
+            count = verify(newest, policy)
+            if a.action == "run":
+                guard_shrinkage(c, newest)
+        except (Failed, ValueError, OSError, tarfile.TarError, EOFError) as exc:
             if a.action == "run":  # set it aside, so a bad copy never counts toward `keep`
                 os.link(newest, newest + ".failed")
                 os.unlink(newest)
-            raise
+            raise Failed(str(exc)) from exc
         if a.action == "restore":
             into = os.path.abspath(a.into)
             if os.path.exists(into) and os.listdir(into):

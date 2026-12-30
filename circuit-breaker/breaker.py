@@ -134,9 +134,12 @@ def save_state(path, state):
 
 def run_command(cmd, timeout=None):
     """(exit_code, output, timed_out). On a timeout the whole process group is stopped, not only the parent."""
+    supervised = os.environ.get("AGENT_OPS_NIGHT_RUNNER") == "1"
+    if supervised and timeout is not None:
+        return 2, "set timeout on night-runner only when running under its supervision\n", False
     try:
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
-                             start_new_session=True)
+                             start_new_session=not supervised)
     except OSError as exc:
         return 127, f"command not found or not runnable: {exc}\n", False
     try:

@@ -120,3 +120,7 @@ These need you. The kit says so where it matters, and it won't show a pass it ha
 ## The other files
 
 `GOING-LIVE.md` covers accounts, costs, law and the locks on sending. Read it before you use a real address. `AGENTS.md`, `ARCHITECTURE.md` and `TROUBLESHOOTING.md` are for your AI.
+
+## Upgrading existing output
+
+Use a fresh `--out` folder. Old manifests could claim manually edited files and are no longer accepted for reset. Keep a copy of your old state, check the opt-out list and reconcile earlier work before continuing. Use one writer per output folder.

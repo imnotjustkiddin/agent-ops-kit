@@ -1,0 +1,16 @@
+{
+  "company": "Wickerby Kettle Co.",
+  "pretend_today": "2026-12-10",
+  "order_number_looks_like": "K-0000",
+  "refund_window_days": 30,
+  "late_after_days": 10,
+  "limits": { "front_desk": 60, "manager": 150, "owner": 1000 },
+  "front_desk_daily_total": 200,
+  "manager_daily_total": 500,
+  "owner_daily_total": 2000,
+  "people": { "front_desk": "Front desk", "manager": "Rosa", "safety": "Lena", "owner": "Ben" },
+  "answer_within": { "safety": "1 hour", "legal": "1 business day", "account": "4 hours", "privacy": "1 business day", "not_sure": "1 hour", "unclear": "4 hours", "everything_else": "1 business day" },
+  "solved_after_quiet_days": 7,
+  "check_every_minutes": 15,
+  "reserved_kinds": ["safety", "legal", "account", "privacy", "refund", "damaged", "delivery", "unclear"]
+}

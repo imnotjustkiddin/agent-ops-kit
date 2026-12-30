@@ -1,0 +1,13 @@
+{
+  "open": "09:00", "close": "17:00", "answer_within_hours": 8, "answer_inbound_within_hours": 1,
+  "desk_must_run_every_hours": 2,
+  "late_list_goes_to": "Sam",
+  "standing_yes_days": 30, "saved_words_good_for_days": 180,
+  "clock_name": "Marlow time",
+  "why_the_call": "I'd like to hear what happens now when somebody gets a flat, and you'll leave with a plan you can use with or without us.",
+  "on_the_call_dont": ["Give a price that isn't on the price page", "Promise a date before somebody has seen the room", "Talk for more than half of it"],
+  "meeting_minutes": 30, "offer_at": ["10:00", "14:00", "11:30"], "offer_days": 3,
+  "not_now_wait_days": 60, "stop_after_missed_calls": 2,
+  "lanes": { "cold emails": {}, "invite notes": {}, "linkedin messages": {}, "email replies": {} },
+  "always_a_person": ["price", "contract", "legal", "medical", "partner", "angry", "tries to give orders"]
+}

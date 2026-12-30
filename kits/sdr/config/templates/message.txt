@@ -1,0 +1,1 @@
+Thanks for connecting, {{first_name}}. A question from the workshop side: when somebody at {{company}} gets a flat during the day, what happens now? We have a one-page plan for teaching the repair at work, and I'm happy to send it to you either way. {{sender_name}}

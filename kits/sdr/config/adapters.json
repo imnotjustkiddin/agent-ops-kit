@@ -1,0 +1,14 @@
+{
+  "accounts": "sample",
+  "contacts": "sample",
+  "enrichment": "sample",
+  "verification": "sample",
+  "crm": "sample",
+  "writer": "template",
+  "replies": "sample",
+  "posts": "sample",
+  "scheduler": "sample",
+  "network": "sample",
+  "calendar": "sample",
+  "history": "sample"
+}

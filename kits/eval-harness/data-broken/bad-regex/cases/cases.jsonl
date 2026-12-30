@@ -1,0 +1,1 @@
+{"id":"Q1","input":"When do you open?","must_pass":false,"checks":[{"type":"regex","value":"(7am"}]}

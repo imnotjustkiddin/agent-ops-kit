@@ -1,0 +1,6 @@
+{
+  "records": [
+    { "email": "ivan.petrel@pinecrest.example", "name": "Ivan Petrel", "company": "Pinecrest Design", "domain": "pinecrest.example", "owner": "Sam", "status": "open deal", "notes": "Quote sent 5 January", "activities": [] },
+    { "email": "grace.munro@marlowcouncil.example", "name": "Grace Munro", "company": "Marlow Town Council", "domain": "marlowcouncil.example", "owner": "Sam", "status": "past contact", "notes": "Met at the summer fair. Prefers short emails.", "activities": [] }
+  ]
+}

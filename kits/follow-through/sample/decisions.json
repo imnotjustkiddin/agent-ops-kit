@@ -1,0 +1,6 @@
+[
+  { "at": "2027-02-03T08:30", "card": "name:C-2027-02-02-1130-P2", "answer": "ciaran@oakhurst.example" },
+  { "at": "2027-02-04T09:00", "card": "ask:E-m4-P1", "answer": "yes", "by": "2027-02-09" },
+  { "at": "2027-02-05T08:30", "card": "rule:client: no times offered", "answer": "yes" },
+  { "at": "2027-02-05T08:30", "card": "rule:sign off with Thanks,", "answer": "yes" }
+]

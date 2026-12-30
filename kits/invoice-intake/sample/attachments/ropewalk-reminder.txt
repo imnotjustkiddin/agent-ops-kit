@@ -1,0 +1,14 @@
+ROPEWALK SUPPLY
+
+Invoice number: RW 298
+Invoice date: 2026-11-18
+Purchase order: PO-117
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+ANCH-3 | Folding anchor, 3 pound | 4 | 61.25 | 245.00
+
+Subtotal: 245.00
+Tax: 14.70
+Total due: 259.70
+Pay to account ending: 7750

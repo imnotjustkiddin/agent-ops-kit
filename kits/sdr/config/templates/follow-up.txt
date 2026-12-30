@@ -1,0 +1,13 @@
+Subject: Who should I ask at {{company}}?
+
+Hi {{first_name}},
+
+I wrote to you about a one-hour flat tire class for {{company}}. One thing from our own records: {{insight}}. It takes about ten minutes once somebody has shown you how.
+
+If someone else looks after staff events, who should I ask?
+
+{{sender_name}}
+{{sales_line}}
+{{postal_address}}
+
+{{opt_out_line}}

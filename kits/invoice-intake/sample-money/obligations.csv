@@ -1,0 +1,6 @@
+id,what,due,amount,who,done_on,proof
+O-1,Boat insurance renewal,2027-01-11,1180.00,Gus,,
+O-2,Sales tax return for December,2027-01-20,,Nell,,
+O-3,Dock permit renewal,2027-01-05,60.00,Nell,,
+O-4,Yearly report to the state,2027-04-15,,Gus,,
+O-5,Workers' insurance payment,2026-12-15,340.00,Gus,2026-12-14,Receipt 77120

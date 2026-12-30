@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cal-christmas-eve",
+    "due": "2026-12-07T07:50",
+    "title": "Put the Christmas Eve hours on the opening-hours sign",
+    "note": "The sign on the website reads hours.json. The hours are in the holiday notes."
+  }
+]

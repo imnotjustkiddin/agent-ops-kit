@@ -1,0 +1,15 @@
+ROPEWALK SUPPLY
+
+Invoice number: RW-310
+Invoice date: 2026-12-02
+Purchase order: PO-122
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+ROPE-50 | Floating rope, 50 foot coil | 6 | 27.90 | 167.40
+CLEAT-S | Small cleat | 30 | 4.35 | 130.50
+
+Subtotal: 297.90
+Tax: 17.87
+Total due: 351.77
+Pay to account ending: 7750

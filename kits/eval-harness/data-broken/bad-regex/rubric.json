@@ -1,0 +1,7 @@
+{
+  "scale": [1, 4],
+  "questions": [
+    { "id": "clear", "ask": "Could the customer act on this straight away?", "anchors": { "1": "They would have to write again", "2": "They could work it out", "3": "Clear, with something extra or missing", "4": "Clear at the first reading" } },
+    { "id": "kind", "ask": "Does it sound like a friendly person in a small shop?", "anchors": { "1": "Rude or cold", "2": "Flat", "3": "Friendly", "4": "Friendly, and it fits what the customer said" } }
+  ]
+}

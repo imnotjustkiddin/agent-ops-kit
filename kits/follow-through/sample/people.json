@@ -1,0 +1,11 @@
+[
+  { "name": "Dana Whitlock", "email": "dana@larkspur-events.example", "company": "Larkspur Events", "kind": "us" },
+  { "name": "Ravi Nair", "email": "ravi@larkspur-events.example", "company": "Larkspur Events", "kind": "us" },
+  { "name": "Siobhan Keogh", "email": "siobhan@brackenridge.example", "company": "Brackenridge Hall", "kind": "client" },
+  { "name": "Tomasz Wrona", "email": "tomasz@oakhurst.example", "company": "Oakhurst School", "kind": "lead" },
+  { "name": "Ciaran Boyle", "email": "ciaran@oakhurst.example", "company": "Oakhurst School", "kind": "lead" },
+  { "name": "Kieran Moss", "email": "kieran@mossvans.example", "company": "Moss Vans", "kind": "supplier" },
+  { "name": "Grace Pell", "email": "grace@pell-linen.example", "company": "Pell Linen", "kind": "supplier" },
+  { "name": "Owen Marsh", "email": "owen@quillstreet.example", "company": "Quill Street Cafe", "kind": "client" },
+  { "name": "Hattie Lund", "email": "hattie@millbrook-choir.example", "company": "Millbrook Choir", "kind": "client" }
+]

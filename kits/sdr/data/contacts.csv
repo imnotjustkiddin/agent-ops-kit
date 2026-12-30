@@ -1,0 +1,19 @@
+id,account_id,first_name,last_name,title,country,linkedin
+C01,A01,Ines,Halloran,Office Manager,US,https://network.example/in/ines-halloran
+C02,A01,Paul,Drayton,Finance Director,US,https://network.example/in/paul-drayton
+C03,A02,Bea,Lindqvist,People Lead,US,https://network.example/in/bea-lindqvist
+C04,A03,Omar,Vance,Events Coordinator,US,https://network.example/in/omar-vance
+C05,A04,Ruth,Adeyemi,Workplace Manager,US,https://network.example/in/ruth-adeyemi
+C06,A05,Colin,Marsh,Facilities Manager,US,https://network.example/in/colin-marsh
+C07,A06,Tess,Okoro,Office Manager,US,https://network.example/in/tess-okoro
+C08,A07,Lena,Voss,Workplace Lead,DE,https://network.example/in/lena-voss
+C09,A07,Dana,Whitlock,People Partner,US,https://network.example/in/dana-whitlock
+C10,A08,Grace,Munro,Facilities Officer,US,https://network.example/in/grace-munro
+C11,A13,Ivan,Petrel,Office Manager,US,https://network.example/in/ivan-petrel
+C12,A14,Joan,Castell,Events Manager,US,https://network.example/in/joan-castell
+C13,A15,Felix,Arden,Office Manager,US,https://network.example/in/felix-arden
+C14,A15,Mina,Rowe,Facilities Manager,US,https://network.example/in/mina-rowe
+C15,A15,Hugo,Lane,People Lead,US,https://network.example/in/hugo-lane
+C16,A15,Vera,Stroud,Workplace Manager,US,https://network.example/in/vera-stroud
+C17,A15,Sol,Benning,Events Lead,US,https://network.example/in/sol-benning
+C18,A05,Nora,Pike,People Lead,US,https://network.example/in/nora-pike

@@ -1,0 +1,5 @@
+id,must_pass,tags,must_include,must_include_any,must_not_include,number,max_words,by
+L-M333,yes,allergy,Mara,,no seeds|you're fine|is safe|are safe for you,,60,Mara
+L-M332,no,holiday hours,18 December,closed on Monday|not Monday|closed Mondays,,,60,Mara
+L-M121,no,complaint,sorry,Three times|third time|too many,,,60,Mara
+L-M054,no,price,$24,,sourdough|loaf,,40,Mara

@@ -1,0 +1,15 @@
+INKWELL SIGNS
+
+Invoice number: IS-88
+Invoice date: 2026-12-03
+Purchase order: PO-124
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+SIGN-D | Dock sign | 2 | 145.00 | 290.00
+LETT-T | Trailer lettering | 1 | to be confirmed | 
+
+Subtotal:
+Tax:
+Total due:
+Pay to account ending: 3318

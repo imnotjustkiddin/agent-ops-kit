@@ -1,0 +1,14 @@
+NORTHBAY SAFETY GEAR
+
+Invoice number: NB-7738
+Invoice date: 2026-12-05
+Purchase order: PO-127
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+PFD-A | Adult life jacket | 30 | 41.80 | 1,254.00
+
+Subtotal: 1,254.00
+Tax: 75.24
+Total due: 1,329.24
+Pay to account ending: 2093

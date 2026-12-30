@@ -1,0 +1,15 @@
+CEDAR & SONS PADDLES
+
+Invoice number: C-2051
+Invoice date: 2026-12-01
+Purchase order: PO-118
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+ASH-60 | Ash paddle, 60 inch | 12 | 38.50 | 462.00
+KID-48 | Child's paddle, 48 inch | 4 | 24.25 | 97.00
+
+Subtotal: 559.00
+Tax: 33.54
+Total due: 592.54
+Pay to account ending: 4417

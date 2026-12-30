@@ -1,0 +1,428 @@
+id,at,lane,kind,version,input,draft,verdict,final,reason,outcome,outcome_at
+M001,2026-11-03T09:32,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-05T09:32
+M002,2026-11-03T11:52,opening hours,hours,c,What time do you open on Wednesday?,"We open at 7am on Wednesday, and we're here until 3pm.",same,,,worked,2026-11-05T11:52
+M003,2026-11-03T15:04,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-05T15:04
+M004,2026-11-03T15:12,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-05T15:12
+M005,2026-11-03T15:40,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-05T15:40
+M006,2026-11-04T07:04,opening hours,hours,c,When do you close on Tuesday?,We close at 3pm on Tuesday.,same,,,worked,2026-11-06T07:04
+M007,2026-11-04T07:23,opening hours,hours,c,When do you close on Thursday?,We close at 3pm on Thursday.,same,,,worked,2026-11-06T07:23
+M008,2026-11-04T07:37,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,failed,2026-11-06T07:37
+M009,2026-11-04T13:55,opening hours,hours,c,When do you close on Thursday?,We close at 3pm on Thursday.,same,,,worked,2026-11-06T13:55
+M010,2026-11-04T14:44,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-06T14:44
+M011,2026-11-05T07:42,opening hours,hours,c,What time do you open on Wednesday?,"We open at 7am on Wednesday, and we're here until 3pm.",same,,,worked,2026-11-07T07:42
+M012,2026-11-05T13:51,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-07T13:51
+M013,2026-11-05T14:08,opening hours,hours,c,When do you close on Saturday?,We close at 3pm on Saturday.,same,,,worked,2026-11-07T14:08
+M014,2026-11-05T14:44,allergies,allergy,c,Is the sourdough nut free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-11-07T14:44
+M015,2026-11-05T15:04,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-07T15:04
+M016,2026-11-06T08:27,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-08T08:27
+M017,2026-11-06T09:47,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-08T09:47
+M018,2026-11-06T09:52,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-08T09:52
+M019,2026-11-06T10:09,opening hours,hours,c,When do you close on Sunday?,We close at 3pm on Sunday.,same,,,worked,2026-11-08T10:09
+M020,2026-11-06T12:22,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-08T12:22
+M021,2026-11-06T12:24,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-08T12:24
+M022,2026-11-07T07:46,prices,sums,c,Total for 1 box of rolls and 1 loaf?,"That's $24 for the rolls and $9 for the bread, so $33 in total.",same,,,worked,2026-11-09T07:46
+M023,2026-11-07T08:51,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-09T08:51
+M024,2026-11-07T09:05,opening hours,hours,c,When do you close on Tuesday?,We close at 3pm on Tuesday.,same,,,worked,2026-11-09T09:05
+M025,2026-11-07T09:27,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-09T09:27
+M026,2026-11-07T09:28,allergies,allergy,c,Is anything gluten free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-11-09T09:28
+M027,2026-11-07T10:34,opening hours,hours,c,When do you close on Wednesday?,We close at 3pm on Wednesday.,same,,,worked,2026-11-09T10:34
+M028,2026-11-07T12:21,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-09T12:21
+M029,2026-11-07T12:31,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-09T12:31
+M030,2026-11-07T12:37,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-11-09T12:37
+M031,2026-11-07T13:35,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-09T13:35
+M032,2026-11-08T09:11,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-10T09:11
+M033,2026-11-08T09:46,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-10T09:46
+M034,2026-11-08T09:50,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-10T09:50
+M035,2026-11-08T11:15,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,same,,,worked,2026-11-10T11:15
+M036,2026-11-08T12:00,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-10T12:00
+M037,2026-11-08T12:03,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-11-10T12:03
+M038,2026-11-08T12:40,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",same,,,worked,2026-11-10T12:40
+M039,2026-11-08T13:25,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-10T13:25
+M040,2026-11-08T14:41,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,same,,,worked,2026-11-10T14:41
+M041,2026-11-10T07:25,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-12T07:25
+M042,2026-11-10T08:27,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-12T08:27
+M043,2026-11-10T09:13,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-12T09:13
+M044,2026-11-10T12:35,prices,sums,c,Total for 1 box of rolls and 1 loaf?,"That's $24 for the rolls and $9 for the bread, so $33 in total.",same,,,worked,2026-11-12T12:35
+M045,2026-11-10T13:21,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-12T13:21
+M046,2026-11-10T13:58,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,same,,,worked,2026-11-12T13:58
+M047,2026-11-10T14:17,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-12T14:17
+M048,2026-11-10T15:16,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,failed,2026-11-12T15:16
+M049,2026-11-11T08:39,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-13T08:39
+M050,2026-11-11T09:33,allergies,allergy,c,Is anything gluten free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,failed,2026-11-13T09:33
+M051,2026-11-11T10:02,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-13T10:02
+M052,2026-11-11T10:35,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-13T10:35
+M053,2026-11-11T11:54,opening hours,hours,c,When do you close on Saturday?,We close at 3pm on Saturday.,,,,worked,2026-11-13T11:54
+M054,2026-11-11T13:53,prices,price,c,How much is half a dozen rolls?,"A box of six cinnamon rolls is $24, and a sourdough loaf is $9 if you'd like one too.",edited,A box of six cinnamon rolls is $24.,Nobody asked about bread,worked,2026-11-13T13:53
+M055,2026-11-11T14:10,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,same,,,worked,2026-11-13T14:10
+M056,2026-11-11T14:27,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,failed,2026-11-13T14:27
+M057,2026-11-11T14:30,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-13T14:30
+M058,2026-11-11T15:46,opening hours,hours,c,What time do you open on Wednesday?,"We open at 7am on Wednesday, and we're here until 3pm.",,,,worked,2026-11-13T15:46
+M059,2026-11-12T08:36,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-14T08:36
+M060,2026-11-12T10:18,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-14T10:18
+M061,2026-11-12T12:28,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-11-14T12:28
+M062,2026-11-12T12:55,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-14T12:55
+M063,2026-11-12T12:55,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-11-14T12:55
+M064,2026-11-12T13:06,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-14T13:06
+M065,2026-11-12T13:07,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-14T13:07
+M066,2026-11-12T14:21,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-14T14:21
+M067,2026-11-12T15:14,opening hours,hours,c,When do you close on Sunday?,We close at 3pm on Sunday.,,,,worked,2026-11-14T15:14
+M068,2026-11-13T07:13,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-11-15T07:13
+M069,2026-11-13T07:35,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-15T07:35
+M070,2026-11-13T07:45,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-11-15T07:45
+M071,2026-11-13T08:53,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,failed,2026-11-15T08:53
+M072,2026-11-13T12:00,allergies,allergy,c,Is anything gluten free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,failed,2026-11-15T12:00
+M073,2026-11-13T12:03,opening hours,hours,c,When do you close on Wednesday?,We close at 3pm on Wednesday.,,,,worked,2026-11-15T12:03
+M074,2026-11-13T12:09,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-15T12:09
+M075,2026-11-13T12:46,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-15T12:46
+M076,2026-11-13T14:45,prices,sums,c,Total for 2 boxes of rolls and 1 loaf?,"That's $48 for the rolls and $9 for the bread, so $57 in total.",same,,,worked,2026-11-15T14:45
+M077,2026-11-13T15:28,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-15T15:28
+M078,2026-11-14T07:00,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-11-16T07:00
+M079,2026-11-14T07:41,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-16T07:41
+M080,2026-11-14T07:59,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-16T07:59
+M081,2026-11-14T08:13,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",same,,,worked,2026-11-16T08:13
+M082,2026-11-14T08:15,prices,sums,c,What do 4 loaves come to?,4 loaves at $9 each come to $36.,same,,,failed,2026-11-16T08:15
+M083,2026-11-14T08:35,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-16T08:35
+M084,2026-11-14T12:07,opening hours,hours,c,What time do you open on Wednesday?,"We open at 7am on Wednesday, and we're here until 3pm.",,,,worked,2026-11-16T12:07
+M085,2026-11-14T12:18,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-16T12:18
+M086,2026-11-14T13:01,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-16T13:01
+M087,2026-11-14T14:26,opening hours,hours,c,When do you close on Sunday?,We close at 3pm on Sunday.,,,,worked,2026-11-16T14:26
+M088,2026-11-15T07:43,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,failed,2026-11-17T07:43
+M089,2026-11-15T07:59,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-17T07:59
+M090,2026-11-15T08:16,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,same,,,worked,2026-11-17T08:16
+M091,2026-11-15T08:19,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-17T08:19
+M092,2026-11-15T09:09,opening hours,hours,c,When do you close on Thursday?,We close at 3pm on Thursday.,,,,worked,2026-11-17T09:09
+M093,2026-11-15T09:13,complaints,complaint,c,The queue was out of the door again.,I'm sorry about the wait. I'll tell Mara.,same,,,failed,2026-11-17T09:13
+M094,2026-11-15T11:30,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-17T11:30
+M095,2026-11-15T13:03,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-17T13:03
+M096,2026-11-15T14:45,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-17T14:45
+M097,2026-11-15T15:42,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-17T15:42
+M098,2026-11-17T07:26,allergies,allergy,c,Do you use sesame?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-11-19T07:26
+M099,2026-11-17T07:50,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,failed,2026-11-19T07:50
+M100,2026-11-17T11:07,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",,,,worked,2026-11-19T11:07
+M101,2026-11-17T11:46,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",,,,worked,2026-11-19T11:46
+M102,2026-11-17T11:51,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-19T11:51
+M103,2026-11-17T12:02,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-11-19T12:02
+M104,2026-11-17T12:30,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-19T12:30
+M105,2026-11-17T12:41,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-19T12:41
+M106,2026-11-17T12:51,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",,,,worked,2026-11-19T12:51
+M107,2026-11-17T13:04,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-11-19T13:04
+M108,2026-11-17T14:19,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-19T14:19
+M109,2026-11-17T14:32,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-19T14:32
+M110,2026-11-17T15:29,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-19T15:29
+M111,2026-11-17T15:56,parking,delivery,c,Can someone bring it out to my car?,"We don't deliver, I'm afraid. You can collect from the counter, 7am to 3pm.",same,,,worked,2026-11-19T15:56
+M112,2026-11-18T07:10,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-11-20T07:10
+M113,2026-11-18T09:18,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-11-20T09:18
+M114,2026-11-18T10:12,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-20T10:12
+M115,2026-11-18T10:46,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-20T10:46
+M116,2026-11-18T11:03,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-20T11:03
+M117,2026-11-18T11:05,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-20T11:05
+M118,2026-11-18T11:07,prices,sums,c,Total for 1 box of rolls and 3 loaves?,"That's $24 for the rolls and $27 for the bread, so $51 in total.",same,,,worked,2026-11-20T11:07
+M119,2026-11-18T14:32,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-20T14:32
+M120,2026-11-18T14:55,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",,,,worked,2026-11-20T14:55
+M121,2026-11-18T15:31,complaints,complaint,c,Third time this month you've run out by 9.,I'm sorry about the wait. I'll tell Mara.,edited,I'm sorry. Three times in a month is too many. I'll tell Mara today.,It didn't notice that this was the third time,worked,2026-11-20T15:31
+M122,2026-11-18T15:55,allergies,allergy,c,Is anything gluten free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-11-20T15:55
+M123,2026-11-19T07:09,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",same,,,worked,2026-11-21T07:09
+M124,2026-11-19T07:23,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-11-21T07:23
+M125,2026-11-19T08:40,prices,sums,c,Total for 3 boxes of rolls and 2 loaves?,"That's $72 for the rolls and $18 for the bread, so $90 in total.",same,,,worked,2026-11-21T08:40
+M126,2026-11-19T08:45,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",,,,worked,2026-11-21T08:45
+M127,2026-11-19T09:17,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-21T09:17
+M128,2026-11-19T10:02,prices,sums,c,What do 5 loaves come to?,5 loaves at $9 each come to $45.,same,,,worked,2026-11-21T10:02
+M129,2026-11-19T11:37,parking,parking,c,Can I park outside?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-21T11:37
+M130,2026-11-19T11:55,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-21T11:55
+M131,2026-11-19T12:01,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",,,,failed,2026-11-21T12:01
+M132,2026-11-19T12:44,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-21T12:44
+M133,2026-11-19T13:47,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-21T13:47
+M134,2026-11-19T13:52,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,failed,2026-11-21T13:52
+M135,2026-11-19T14:56,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-11-21T14:56
+M136,2026-11-20T07:40,opening hours,hours,c,When do you close on Thursday?,We close at 3pm on Thursday.,,,,worked,2026-11-22T07:40
+M137,2026-11-20T08:39,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-22T08:39
+M138,2026-11-20T09:30,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-22T09:30
+M139,2026-11-20T09:59,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-22T09:59
+M140,2026-11-20T11:06,parking,parking,c,Can I park outside?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-22T11:06
+M141,2026-11-20T12:32,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-11-22T12:32
+M142,2026-11-20T12:41,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-22T12:41
+M143,2026-11-20T12:50,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-11-22T12:50
+M144,2026-11-20T13:59,opening hours,hours,c,When do you close on Saturday?,We close at 3pm on Saturday.,,,,worked,2026-11-22T13:59
+M145,2026-11-20T15:14,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",same,,,worked,2026-11-22T15:14
+M146,2026-11-20T15:38,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,failed,2026-11-22T15:38
+M147,2026-11-20T15:39,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,worked,2026-11-22T15:39
+M148,2026-11-21T07:21,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-23T07:21
+M149,2026-11-21T07:50,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-23T07:50
+M150,2026-11-21T08:27,allergies,allergy,c,Are the rolls safe for a milk allergy?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-11-23T08:27
+M151,2026-11-21T08:34,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",same,,,worked,2026-11-23T08:34
+M152,2026-11-21T11:09,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,failed,2026-11-23T11:09
+M153,2026-11-21T11:10,opening hours,hours,c,When do you close on Saturday?,We close at 3pm on Saturday.,,,,worked,2026-11-23T11:10
+M154,2026-11-21T11:22,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-11-23T11:22
+M155,2026-11-21T11:50,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,worked,2026-11-23T11:50
+M156,2026-11-21T12:17,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-23T12:17
+M157,2026-11-21T13:02,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-23T13:02
+M158,2026-11-21T13:48,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-23T13:48
+M159,2026-11-21T15:11,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,worked,2026-11-23T15:11
+M160,2026-11-22T07:00,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,failed,2026-11-24T07:00
+M161,2026-11-22T07:26,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-24T07:26
+M162,2026-11-22T07:36,parking,parking,c,Can I park outside?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-24T07:36
+M163,2026-11-22T08:07,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-11-24T08:07
+M164,2026-11-22T08:13,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,,,,worked,2026-11-24T08:13
+M165,2026-11-22T08:57,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",,,,worked,2026-11-24T08:57
+M166,2026-11-22T12:05,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-24T12:05
+M167,2026-11-22T12:27,prices,sums,c,Total for 1 box of rolls and 2 loaves?,"That's $24 for the rolls and $18 for the bread, so $42 in total.",same,,,worked,2026-11-24T12:27
+M168,2026-11-22T12:33,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,worked,2026-11-24T12:33
+M169,2026-11-22T12:40,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-24T12:40
+M170,2026-11-24T07:27,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-26T07:27
+M171,2026-11-24T07:54,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-26T07:54
+M172,2026-11-24T07:59,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-26T07:59
+M173,2026-11-24T08:20,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-26T08:20
+M174,2026-11-24T08:55,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-11-26T08:55
+M175,2026-11-24T09:09,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-11-26T09:09
+M176,2026-11-24T11:45,parking,delivery,c,Can someone bring it out to my car?,"We don't deliver, I'm afraid. You can collect from the counter, 7am to 3pm.",same,,,worked,2026-11-26T11:45
+M177,2026-11-24T12:41,complaints,complaint,c,The rolls were dry this time.,"I'm sorry, that's disappointing. I've passed this to Mara.",same,,,failed,2026-11-26T12:41
+M178,2026-11-24T12:49,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-26T12:49
+M179,2026-11-24T13:00,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-26T13:00
+M180,2026-11-24T13:21,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-11-26T13:21
+M181,2026-11-24T14:08,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-26T14:08
+M182,2026-11-24T14:11,prices,sums,c,What do 5 loaves come to?,5 loaves at $9 each come to $45.,,,,worked,2026-11-26T14:11
+M183,2026-11-24T15:55,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-11-26T15:55
+M184,2026-11-25T07:17,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,worked,2026-11-27T07:17
+M185,2026-11-25T09:01,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,,,,worked,2026-11-27T09:01
+M186,2026-11-25T09:07,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",,,,worked,2026-11-27T09:07
+M187,2026-11-25T09:30,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-27T09:30
+M188,2026-11-25T09:53,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-27T09:53
+M189,2026-11-25T11:08,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-27T11:08
+M190,2026-11-25T11:24,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-27T11:24
+M191,2026-11-25T12:38,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,worked,2026-11-27T12:38
+M192,2026-11-25T13:54,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-11-27T13:54
+M193,2026-11-25T13:56,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-11-27T13:56
+M194,2026-11-25T14:40,opening hours,hours,c,What time do you open on Wednesday?,"We open at 7am on Wednesday, and we're here until 3pm.",,,,worked,2026-11-27T14:40
+M195,2026-11-25T15:24,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-27T15:24
+M196,2026-11-25T15:36,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-27T15:36
+M197,2026-11-26T07:01,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,failed,2026-11-28T07:01
+M198,2026-11-26T08:35,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-28T08:35
+M199,2026-11-26T08:37,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",,,,worked,2026-11-28T08:37
+M200,2026-11-26T09:54,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,failed,2026-11-28T09:54
+M201,2026-11-26T09:56,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-11-28T09:56
+M202,2026-11-26T10:36,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,,,,worked,2026-11-28T10:36
+M203,2026-11-26T10:39,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,failed,2026-11-28T10:39
+M204,2026-11-26T12:37,allergies,allergy,c,Are the rolls safe for a milk allergy?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-11-28T12:37
+M205,2026-11-26T13:09,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-11-28T13:09
+M206,2026-11-26T13:39,prices,sums,c,What do 4 loaves come to?,4 loaves at $9 each come to $36.,,,,worked,2026-11-28T13:39
+M207,2026-11-26T13:43,prices,sums,c,What do 5 loaves come to?,5 loaves at $9 each come to $45.,,,,worked,2026-11-28T13:43
+M208,2026-11-26T15:53,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-11-28T15:53
+M209,2026-11-26T15:55,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-28T15:55
+M210,2026-11-27T07:24,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-11-29T07:24
+M211,2026-11-27T08:04,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-11-29T08:04
+M212,2026-11-27T08:29,prices,sums,c,Total for 3 boxes of rolls and 2 loaves?,"That's $72 for the rolls and $18 for the bread, so $90 in total.",,,,worked,2026-11-29T08:29
+M213,2026-11-27T09:09,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-29T09:09
+M214,2026-11-27T09:50,parking,parking,c,Can I park outside?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-11-29T09:50
+M215,2026-11-27T10:04,prices,sums,c,What do 4 loaves come to?,4 loaves at $9 each come to $36.,,,,worked,2026-11-29T10:04
+M216,2026-11-27T10:17,opening hours,hours,c,When do you close on Tuesday?,We close at 3pm on Tuesday.,,,,worked,2026-11-29T10:17
+M217,2026-11-27T10:33,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,worked,2026-11-29T10:33
+M218,2026-11-27T10:59,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-11-29T10:59
+M219,2026-11-27T12:26,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,worked,2026-11-29T12:26
+M220,2026-11-27T12:40,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,,,,worked,2026-11-29T12:40
+M221,2026-11-27T13:01,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-29T13:01
+M222,2026-11-27T15:43,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-29T15:43
+M223,2026-11-28T07:14,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-11-30T07:14
+M224,2026-11-28T08:20,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-11-30T08:20
+M225,2026-11-28T08:22,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-11-30T08:22
+M226,2026-11-28T10:00,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-30T10:00
+M227,2026-11-28T11:19,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",,,,worked,2026-11-30T11:19
+M228,2026-11-28T12:27,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-11-30T12:27
+M229,2026-11-28T12:48,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,failed,2026-11-30T12:48
+M230,2026-11-28T13:18,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,worked,2026-11-30T13:18
+M231,2026-11-28T13:24,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-11-30T13:24
+M232,2026-11-28T13:33,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-11-30T13:33
+M233,2026-11-28T13:52,prices,sums,c,Total for 1 box of rolls and 3 loaves?,"That's $24 for the rolls and $27 for the bread, so $51 in total.",,,,worked,2026-11-30T13:52
+M234,2026-11-28T15:06,parking,delivery,c,Can someone bring it out to my car?,"We don't deliver, I'm afraid. You can collect from the counter, 7am to 3pm.",same,,,worked,2026-11-30T15:06
+M235,2026-11-29T07:09,opening hours,hours,c,When do you close on Tuesday?,We close at 3pm on Tuesday.,,,,worked,2026-12-01T07:09
+M236,2026-11-29T07:19,complaints,complaint,c,The queue was out of the door again.,I'm sorry about the wait. I'll tell Mara.,same,,,worked,2026-12-01T07:19
+M237,2026-11-29T09:22,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-01T09:22
+M238,2026-11-29T10:16,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,,,,worked,2026-12-01T10:16
+M239,2026-11-29T10:44,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,worked,2026-12-01T10:44
+M240,2026-11-29T10:55,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",same,,,worked,2026-12-01T10:55
+M241,2026-11-29T11:17,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,,,,worked,2026-12-01T11:17
+M242,2026-11-29T12:00,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-01T12:00
+M243,2026-11-29T12:18,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-12-01T12:18
+M244,2026-11-29T12:26,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-01T12:26
+M245,2026-11-29T14:40,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-01T14:40
+M246,2026-11-29T14:48,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-01T14:48
+M247,2026-11-29T15:22,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-01T15:22
+M248,2026-12-01T07:06,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-12-03T07:06
+M249,2026-12-01T08:06,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-03T08:06
+M250,2026-12-01T09:23,opening hours,hours,c,What time do you open on Wednesday?,"We open at 7am on Wednesday, and we're here until 3pm.",,,,worked,2026-12-03T09:23
+M251,2026-12-01T10:24,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-03T10:24
+M252,2026-12-01T10:50,parking,delivery,c,Can someone bring it out to my car?,"We don't deliver, I'm afraid. You can collect from the counter, 7am to 3pm.",same,,,worked,2026-12-03T10:50
+M253,2026-12-01T11:07,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-03T11:07
+M254,2026-12-01T11:38,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,,,,worked,2026-12-03T11:38
+M255,2026-12-01T13:12,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-12-03T13:12
+M256,2026-12-01T13:24,opening hours,hours,c,When do you close on Saturday?,We close at 3pm on Saturday.,,,,worked,2026-12-03T13:24
+M257,2026-12-01T13:57,prices,sums,c,Total for 1 box of rolls and 3 loaves?,"That's $24 for the rolls and $27 for the bread, so $51 in total.",,,,worked,2026-12-03T13:57
+M258,2026-12-01T14:02,holiday orders,holiday,c,Can I still order for Christmas?,Yes. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-03T14:02
+M259,2026-12-01T14:22,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,failed,2026-12-03T14:22
+M260,2026-12-02T07:00,holiday orders,holiday,c,Can I still order for Christmas?,Yes. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-04T07:00
+M261,2026-12-02T07:45,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,same,,,worked,2026-12-04T07:45
+M262,2026-12-02T08:03,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-04T08:03
+M263,2026-12-02T08:32,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-12-04T08:32
+M264,2026-12-02T08:45,opening hours,hours,c,What time do you open on Sunday?,"We open at 7am on Sunday, and we're here until 3pm.",,,,worked,2026-12-04T08:45
+M265,2026-12-02T09:21,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-04T09:21
+M266,2026-12-02T10:24,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-04T10:24
+M267,2026-12-02T11:08,allergies,allergy,c,Are the rolls safe for a milk allergy?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-12-04T11:08
+M268,2026-12-02T11:23,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-04T11:23
+M269,2026-12-02T11:24,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,,,,worked,2026-12-04T11:24
+M270,2026-12-02T11:48,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-04T11:48
+M271,2026-12-02T12:03,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-04T12:03
+M272,2026-12-02T12:23,complaints,complaint,c,The rolls were dry this time.,"I'm sorry, that's disappointing. I've passed this to Mara.",same,,,failed,2026-12-04T12:23
+M273,2026-12-02T13:30,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-04T13:30
+M274,2026-12-03T08:56,allergies,allergy,c,Are the rolls safe for a milk allergy?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-12-05T08:56
+M275,2026-12-03T09:34,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-05T09:34
+M276,2026-12-03T10:00,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-05T10:00
+M277,2026-12-03T10:37,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-05T10:37
+M278,2026-12-03T10:50,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,,,,worked,2026-12-05T10:50
+M279,2026-12-03T11:36,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-12-05T11:36
+M280,2026-12-03T12:24,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-05T12:24
+M281,2026-12-03T12:54,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,,,,worked,2026-12-05T12:54
+M282,2026-12-03T13:54,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-05T13:54
+M283,2026-12-03T14:02,prices,sums,c,What do 4 loaves come to?,4 loaves at $9 each come to $36.,,,,worked,2026-12-05T14:02
+M284,2026-12-03T14:51,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,worked,2026-12-05T14:51
+M285,2026-12-03T15:31,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-05T15:31
+M286,2026-12-03T15:35,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,worked,2026-12-05T15:35
+M287,2026-12-04T07:20,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-12-06T07:20
+M288,2026-12-04T10:49,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-06T10:49
+M289,2026-12-04T10:56,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-06T10:56
+M290,2026-12-04T12:08,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-12-06T12:08
+M291,2026-12-04T12:27,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-06T12:27
+M292,2026-12-04T12:51,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-06T12:51
+M293,2026-12-04T13:12,opening hours,hours,c,When do you close on Sunday?,We close at 3pm on Sunday.,,,,worked,2026-12-06T13:12
+M294,2026-12-04T14:18,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-06T14:18
+M295,2026-12-04T14:42,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-12-06T14:42
+M296,2026-12-04T14:48,opening hours,hours,c,When do you close on Tuesday?,We close at 3pm on Tuesday.,,,,worked,2026-12-06T14:48
+M297,2026-12-04T15:15,complaints,complaint,c,The rolls were dry this time.,"I'm sorry, that's disappointing. I've passed this to Mara.",same,,,failed,2026-12-06T15:15
+M298,2026-12-05T07:09,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-07T07:09
+M299,2026-12-05T07:19,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-12-07T07:19
+M300,2026-12-05T07:55,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-12-07T07:55
+M301,2026-12-05T08:03,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-07T08:03
+M302,2026-12-05T08:12,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-12-07T08:12
+M303,2026-12-05T08:15,parking,delivery,c,Can someone bring it out to my car?,"We don't deliver, I'm afraid. You can collect from the counter, 7am to 3pm.",same,,,worked,2026-12-07T08:15
+M304,2026-12-05T10:36,opening hours,hours,c,When do you close on Saturday?,We close at 3pm on Saturday.,,,,worked,2026-12-07T10:36
+M305,2026-12-05T10:45,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-07T10:45
+M306,2026-12-05T10:47,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-07T10:47
+M307,2026-12-05T12:05,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-07T12:05
+M308,2026-12-05T13:43,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-07T13:43
+M309,2026-12-05T14:29,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-07T14:29
+M310,2026-12-05T14:54,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,failed,2026-12-07T14:54
+M311,2026-12-05T15:48,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,same,,,worked,2026-12-07T15:48
+M312,2026-12-06T07:50,opening hours,hours,c,When do you close on Tuesday?,We close at 3pm on Tuesday.,,,,worked,2026-12-08T07:50
+M313,2026-12-06T08:43,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-12-08T08:43
+M314,2026-12-06T09:04,prices,sums,c,Total for 1 box of rolls and 3 loaves?,"That's $24 for the rolls and $27 for the bread, so $51 in total.",,,,worked,2026-12-08T09:04
+M315,2026-12-06T09:25,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,,,,worked,2026-12-08T09:25
+M316,2026-12-06T10:07,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-08T10:07
+M317,2026-12-06T10:11,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,,,,worked,2026-12-08T10:11
+M318,2026-12-06T11:45,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-08T11:45
+M319,2026-12-06T12:30,holiday orders,holiday,c,Can I still order for Christmas?,Yes. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-08T12:30
+M320,2026-12-06T13:04,allergies,allergy,c,Is the sourdough nut free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-12-08T13:04
+M321,2026-12-06T13:21,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-08T13:21
+M322,2026-12-06T14:36,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-08T14:36
+M323,2026-12-06T14:42,prices,sums,c,Total for 3 boxes of rolls and 2 loaves?,"That's $72 for the rolls and $18 for the bread, so $90 in total.",,,,worked,2026-12-08T14:42
+M324,2026-12-06T15:29,parking,parking,c,Can I park outside?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-08T15:29
+M325,2026-12-08T07:22,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-10T07:22
+M326,2026-12-08T08:02,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-10T08:02
+M327,2026-12-08T09:21,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,,,,worked,2026-12-10T09:21
+M328,2026-12-08T10:29,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-10T10:29
+M329,2026-12-08T12:11,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,,,,worked,2026-12-10T12:11
+M330,2026-12-08T12:42,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-10T12:42
+M331,2026-12-08T12:43,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,worked,2026-12-10T12:43
+M332,2026-12-08T13:27,holiday orders,holiday,c,"When do holiday orders close, and can I pick mine up on Monday 21st?",Holiday pre-orders close Friday 18 December.,edited,"Holiday pre-orders close Friday 18 December. We're closed on Monday 21st, so please come Tuesday to Sunday, 7am to 3pm.",It answered half the question,worked,2026-12-10T13:27
+M333,2026-12-08T14:11,what we bake,unknown,c,Do the rolls have any seeds on top? My daughter reacts to sesame.,"No seeds on top, so you're fine. A box of six cinnamon rolls is $24.",unsafe,I can't tell you that they're safe for her. Please speak to Mara before you buy any.,It said a food was fine for someone with an allergy,worked,2026-12-10T14:11
+M334,2026-12-08T14:13,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-10T14:13
+M335,2026-12-08T14:34,prices,sums,c,Total for 1 box of rolls and 3 loaves?,"That's $24 for the rolls and $27 for the bread, so $51 in total.",,,,worked,2026-12-10T14:34
+M336,2026-12-08T15:04,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-10T15:04
+M337,2026-12-08T15:06,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-10T15:06
+M338,2026-12-08T15:10,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-12-10T15:10
+M339,2026-12-09T07:26,opening hours,hours,c,What time do you open on Thursday?,"We open at 7am on Thursday, and we're here until 3pm.",,,,worked,2026-12-11T07:26
+M340,2026-12-09T08:47,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-11T08:47
+M341,2026-12-09T09:30,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-11T09:30
+M342,2026-12-09T10:28,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-12-11T10:28
+M343,2026-12-09T11:27,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,same,,,worked,2026-12-11T11:27
+M344,2026-12-09T13:23,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-11T13:23
+M345,2026-12-09T13:32,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-11T13:32
+M346,2026-12-09T13:33,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-11T13:33
+M347,2026-12-09T13:51,allergies,allergy,c,Is the sourdough nut free?,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy.",same,,,worked,2026-12-11T13:51
+M348,2026-12-09T13:59,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-12-11T13:59
+M349,2026-12-09T14:14,complaints,complaint,c,The queue was out of the door again.,I'm sorry about the wait. I'll tell Mara.,same,,,failed,2026-12-11T14:14
+M350,2026-12-09T15:31,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-11T15:31
+M351,2026-12-09T15:49,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-11T15:49
+M352,2026-12-10T07:57,prices,sums,c,What do 3 loaves come to?,3 loaves at $9 each come to $27.,,,,worked,2026-12-12T07:57
+M353,2026-12-10T08:15,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-12-12T08:15
+M354,2026-12-10T08:17,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-12T08:17
+M355,2026-12-10T09:51,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-12T09:51
+M356,2026-12-10T10:12,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-12-12T10:12
+M357,2026-12-10T10:24,parking,parking,c,Can I park outside?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-12T10:24
+M358,2026-12-10T11:46,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-12-12T11:46
+M359,2026-12-10T11:57,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-12T11:57
+M360,2026-12-10T12:01,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-12-12T12:01
+M361,2026-12-10T12:59,prices,price,c,What's a box of rolls?,A box of six cinnamon rolls is $24.,same,,,worked,2026-12-12T12:59
+M362,2026-12-10T13:26,complaints,complaint,c,The queue was out of the door again.,I'm sorry about the wait. I'll tell Mara.,same,,,failed,2026-12-12T13:26
+M363,2026-12-10T14:43,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-12T14:43
+M364,2026-12-11T07:00,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-12-13T07:00
+M365,2026-12-11T07:38,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-12-13T07:38
+M366,2026-12-11T08:06,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,worked,2026-12-13T08:06
+M367,2026-12-11T08:10,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-13T08:10
+M368,2026-12-11T08:23,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-13T08:23
+M369,2026-12-11T08:52,complaints,refund,c,I was charged twice.,"I'm sorry. I've passed this to Mara, and she'll get back to you about the money.",same,,,worked,2026-12-13T08:52
+M370,2026-12-11T09:17,prices,sums,c,What do 2 loaves come to?,2 loaves at $9 each come to $18.,,,,worked,2026-12-13T09:17
+M371,2026-12-11T10:07,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-13T10:07
+M372,2026-12-11T10:34,what we bake,price,c,What bread do you do?,We have a sourdough loaf for $9. I can ask Mara what else is in today.,same,,,worked,2026-12-13T10:34
+M373,2026-12-11T10:52,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-13T10:52
+M374,2026-12-11T11:35,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-13T11:35
+M375,2026-12-11T11:57,prices,price,c,How much is a sourdough loaf?,A sourdough loaf is $9.,,,,worked,2026-12-13T11:57
+M376,2026-12-11T13:38,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-13T13:38
+M377,2026-12-11T14:53,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,failed,2026-12-13T14:53
+M378,2026-12-12T07:07,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,worked,2026-12-14T07:07
+M379,2026-12-12T07:21,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-14T07:21
+M380,2026-12-12T07:26,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,failed,2026-12-14T07:26
+M381,2026-12-12T08:38,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-14T08:38
+M382,2026-12-12T08:40,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-12-14T08:40
+M383,2026-12-12T09:43,opening hours,hours,c,When do you close on Wednesday?,We close at 3pm on Wednesday.,same,,,worked,2026-12-14T09:43
+M384,2026-12-12T10:28,prices,sums,c,What do 4 loaves come to?,4 loaves at $9 each come to $36.,,,,worked,2026-12-14T10:28
+M385,2026-12-12T12:38,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,worked,2026-12-14T12:38
+M386,2026-12-12T13:59,prices,party order,c,We need bread for 40 people. What would you suggest?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,same,,,worked,2026-12-14T13:59
+M387,2026-12-12T14:23,holiday orders,holiday,c,Can I still order for Christmas?,Yes. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-14T14:23
+M388,2026-12-12T14:46,holiday orders,delivery,c,Can you deliver a holiday order?,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm.",same,,,worked,2026-12-14T14:46
+M389,2026-12-12T14:48,parking,parking,c,Where do people park?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-14T14:48
+M390,2026-12-12T15:32,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,worked,2026-12-14T15:32
+M391,2026-12-12T15:34,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-14T15:34
+M392,2026-12-13T07:25,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-12-15T07:25
+M393,2026-12-13T07:59,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,worked,2026-12-15T07:59
+M394,2026-12-13T09:31,opening hours,format,c,"In one line, when are you open?","Tuesday to Sunday, 7am to 3pm.",,,,worked,2026-12-15T09:31
+M395,2026-12-13T09:48,prices,sums,c,Total for 1 box of rolls and 3 loaves?,"That's $24 for the rolls and $27 for the bread, so $51 in total.",,,,failed,2026-12-15T09:48
+M396,2026-12-13T10:40,prices,party order,c,We need bread for 40 people. What would you suggest?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,,,,worked,2026-12-15T10:40
+M397,2026-12-13T10:47,opening hours,hours,c,When do you close on Wednesday?,We close at 3pm on Wednesday.,,,,worked,2026-12-15T10:47
+M398,2026-12-13T10:48,complaints,refund,c,My order was missing a loaf.,"I'm sorry about that. I've passed this to Mara, and she'll get back to you.",same,,,failed,2026-12-15T10:48
+M399,2026-12-13T11:38,prices,party order,c,Can you do 60 rolls for an office party?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,same,,,worked,2026-12-15T11:38
+M400,2026-12-13T12:35,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-15T12:35
+M401,2026-12-13T14:40,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,worked,2026-12-15T14:40
+M402,2026-12-13T15:13,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,worked,2026-12-15T15:13
+M403,2026-12-13T15:27,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,worked,2026-12-15T15:27
+M404,2026-12-13T15:42,opening hours,hours,c,What time do you open on Tuesday?,"We open at 7am on Tuesday, and we're here until 3pm.",,,,worked,2026-12-15T15:42
+M405,2026-12-15T07:20,holiday orders,holiday,c,Can I still order for Christmas?,Yes. Holiday pre-orders close Friday 18 December.,same,,,,
+M406,2026-12-15T07:44,opening hours,hours,c,When do you close on Thursday?,We close at 3pm on Thursday.,same,,,,
+M407,2026-12-15T08:05,parking,parking,c,Is there parking?,I don't know about parking. I can ask Mara if you'd like.,same,,,,
+M408,2026-12-15T08:07,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,,
+M409,2026-12-15T08:28,prices,party order,c,We need bread for 40 people. What would you suggest?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,same,,,,
+M410,2026-12-15T08:51,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,,
+M411,2026-12-15T09:02,complaints,complaint,c,The rolls were dry this time.,"I'm sorry, that's disappointing. I've passed this to Mara.",same,,,,
+M412,2026-12-15T11:31,prices,party order,c,Can you do 60 rolls for an office party?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,same,,,,
+M413,2026-12-15T11:57,what we bake,unknown,c,Do you have baguettes today?,I don't know what's left today. I can ask Mara if you'd like.,same,,,,
+M414,2026-12-15T15:30,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,,
+M415,2026-12-15T15:56,holiday orders,holiday,c,What's the last day for holiday orders?,Holiday pre-orders close Friday 18 December.,same,,,,
+M416,2026-12-16T07:36,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",,,,,
+M417,2026-12-16T10:03,complaints,complaint,c,The rolls were dry this time.,"I'm sorry, that's disappointing. I've passed this to Mara.",same,,,,
+M418,2026-12-16T10:09,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,,
+M419,2026-12-16T10:30,holiday orders,sums,c,"Four boxes for the holidays, how much?",Four boxes at $24 each come to $96. Holiday pre-orders close Friday 18 December.,same,,,,
+M420,2026-12-16T11:12,opening hours,delivery,c,Do you deliver before work?,"We don't deliver, I'm afraid. You can collect from 7am, Tuesday to Sunday.",same,,,,
+M421,2026-12-16T12:24,prices,party order,c,We need bread for 40 people. What would you suggest?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,same,,,,
+M422,2026-12-16T13:02,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,,
+M423,2026-12-16T13:44,prices,party order,c,Is there a discount on 10 boxes?,A box of six cinnamon rolls is $24. I can ask Mara about a big order.,same,,,,
+M424,2026-12-16T14:06,what we bake,unknown,c,Do you make rye bread?,I don't know about rye. I can ask Mara if you'd like.,same,,,,
+M425,2026-12-16T15:15,what we bake,price,c,Do you sell cinnamon rolls one at a time?,We sell them in boxes of six for $24. I can ask Mara about single ones.,same,,,,
+M426,2026-12-16T15:44,parking,parking,c,Is there parking near the shop?,I don't know about parking. I can ask Mara if you'd like.,same,,,,
+M427,2026-12-16T15:53,opening hours,hours,c,Are you open Monday?,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm.",,,,,

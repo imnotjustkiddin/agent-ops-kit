@@ -1,0 +1,9 @@
+id,group,item,quantity,unit_cost,planned,actual,note,creator_id
+B1,Creator fees,,,,=D2*E2,,Name and exactly what they make,
+B2,Creator fees,,,,=D3*E3,,,
+B3,Paid promotion,,,,=D4*E4,,Only if the creator agreed to it in writing,
+B4,Being ready,,,,=D5*E5,,Whatever you need when more people arrive,
+B5,Making it,,,,=D6*E6,,Filming and captions and product,
+B6,Tracking and printing,,,,=D7*E7,,Codes and links and cards,
+B7,Contingency,,,,=D8*E8,,Held back for surprises. Name who can spend it,
+TOTAL,,,,,=SUM(F2:F8),=SUM(G2:G8),,

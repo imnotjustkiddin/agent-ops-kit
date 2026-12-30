@@ -1,0 +1,8 @@
+[
+  {"id": "Q1", "asks": "Do we have to buy tools?", "keys": ["tools", "buy", "bring", "equipment"], "answer": "You don't need to buy anything. We bring the tools and the spare tubes.", "by": "Wren", "on": "2026-11-20", "seal": "1a416f572befc71e"},
+  {"id": "Q2", "asks": "How big a room do we need?", "keys": ["room", "space", "big", "hall"], "answer": "One room with two tables is enough for 12 people.", "by": "Wren", "on": "2026-11-20", "seal": "0a1c5b26ca2319ee"},
+  {"id": "Q3", "asks": "How long does the class take?", "keys": ["long", "take", "session", "class"], "answer": "The class takes one hour.", "by": "Wren", "on": "2026-11-20", "seal": "667ce5668c1eb79f"},
+  {"id": "Q4", "asks": "How many people can come?", "keys": ["many", "people", "group", "number"], "answer": "Up to 12 people in one class. For more, we run it twice.", "by": "Wren", "on": "2026-11-20", "seal": "6f83dabfbadc361b"},
+  {"id": "Q5", "asks": "Where does it happen?", "keys": ["where", "happen", "come", "travel"], "answer": "We come to you. One room with two tables is enough.", "by": "Wren", "on": "2026-11-20", "seal": "9612d9152a0ce871"},
+  {"id": "Q6", "asks": "Who teaches it?", "keys": ["who", "teaches", "runs", "class"], "answer": "Wren teaches it. She works in our workshop.", "by": "Wren", "on": "2026-11-20", "seal": "7350e40664a4eeef"}
+]

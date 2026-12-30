@@ -1,0 +1,52 @@
+id: support-triage
+title: Support desk that learns
+line: ai
+level: building
+order: 6
+promise: A whole support desk in one folder. It sorts the mail, answers only from your help articles, checks every reply, waits for you to send it, and learns from what you change.
+status: Working code
+does:
+  - Sorts mail by kind and urgency, and keeps track of who is waiting for whom in every conversation
+  - Has your AI read every message first and write one word beside it. The word lists look second, either one can hold a message, and one nobody has read goes to a person
+  - Gives safety, legal, privacy, account and refund messages fixed words and a person
+  - Answers general questions only from your help articles, and names the one it used
+  - Checks each reply with a part that didn't write it. Only your article's own sentences pass
+  - Turns the same edit made twice into a rule you can approve, and finds the help articles you're missing
+  - Rings when a customer waits too long, and notices when an answer didn't work. A reply you wrote yourself stays on the list until you say it's done, and only a person can close safety, legal and money
+  - Enforces refund limits, daily totals and duplicates from one list, sends money going anywhere new to your manager, and refuses until someone has read the shop's own order page
+  - Takes out card numbers, and a password a customer gives away, before it keeps a message
+doesnt:
+  - Send replies, move money or connect to a live inbox
+  - Prove your AI reads well. The sample readings were written by hand, and no real AI has been tested as the reader. If it wrongly calls a calm danger fine, the word lists caught 7 of 10 I tried
+  - See your shop's order page
+  - Check who is typing. The names are written down, not proven
+  - Find every second question, a password nobody calls one, or one made of everyday words
+  - Know if a reply you wrote yourself was an answer. It asks you
+  - Judge whether a true reply is kind, or beside the point. A person reads every one
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "For your own desk: a month of messages, your refund rules, and the five answers you give most"
+cost: The kit is free. Your AI's plan does the work around it.
+time: 10 minutes to watch the sample week, a day to set up your own articles and rules
+course: support
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the Monday report for me. Tell me in plain language what happened to Hal, Theo and Mina that week, and what I'd need to do on Monday morning. Test the sorter on the fresh messages too, and tell me what it gets wrong. Then interview me, one question at a time, to build my-desk: who handles safety, legal and refunds, how fast we promise to answer, my refund limits, and the five questions customers ask most. Write those five as help articles in my own words, and show me each one before you save it. Don't invent a policy, a price or an answer. Record what I did only when I tell you, and never turn on a rule for me. Don't connect a live inbox or a payment system. Finish by testing again and listing every miss. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts when a customer writes and ends when they stop needing to. What people changed along the way makes next week's replies better.
+  stages:
+    - { t: Sort the mail, does: "Your AI reads each message and writes one word, such as fine, late, safety or unsure. Then every message gets one kind from a fixed list, an order number and a time limit. If nobody has read it, or either look is worried, it goes to the safety person within the hour.", hands: "The kind. Everything after this depends on it, so safety is matched first and the sorter has its own test.", is: kit }
+    - { t: Say where it stands, does: "Open, waiting on us, waiting on them or solved. It's worked out from what happened each time, so nobody has to remember to update it. If the desk can't tell, it asks if that one's done.", hands: "The time the customer first wrote. The alarm needs that one, because \"we've got your message\" isn't an answer.", is: kit }
+    - { t: Fixed words for the serious ones, does: "Safety, legal, privacy, account and refund messages get a reply that was written in advance. No model touches it.", hands: "A named person and a deadline. The fixed reply buys them time, and doesn't stop the clock.", is: kit }
+    - { t: Find the article, does: "General questions are answered from your help articles. If no article fits, it says so and writes nothing.", hands: "The exact file and heading, so the check can look up every number and the article can be blamed if the answer fails.", is: kit }
+    - { t: Write it, does: "A draft in the article's own words, with any wording rule you've turned on. You can put a model here.", hands: "The draft and the article it used. Not its reasons.", is: kit }
+    - { t: Check it, does: "Code that didn't write the reply passes only sentences the article has, word for word. It also stops old articles and a second question left out.", hands: "A draft that passed, or a note saying a person should write this one and why.", is: kit }
+    - { t: Read it and send it, does: "You see the customer's words, the draft and one suggestion. You send it, change it or say no.", hands: "What really went out, beside the draft. Without both there's nothing to learn from.", is: you }
+    - { t: Ring when it's late, does: "Safety rings at once. Anything else rings when it passes the time you promised.", hands: "One alarm for each late customer, so it stays rare enough to matter.", is: kit }
+    - { t: Learn from edits, does: "The same change in two conversations becomes a proposed rule. A change to the article's own words points at the article. A no with no reason teaches nothing.", hands: "A rule for you to approve, or an article for its owner to look at.", is: kit }
+    - { t: Find the missing articles, does: "Questions nobody could answer are kept in the customer's words. Two about the same thing is an article you should write.", hands: "The questions, and what you told those customers, as a first draft.", is: kit }
+    - { t: See if it worked, does: "If a customer comes back after an answer, it didn't work. That goes to a person and marks the article.", hands: "Yes or no for each reply. The ladder counts these, and being sent isn't enough.", is: kit }
+    - { t: Monday report, does: "One page: who's waiting, what the check caught, what it learned, which articles need work and what each kind of message has earned.", hands: "A short list for a person to say yes or no to.", is: kit }
+    - { t: Your inbox, does: "Reading live mail and saving drafts in the conversation. Four connections, made one at a time.", hands: "The same columns the sample week uses, so nothing else changes.", is: later }
+  loop: Approved rules, new articles and fixed articles are in the next draft. A customer who comes back, or one edit, takes a kind of message back to the start of the ladder. That's how the desk gets better without anyone retraining anything.
+  honest: "My company's version sorts, drafts from help articles and gets a second read before a person sees it. The half that learns from edits is newer and still has to prove itself. In this kit the shop, its customers and their messages are made up, and nothing is sent."
+shots: [desk-monday, desk-learned]

@@ -1,0 +1,10 @@
+{
+  "company": "Otter Bend Canoes",
+  "address": "8 River Road, Marlow 55501",
+  "currency": "USD",
+  "approvers": { "Nell": 1000, "Gus": 5000 },
+  "checkers": ["Tess", "Nell", "Gus"],
+  "yes_lasts_days": 45,
+  "answers_last_days": 365,
+  "no_delivery_needed": ["FREIGHT"]
+}

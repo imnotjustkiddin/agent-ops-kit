@@ -1,0 +1,14 @@
+{
+  "description": "Workplaces in Marlow with enough staff to fill a one-hour repair workshop, and a recent public sign that people there ride.",
+  "about_this_file": "Points live here. The values come from approved rows in market-notes.csv, so every rule has a source. A rule marked must can't be made up for with points.",
+  "pass_score": 70,
+  "required_fields": ["name", "domain", "city", "country", "employees", "industry"],
+  "never": { "industries": { "from": "never_industry" }, "why": "Rival shop" },
+  "rules": [
+    { "id": "area", "must": true, "points": 30, "type": "one_of", "field": "city", "values": { "from": "area" }, "why": "We travel by cargo bike" },
+    { "id": "size", "must": true, "points": 25, "type": "between", "field": "employees", "range": { "from": "size" }, "why": "Enough people to fill 12 places" },
+    { "id": "industry", "must": true, "points": 20, "type": "one_of", "field": "industry", "values": { "from": "industry" }, "why": "Staff work on site" },
+    { "id": "signal", "points": 25, "type": "fresh_signal", "days": { "from": "signal_days" }, "why": "A dated public reason to write now" }
+  ],
+  "words": ["problem", "insight", "do_not_say", "topics"]
+}

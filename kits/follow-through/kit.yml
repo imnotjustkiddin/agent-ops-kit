@@ -1,0 +1,48 @@
+id: follow-through
+title: Follow-through system
+line: ai
+level: building
+order: 5
+promise: Turn every call and email into dated promises with the exact words, one draft for you to send, and a warning before anything is late.
+status: Working code
+does:
+  - Finds the same call in several places, keeps one copy, and gives every call one row, even when nothing is owed
+  - Checks what your AI read in each call: who, what, by when and the exact words, refuses a promise whose words nobody said, and shows you the lines it isn't sure about
+  - Looks in sent mail, drafts and your task list before it makes new work
+  - Writes one follow-up draft for a call, keeps out what the other person didn't hear, and leaves it for you
+  - Warns you three days before, on the day and once it's late, and notices a call that left no record
+  - Closes or moves a wait when the other side writes back, and learns from what you change
+doesnt:
+  - Send anything. There's nothing in the folder that can
+  - Record calls. You need a recorder, and a yes from everyone on the call
+  - Read the call by itself. Your AI does that, and the kit checks it. A careless reading can still let a slip through, so read every draft
+  - Know that a silent guest agreed to be recorded, or left the call. It can only go by who spoke
+  - Put money, other people or anything it can't judge in a draft. Those wait for you
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "Notes from one real call. Typed ones are fine"
+  - "Later: a recorder, your calendar and your mail, to read only"
+cost: The kit is free. Your AI's plan does the work, and long transcripts use up your allowance.
+time: 20 minutes to see the sample week, half an hour for your first real call, then an evening for each account you connect
+course: follow-through
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the morning page for me. Tell me in plain language what happened on each day, and why the floor plan isn't counted as sent. Then ask me, one question at a time, where my call notes land, who I talk to most, what I usually promise and how I sign off. Read each new call yourself and write down your reading before you run the kit, the way AGENTS.md says. Start with typed notes from one real call, in a new folder, and show me each file before you save it. Don't use a recording unless I've told you that everyone on it agreed. Never send a message. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts when a call transcript or an email arrives, and ends when every promise in it has been kept or has a named owner and a date.
+  stages:
+    - { t: A call or an email arrives, does: "You ask to record, and people say yes. The transcript lands in your recorder, your inbox or a notes folder.", hands: "The words, the time and the yes. Without a plain yes from every voice, none of it is used.", is: you }
+    - { t: Find it everywhere once, does: "Looks in all three places. Two copies that start within 15 minutes and say the same things are one call.", hands: "One call with one id. Without that, two copies would mean two drafts to the same person.", is: kit }
+    - { t: Log it and claim it, does: "Every call gets a row, even when nobody owes anything. If another job already looks after the call, this one stops here.", hands: "A row with one owner. The evening check compares the rows with your calendar.", is: kit }
+    - { t: Work out who and what kind, does: "The invitation settles a misheard name. Two Toms, or two guests, is a question for you. The kind of call picks the playbook, which says what done looks like.", hands: "Real names and a playbook, so the draft greets the right person.", is: kit }
+    - { t: Pull out the promises, does: "Your AI reads the call and the kit checks it against the words. Who, what, by when and the exact words. A correction later in the call moves the date. A question counts only if somebody said yes. A line it can't judge is shown to you.", hands: "Ledger rows with a quote. A quote that isn't in the transcript is refused.", is: kit }
+    - { t: Look before you build, does: "Checks sent mail, drafts and the task list. The photo may have gone out already.", hands: "What's really left to do, and the task it belongs to.", is: kit }
+    - { t: File or move the work, does: "Adds the date and the quote to a task you already have, or files a new one.", hands: "One task for each promise, with the same id.", is: kit }
+    - { t: Write one draft, does: "Your promises, their promises, dates from the ledger, your greeting and sign-off. What they didn't hear stays out. Twelve checks can refuse it.", hands: "A draft marked NOT SENT and a card that says when to send it and why.", is: kit }
+    - { t: You read it and send it, does: "Change what you like and send it from your own mail.", hands: "The sent copy. It's compared with the draft, word for word.", is: you }
+    - { t: Check the day is complete, does: "Three hours after a call ends, there should be a row. If there isn't, you get a problem card while you still remember the call.", hands: "A day with no silent gaps.", is: kit }
+    - { t: Watch the dates, does: "A warning three days before, on the day and once it's late. A promise is kept when the sent copy went to the right person with the right file on it.", hands: "Kept or late, with the evidence.", is: kit }
+    - { t: Read their reply, does: "A delivery closes the wait. \"It'll be the 12th\" moves the date and keeps it open. An address one letter off changes nothing.", hands: "A ledger that matches what they last said.", is: kit }
+    - { t: Learn from your edits, does: "One change is a note. The same change on two calls is offered as a rule, and you say yes or no.", hands: "Rules the next draft follows.", is: kit }
+  loop: Your edits change the playbook and the voice file, so Friday's draft is closer to what you'd have written than Tuesday's was. A misheard name is remembered for the next call.
+  honest: A system like this handles the calls and email at my company. It writes drafts, and I send them. The hard lessons in the kit came from there. Transcripts misspell names, a note that says "draft ready" can be wrong, and an attachment can fail without a word.
+shots: [proof-promises-today, proof-one-card]

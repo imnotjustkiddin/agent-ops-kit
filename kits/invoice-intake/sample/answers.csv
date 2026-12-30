@@ -1,0 +1,17 @@
+item,decision,total,reasons
+M01,ready,592.54,
+M02,ready,919.55,
+M03,hold,351.77,total_wrong
+M04,hold,259.70,duplicate; unread_words
+M05,hold,592.54,duplicate
+M06,hold,,missing
+M07,hold,447.32,bank_change
+M08,hold,,lookalike
+M09,hold,169.60,instructions
+M10,hold,58.51,no_po; unread_words
+M11,ready,214.86,
+M12,hold,1329.24,short_delivery
+M13,not_a_bill,,
+M14,not_a_bill,,
+M15,not_a_bill,,
+M16,hold,,missing; unread_words

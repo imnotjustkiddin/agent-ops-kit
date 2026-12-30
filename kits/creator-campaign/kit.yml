@@ -1,0 +1,52 @@
+id: creator-campaign
+title: Creator campaign system
+line: creator
+level: running
+order: 10
+promise: Run a creator campaign from the first list of names to the decision that shapes the next one, with one id for each creator on every sheet and a finished example beside every blank page.
+status: Working code
+does:
+  - Gives you 29 sheets and pages, from the first numbers to the last decision, blank and filled in for a made-up bike shop
+  - Works out break-even, and tells you if the campaign can't pay for itself while it runs
+  - Follows one creator id through sourcing, scores, deal, approvals, code, posts and pay, and names the sheet and row that disagrees
+  - Ties each yes to one exact video file, a person on your list and a date. A newer cut or two weeks ends it
+  - Reads the captions of a cut and hands you every line that isn't on your list of proved facts
+  - Flags a video that went up without its own approval, with a yes that had a condition in it, or with an ad label that's missing, late or vague
+  - Makes a list of who can be paid, and holds a copy, a wrong amount or work that isn't done
+  - Tells you each morning what's due and what's late, including a count nobody took
+  - Compares the result with a normal week and with last year, and puts the campaign on one page
+  - Starts the next campaign's casting list from what each person cost and brought in
+doesnt:
+  - Send messages, sign, post or pay. People do those, and the kit has no way to
+  - Find creators, or check their audiences. You type in what you find
+  - Watch a video or see the live post. A person looks and writes down what they saw
+  - Know who typed a yes. It checks the name against your list, and the rest is up to you
+  - Give legal advice. The term sheet is for learning, and a lawyer writes the contract
+  - Tell you what to pay. The example's fees are invented
+  - Prove that a campaign caused a result. It shows what you can and can't claim
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "Excel, Google Sheets, Numbers or LibreOffice"
+  - "The facts about your brand. Your AI will ask, and it shouldn't guess"
+cost: The kit is free. A campaign costs what you budget.
+time: Five minutes for the demo, about a day for a practice campaign, six to ten weeks for a real one
+course: strategy
+also: "The whole [Creator Economy line](/creator-economy/#courses), twelve courses, teaches each part of this kit. The [campaign builder](/courses/campaign/) puts the pages you write there into one plan."
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the campaign page for me. Tell me in plain language why the campaign can't pay for itself in six weeks, why Priya couldn't be paid on 17 February, and what the sheets you broke on purpose showed. Follow creator C1 through every sheet with me. Then make a blank copy called my-campaign and interview me, one question at a time. Start with the names of the real people who may approve, sign, pay and decide, then fill in the numbers and the audit. Tell me my break-even before we plan anything else. Don't invent facts, creators, rates or results. Leave a gap where I don't know. Approvals, label checks, payments and decisions are things a person did, so never fill those in unless I tell you they happened. Finish with a list of the gaps. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts with a list of people you might hire and ends with a decision about each one. That decision is the first line of the next list.
+  stages:
+    - { t: Set the numbers, does: "Budget, seats, what one sale leaves. It works out break-even before you spend anything.", hands: "A goal, and the honest answer to whether it can pay back in time.", is: kit }
+    - { t: Make the list, does: "Everyone you're thinking about, how you found them and where their viewers really are.", hands: "One id for each person. It's on every sheet from here on.", is: you }
+    - { t: Score and choose, does: "Weights are set first. The kit checks each score, and a person hires.", hands: "A few names marked Hire, with reasons you could show them.", is: kit }
+    - { t: Agree, does: "First message, answer, signed deal. The fee has to match the budget line.", hands: "How many videos are owed, how long ads may run and when each half is due.", is: you }
+    - { t: Give each one a code, does: "One code and link for each creator, tested on a phone before launch.", hands: "A column in the weekly count that belongs to one person.", is: you }
+    - { t: Approve each video, does: "The kit reads the captions and lists what isn't proved. Somebody on your list watches it and says yes or no to that file.", hands: "A yes for one exact file, with a name and a date. It can be used once, and it runs out.", is: you }
+    - { t: Track what goes up, does: "Checks that every post had its own yes, and that the label was there out loud, on screen and on each frame.", hands: "Proof that the work was done, which is what pay waits for.", is: kit }
+    - { t: List who can be paid, does: "Ready, on hold with the reason, or paid. A person pays and writes the date.", hands: "What each creator really cost.", is: kit }
+    - { t: Read day 7 and day 30, does: "Worked out from the weekly count and set against the goal, last winter and last year.", hands: "Cost for each check-in, and a range in place of one proud number.", is: kit }
+    - { t: Decide, does: "Keep, Reserve or Stop, with a reason, a date and the name of the person who decided.", hands: "What happened last time, beside each name on the next casting list.", is: you }
+    - { t: Notice what's late, does: "Each morning it lists promised answers, missing counts, unpaid work and decisions nobody made.", hands: "A short list for one person, with problems first.", is: kit }
+  loop: The next campaign opens with each person's cost and results already beside their name. The approvals never get lighter, because each one is a promise to a real person.
+shots: [books-campaign-page, books-campaign-payouts]

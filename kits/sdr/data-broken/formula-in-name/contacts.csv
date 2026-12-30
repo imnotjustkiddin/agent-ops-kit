@@ -1,0 +1,4 @@
+id,account_id,first_name,last_name,title,country
+C01,A01,"=HYPERLINK(""https://bad.example"")",Halloran,Office Manager,US
+C03,A02,{{first_name}},Lindqvist,People Lead,US
+C04,A03,Omar,Vance,Events Coordinator,US

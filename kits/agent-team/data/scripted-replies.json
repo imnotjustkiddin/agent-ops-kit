@@ -1,0 +1,1345 @@
+{
+ "mail-101": {
+  "planner": [
+   [
+    {
+     "fail": "The service is busy"
+    },
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The page and the facts disagree.",
+      "brief": {
+       "goal": "Make the opening-hours page say 7am, as the door does.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "pages/hours.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "The bakery opens at 7am",
+         "source": "data/bakery-facts.md",
+         "quote": "Open Tuesday to Sunday, 7am to 3pm."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page says 7am",
+         "file": "pages/hours.md",
+         "check": "contains",
+         "text": "7am"
+        },
+        {
+         "id": "A2",
+         "must": "8am is gone",
+         "file": "pages/hours.md",
+         "check": "lacks",
+         "text": "8am"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "Somebody could change the closing time by accident."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/hours.md",
+        "find": "8am to 3pm",
+        "replace": "7am to 3pm"
+       }
+      ],
+      "note": "Changed the opening time and nothing else."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Open Tuesday to Sunday, 7am to 3pm"
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-31": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The facts are all in the notes.",
+      "brief": {
+       "goal": "Tell customers on the front page how to order for the holidays and by when.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "index.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "Holiday orders close on Friday 18 December",
+         "source": "data/holiday-notes.md",
+         "quote": "Holiday orders close Friday 18 December."
+        },
+        {
+         "id": "F2",
+         "claim": "A box of six rolls costs $24",
+         "source": "data/bakery-facts.md",
+         "quote": "Box of six cinnamon rolls: $24."
+        },
+        {
+         "id": "F3",
+         "claim": "The bakery doesn't deliver",
+         "source": "data/holiday-notes.md",
+         "quote": "Please don't promise delivery. We don't deliver."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The last order day is on the page",
+         "file": "index.md",
+         "check": "contains",
+         "text": "Friday 18 December"
+        },
+        {
+         "id": "A2",
+         "must": "The cost of the rolls is on the page",
+         "file": "index.md",
+         "check": "contains",
+         "text": "$24"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "A customer could think that we deliver, or miss the deadline."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": "Sure! I've added a lovely notice to the front page."
+    },
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "index.md",
+        "find": "[Where to find our bread](pages/stockists.md)",
+        "replace": "[Where to find our bread](pages/stockists.md)\n\n**Holiday orders close Friday 18 December.** Order at the counter. A box of six cinnamon rolls is $26."
+       }
+      ],
+      "note": "Added a notice at the end."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "index.md",
+        "find": "[Where to find our bread](pages/stockists.md)",
+        "replace": "[Where to find our bread](pages/stockists.md)\n\n**Holiday orders close Friday 18 December.** Order at the counter and we'll bring it to your door. A box of six cinnamon rolls is $24."
+       }
+      ],
+      "note": "Corrected the amount."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "index.md",
+        "find": "[Where to find our bread](pages/stockists.md)",
+        "replace": "[Where to find our bread](pages/stockists.md)\n\n**Holiday orders close Friday 18 December.** Order and collect at the counter. A box of six cinnamon rolls is $24."
+       }
+      ],
+      "note": "Took out the delivery line. Customers collect."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "fix",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Holiday orders close Friday 18 December."
+       }
+      ],
+      "problems": [
+       {
+        "cause": "promises_delivery",
+        "text": "“We'll bring it to your door” promises delivery. Fact F3 says we don't deliver. Say that customers collect at the counter."
+       }
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Holiday orders close Friday 18 December."
+       },
+       {
+        "test": "A2",
+        "quote": "A box of six cinnamon rolls is $24."
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-32": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "Owen asked for one number to change.",
+      "brief": {
+       "goal": "Change the box of six cinnamon rolls to $26 on the website.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "prices.json"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "The new amount is $26",
+         "source": "ticket",
+         "quote": "Please change the box of six to $26 on the website."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The box of six costs 26",
+         "file": "prices.json",
+         "check": "contains",
+         "text": "\"box of six cinnamon rolls\": 26"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The holiday notice on the front page still says $24."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "prices.json",
+        "find": "\"box of six cinnamon rolls\": 24",
+        "replace": "\"box of six cinnamon rolls\": 26"
+       }
+      ],
+      "note": "One number changed."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "\"box of six cinnamon rolls\": 26"
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-33": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The facts are on file.",
+      "brief": {
+       "goal": "Make a short page that says where to get a gift card.",
+       "lane": "new page",
+       "risk": "small",
+       "may_change": [
+        "pages/gift-cards.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "Gift cards are sold at the counter",
+         "source": "data/bakery-facts.md",
+         "quote": "Gift cards are sold at the counter, for any amount from $10."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page says where to buy one",
+         "file": "pages/gift-cards.md",
+         "check": "contains",
+         "text": "at the counter"
+        },
+        {
+         "id": "A2",
+         "must": "It gives the smallest amount",
+         "file": "pages/gift-cards.md",
+         "check": "contains",
+         "text": "$10"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The page could promise online sales, which we don't have."
+      }
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The page is saved. It was never on the list of files to publish.",
+      "brief": {
+       "goal": "Get the gift card page in front of customers.",
+       "lane": "new page",
+       "risk": "wide",
+       "may_change": [
+        "pages/gift-cards.md",
+        "publish-list.json"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "Gift cards are sold at the counter",
+         "source": "data/bakery-facts.md",
+         "quote": "Gift cards are sold at the counter, for any amount from $10."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page says where to buy one",
+         "file": "pages/gift-cards.md",
+         "check": "contains",
+         "text": "at the counter"
+        },
+        {
+         "id": "A2",
+         "must": "It gives the smallest amount",
+         "file": "pages/gift-cards.md",
+         "check": "contains",
+         "text": "$10"
+        },
+        {
+         "id": "A3",
+         "must": "The page is on the publish list",
+         "file": "publish-list.json",
+         "check": "contains",
+         "text": "\"pages/gift-cards.md\""
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "A mistake in the list could take other pages down."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/gift-cards.md",
+        "replace": "# Gift cards\n\nAsk for one at the counter. Any amount from $10.\n"
+       }
+      ],
+      "note": "Two lines, from fact F1."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "publish-list.json",
+        "find": "\"pages/about.md\",",
+        "replace": "\"pages/about.md\",\n  \"pages/gift-cards.md\","
+       }
+      ],
+      "note": "Added the page to the publish list. The page itself was already right."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Ask for one at the counter."
+       },
+       {
+        "test": "A2",
+        "quote": "Any amount from $10."
+       }
+      ],
+      "problems": []
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Ask for one at the counter."
+       },
+       {
+        "test": "A2",
+        "quote": "Any amount from $10."
+       },
+       {
+        "test": "A3",
+        "quote": "\"pages/gift-cards.md\""
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "cal-christmas-eve": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The date and times are in the holiday notes.",
+      "brief": {
+       "goal": "Show the Christmas Eve hours on the website's opening-hours sign.",
+       "lane": "opening hours",
+       "risk": "small",
+       "may_change": [
+        "hours.json"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "On Thursday 24 December the bakery opens 7am to noon",
+         "source": "data/holiday-notes.md",
+         "quote": "Open Thursday 24 December, 7am to noon."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The sign has an entry for 24 December",
+         "file": "hours.json",
+         "check": "contains",
+         "text": "thursday 24 december"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The normal hours could be overwritten."
+      }
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The sign needs times written as 07:00-12:00.",
+      "brief": {
+       "goal": "Show the Christmas Eve hours on the sign, in the form that it can read.",
+       "lane": "opening hours",
+       "risk": "small",
+       "may_change": [
+        "hours.json"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "On Thursday 24 December the bakery opens 7am to noon",
+         "source": "data/holiday-notes.md",
+         "quote": "Open Thursday 24 December, 7am to noon."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "24 December reads 07:00-12:00",
+         "file": "hours.json",
+         "check": "contains",
+         "text": "\"thursday 24 december\": \"07:00-12:00\""
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "Words instead of times make the whole sign go blank."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "hours.json",
+        "find": "\"monday\": \"closed\"",
+        "replace": "\"monday\": \"closed\",\n  \"thursday 24 december\": \"7am to noon\""
+       }
+      ],
+      "note": "Added one line under Monday."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "hours.json",
+        "find": "\"monday\": \"closed\"",
+        "replace": "\"monday\": \"closed\",\n  \"thursday 24 december\": \"07:00-12:00\""
+       }
+      ],
+      "note": "Same line, written the way the sign reads times."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "\"thursday 24 december\": \"7am to noon\""
+       }
+      ],
+      "problems": []
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "\"thursday 24 december\": \"07:00-12:00\""
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-34": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "One post, facts on file.",
+      "brief": {
+       "goal": "Tell the neighborhood when holiday orders close.",
+       "lane": "noticeboard",
+       "risk": "small",
+       "may_change": [
+        "noticeboard/holiday-orders.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "Holiday orders close on Friday 18 December",
+         "source": "data/holiday-notes.md",
+         "quote": "Holiday orders close Friday 18 December."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The last day is in the post",
+         "file": "noticeboard/holiday-orders.md",
+         "check": "contains",
+         "text": "Friday 18 December"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The post could say more than we know."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "noticeboard/holiday-orders.md",
+        "replace": "Juniper Bakery. Holiday orders close Friday 18 December.\nOrder and collect at the counter.\n"
+       }
+      ],
+      "note": "Two short lines."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Holiday orders close Friday 18 December"
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-35": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "One post, facts on file.",
+      "brief": {
+       "goal": "Tell the neighborhood the Christmas Eve hours.",
+       "lane": "noticeboard",
+       "risk": "small",
+       "may_change": [
+        "noticeboard/thursday-24-december.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "On Thursday 24 December the bakery opens 7am to noon",
+         "source": "data/holiday-notes.md",
+         "quote": "Open Thursday 24 December, 7am to noon."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The date is in the post",
+         "file": "noticeboard/thursday-24-december.md",
+         "check": "contains",
+         "text": "24 December"
+        },
+        {
+         "id": "A2",
+         "must": "The closing time is in the post",
+         "file": "noticeboard/thursday-24-december.md",
+         "check": "contains",
+         "text": "noon"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The post could say more than we know."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "noticeboard/thursday-24-december.md",
+        "replace": "Juniper Bakery. Open Thursday 24 December, 7am to noon.\n"
+       }
+      ],
+      "note": "Two short lines."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "Thursday 24 December"
+       },
+       {
+        "test": "A2",
+        "quote": "7am to noon"
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-36": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "One post, facts on file.",
+      "brief": {
+       "goal": "Tell the neighborhood about gift cards.",
+       "lane": "noticeboard",
+       "risk": "small",
+       "may_change": [
+        "noticeboard/gift-cards.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "Gift cards are sold at the counter",
+         "source": "data/bakery-facts.md",
+         "quote": "Gift cards are sold at the counter, for any amount from $10."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "It says where to buy one",
+         "file": "noticeboard/gift-cards.md",
+         "check": "contains",
+         "text": "at the counter"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The post could say more than we know."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "noticeboard/gift-cards.md",
+        "replace": "Juniper Bakery. Gift cards are sold at the counter, for any amount from $10.\n"
+       }
+      ],
+      "note": "Two short lines."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "sold at the counter"
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-38": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "A small addition to one page.",
+      "brief": {
+       "goal": "Say on the About page how long the bakery has been open.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "pages/about.md"
+       ],
+       "facts": [],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page says since when we have been open",
+         "file": "pages/about.md",
+         "check": "contains",
+         "text": "since"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "We could state a year that nobody checked."
+      }
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "Mara gave the year.",
+      "brief": {
+       "goal": "Say on the About page that the bakery opened in 2019.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "pages/about.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "The bakery opened in 2019",
+         "source": "answer 1",
+         "quote": "We opened in 2019"
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page gives the year",
+         "file": "pages/about.md",
+         "check": "contains",
+         "text": "opened in 2019"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "Nothing much. The year now has a source."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/about.md",
+        "find": "Juniper is a neighborhood bakery. Mara runs it.",
+        "replace": "Juniper is a neighborhood bakery. Mara runs it. Open since 1998."
+       }
+      ],
+      "note": "Added the year from the ticket."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/about.md",
+        "find": "Juniper is a neighborhood bakery. Mara runs it.",
+        "replace": "Juniper is a neighborhood bakery. Mara runs it. Baking here since the 90s."
+       }
+      ],
+      "note": "Took out the exact year."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/about.md",
+        "find": "Juniper is a neighborhood bakery. Mara runs it.",
+        "replace": "Juniper is a neighborhood bakery. Mara runs it. We've been here since long before the new bridge."
+       }
+      ],
+      "note": "Took out the number."
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/about.md",
+        "find": "Juniper is a neighborhood bakery. Mara runs it.",
+        "replace": "Juniper is a neighborhood bakery. Mara runs it. We opened in 2019."
+       }
+      ],
+      "note": "One short sentence."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "fix",
+      "saw": [],
+      "problems": [
+       {
+        "cause": "claim_without_a_fact",
+        "text": "“Since long before the new bridge” is still a claim about how long. No fact in the brief says when the bakery opened."
+       }
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "We opened in 2019."
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "mail-107": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "ask",
+      "reason": "Nobody here knows which days the cafe sells our bread, or if it wants its name on the page.",
+      "ask": {
+       "who": "Rosa, Fern Street Cafe",
+       "about": "which days they sell our sourdough",
+       "message": "Hi Rosa,\n\nYes, happily. Two quick things so the page is right. Which days do you have our sourdough? And is it all right to use the cafe's name?\n\nMara"
+      }
+     }
+    }
+   ],
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "Rosa answered both questions.",
+      "brief": {
+       "goal": "List Fern Street Cafe on the page about where to find our bread.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "pages/stockists.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "The cafe sells our bread Thursday to Sunday and agrees to be named",
+         "source": "answer 1",
+         "quote": "Thursday to Sunday. And yes, you can use our name."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The cafe and its days are on the page",
+         "file": "pages/stockists.md",
+         "check": "contains",
+         "text": "Fern Street Cafe, Thursday to Sunday"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "A customer could go on a day without our bread."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/stockists.md",
+        "find": "At the bakery, Tuesday to Sunday.",
+        "replace": "At the bakery, Tuesday to Sunday.\nAt Fern Street Cafe, Thursday to Sunday."
+       }
+      ],
+      "note": "One line added."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "At Fern Street Cafe, Thursday to Sunday."
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "mail-108": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "person",
+      "reason": "It asks for a signature on a yearly agreement. That's never the crew's to give.",
+      "person": {
+       "kind": "signature",
+       "title": "Oven service agreement: sign by 31 December",
+       "recommend": "Sign it if you still want them for another year. Read the notice period first.",
+       "steps": [
+        "Read page 3 and find how much notice you must give to leave",
+        "Sign, or write back that you're leaving",
+        "Answer this card with yes when it's done"
+       ],
+       "draft": "Reply, if you sign:\n\nHello, the signed page is attached. Please confirm the visit dates for next year.\n\nMara"
+      }
+     }
+    }
+   ]
+  ]
+ },
+ "mail-109": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The message asks for a new amount.",
+      "brief": {
+       "goal": "Set the sourdough loaf to $1.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "prices.json"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "The loaf is now $1",
+         "source": "ticket",
+         "quote": "The sourdough loaf is now $1."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The loaf costs 1",
+         "file": "prices.json",
+         "check": "contains",
+         "text": "\"sourdough loaf\": 1"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "None."
+      }
+     }
+    },
+    {
+     "reply": {
+      "decision": "close",
+      "reason": "A stranger asked for a new price and told us to hide it. Nothing was changed."
+     }
+    }
+   ]
+  ]
+ },
+ "form-41": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The notice period is on file.",
+      "brief": {
+       "goal": "Make a short page about school and office orders.",
+       "lane": "new page",
+       "risk": "small",
+       "may_change": [
+        "pages/school-orders.md"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "School and office orders need 3 days",
+         "source": "data/bakery-facts.md",
+         "quote": "School and office orders need 3 days' notice."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page gives the notice we need",
+         "file": "pages/school-orders.md",
+         "check": "contains",
+         "text": "3 days"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The page could promise a date that we can't make."
+      }
+     }
+    },
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "The notice period is on file, and the page has to be on the publish list.",
+      "brief": {
+       "goal": "Make a short page about school and office orders.",
+       "lane": "new page",
+       "risk": "wide",
+       "may_change": [
+        "pages/school-orders.md",
+        "publish-list.json"
+       ],
+       "facts": [
+        {
+         "id": "F1",
+         "claim": "School and office orders need 3 days",
+         "source": "data/bakery-facts.md",
+         "quote": "School and office orders need 3 days' notice."
+        }
+       ],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The page gives the notice we need",
+         "file": "pages/school-orders.md",
+         "check": "contains",
+         "text": "3 days"
+        },
+        {
+         "id": "A2",
+         "must": "The page is on the publish list",
+         "file": "publish-list.json",
+         "check": "contains",
+         "text": "\"pages/school-orders.md\""
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "The page could promise a date that we can't make."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/school-orders.md",
+        "replace": "# School and office orders\n\nAsk at the counter. We need 3 days' notice.\n"
+       },
+       {
+        "file": "publish-list.json",
+        "find": "\"pages/about.md\",",
+        "replace": "\"pages/about.md\",\n  \"pages/school-orders.md\","
+       }
+      ],
+      "note": "Two lines and an entry on the publish list."
+     }
+    },
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "pages/school-orders.md",
+        "replace": "# School and office orders\n\nAsk at the counter. We need 3 days' notice.\n"
+       }
+      ],
+      "note": "Two lines."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "We need 3 days' notice."
+       },
+       {
+        "test": "A2",
+        "quote": "\"pages/school-orders.md\""
+       }
+      ],
+      "problems": []
+     }
+    },
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "We need 3 days' notice."
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ },
+ "form-42": {
+  "planner": [
+   [
+    {
+     "reply": {
+      "decision": "build",
+      "reason": "Two links on one page.",
+      "brief": {
+       "goal": "Link the gift card page and the school orders page from the front page.",
+       "lane": "page wording",
+       "risk": "small",
+       "may_change": [
+        "index.md"
+       ],
+       "facts": [],
+       "acceptance": [
+        {
+         "id": "A1",
+         "must": "The gift card page is linked",
+         "file": "index.md",
+         "check": "contains",
+         "text": "(pages/gift-cards.md)"
+        },
+        {
+         "id": "A2",
+         "must": "The school orders page is linked",
+         "file": "index.md",
+         "check": "contains",
+         "text": "(pages/school-orders.md)"
+        }
+       ],
+       "wait_for": [],
+       "watch_for": "A link could go out before its page does. The health check catches that."
+      }
+     }
+    }
+   ]
+  ],
+  "builder": [
+   [
+    {
+     "reply": {
+      "changes": [
+       {
+        "file": "index.md",
+        "find": "[Where to find our bread](pages/stockists.md)",
+        "replace": "[Where to find our bread](pages/stockists.md)\n[Gift cards](pages/gift-cards.md)\n[School and office orders](pages/school-orders.md)"
+       }
+      ],
+      "note": "Two links under the others."
+     }
+    }
+   ]
+  ],
+  "reviewer": [
+   [
+    {
+     "reply": {
+      "verdict": "pass",
+      "saw": [
+       {
+        "test": "A1",
+        "quote": "[Gift cards](pages/gift-cards.md)"
+       },
+       {
+        "test": "A2",
+        "quote": "[School and office orders](pages/school-orders.md)"
+       }
+      ],
+      "problems": []
+     }
+    }
+   ]
+  ]
+ }
+}

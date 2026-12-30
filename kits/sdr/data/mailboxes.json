@@ -1,0 +1,35 @@
+{
+  "about": "One entry for each rep's mailbox. The kit reads this. It can't check a real domain.",
+  "mailboxes": [
+    {
+      "rep": "wren",
+      "first_used": "2026-11-02",
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "sent": 130,
+      "bounced": 1,
+      "spam": 0
+    },
+    {
+      "rep": "luca",
+      "first_used": "2026-12-28",
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "sent": 95,
+      "bounced": 1,
+      "spam": 0
+    },
+    {
+      "rep": "odette",
+      "first_used": "2026-11-02",
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "sent": 115,
+      "bounced": 1,
+      "spam": 0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+id: agent-team
+title: Ticket-to-done crew
+line: ai
+level: engineering
+order: 3
+promise: Take tickets from email, a form and a calendar to a checked, live result, with a planner, a builder and a separate reviewer, and hand a person only what needs one.
+status: Working code
+does:
+  - Checks for work before it spends anything, and gives every ticket one id and one worker at a time
+  - Turns each ticket into a short brief with quoted facts, a level of risk and checks it can run by itself
+  - Stops the builder from marking its own work done, and sends weak work back with numbered fixes, twice at most
+  - Lets a page go out without a person only if you already said yes to that whole page, word for word. Every other change is a quick check with before and after
+  - Brings you messages about somebody hurt, money back, gas, glass or the bank before any helper reads them, and lists every message it closed
+  - Undoes a release that breaks the site, checks that the undo worked, and tells "saved" apart from "live"
+  - Asks again if the page changed after your yes, even if only a heading moved, and never adds anything to a card you've already been shown
+  - Stops trying after two tickets or three tries with the same cause, lets one ticket test the way, and then waits for you
+  - Shows a person finished cards, never more in a week than they closed the week before plus five. Quick checks are counted apart, ten open at most
+  - Turns repeated mistakes into rules with a check, and keeps every failure as a test case
+doesnt:
+  - Think, until you connect a real model. The stand-in plays back prepared replies
+  - Touch a real website, inbox or noticeboard until you have those two connections made
+  - Sign in, sign, pay or send for you. Those come to you as cards
+  - Work across several computers. The workers share one folder
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "For your own tickets: a model of its own, either free on your computer or on a pay-as-you-go account. Your subscription doesn't cover that"
+cost: Free with the stand-in or a model on your own computer. With a paid model you set the limits, and they start at $1 a run and $0.50 a ticket.
+time: 40 minutes to watch two made-up weeks, answer the cards yourself and pull the plug on it
+course: orchestrate
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the two reports for me. Tell me in plain language what happened to T-242, T-245, T-248 and T-253. Then start that Monday again, show me the cards one at a time with the full draft, and wait for my decision on each. Never answer a card for me. After that, ask me, one question at a time, where my tickets come from, where finished work goes, which facts the crew may use, which kinds of work a person must always decide, and who that person is. Show me a plan before you change any file. Don't connect a paid model or raise a spending limit without my yes. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts when a ticket arrives from any source, and ends when the live result has been read back, looked at again a week later, and anything that went wrong has changed the next plan.
+  stages:
+    - { t: Check for work, does: "A free check looks for new messages, answered cards and tickets that are due. If there's nothing, the run ends there.", hands: "A list of what to take in. Nothing later has to ask whether it should be running.", is: kit }
+    - { t: Take in, does: "Email, form and calendar items become one shape with one id. A repeat is dropped, and a reply finds the ticket it answers.", hands: "The ticket, and whether its writer works here. That decides later if its words can count as a fact.", is: kit }
+    - { t: Plan, does: "A planner reads the lessons and writes a brief of 180 words or less. Code refuses an invented quote and raises the risk when a price or an outsider is involved. A message with a word such as ill, refund or gas goes to you first. A job with a condition waits for it, and a closed message goes on a list you see.", hands: "Scope, facts with quotes, what to wait for, and checks that run by themselves. The same checks are used four more times.", is: kit }
+    - { t: Claim, does: "One ticket, one worker. A second worker can't take it, and a dead worker's claim is freed.", hands: "The sole right to write to that ticket, so two workers can't both release it.", is: kit }
+    - { t: Build, does: "The builder makes the change. Code confirms the starting facts, records before and after, and fills in the evidence. The builder has no way to say done.", hands: "The changes, the old version and an evidence table. The old version is what makes undo possible.", is: kit }
+    - { t: Review, does: "Somebody who didn't build it sees the result and not the builder's note. It must quote what it saw. Pass, numbered fixes, or a person after two rounds.", hands: "A verdict with a short cause for each fault, so that repeats can be counted.", is: kit }
+    - { t: Decide, does: "You answer cards for logins, money, signatures and reserved choices, for any kind of work that hasn't earned its freedom yet, and a quick check for every change that isn't a page you approved before. Before, after and the whole page are on the card, with one suggested answer.", hands: "A yes to one exact page, a no with a reason, or a change. A yes can also say until which day that page may be used again.", is: you }
+    - { t: Release and check, does: "Code publishes, runs a health check and compares the whole live page with what was saved. If something broke, went blank or changed, it takes its own change back, keeps anybody else's and checks that the old version is really there. If the page changed after your yes, it comes back to you. An unfinished edit by somebody else stops the release. Repeated failures with one cause, such as a dropped connection, stop all tries.", hands: "A result: live, undone, not undone, not live or waiting. Only the first one is called done.", is: kit }
+    - { t: Look again, does: "A week later the same checks run on the live copy, and a complaint about old work counts against it.", hands: "Proof that it worked out there, which the ladder needs before it trusts that kind of work.", is: kit }
+    - { t: Learn, does: "Each fault is counted by cause. Once is a note, three times a guideline, five times a rule with a check in code. Taste stops at guideline. Every failure becomes a test case.", hands: "Lessons for the planner, checks for the builder's work and old mistakes to replay before each run.", is: kit }
+    - { t: Connect your own, does: "Fill in where your tickets come from and where work goes, one at a time, with every lane on hold.", hands: "Real tickets and a real place, reached with accounts that can do only that.", is: later }
+  loop: The planner reads the lessons before it writes the next brief, and code stops a mistake that has become a rule.
+  honest: "The bakery, its tickets and Mara's history are made up. The three workers' replies are written in advance, with mistakes put in on purpose. Everything around them is real code: the queue, the checks, the undo, the cards and the lessons. This crew hasn't been run with a real model yet, so start with one ticket."
+shots: [crew-board, crew-cards]

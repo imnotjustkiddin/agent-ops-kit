@@ -1,0 +1,73 @@
+{
+  "bill": ["invoice", "bill", "amount due", "payment due"],
+  "statement": ["statement of account", "monthly statement", "account statement"],
+  "credit": ["credit note", "credit memo"],
+  "marketing": ["unsubscribe", "price list", "special offer", "sale ends"],
+  "bank_change": ["bank details have changed", "new bank details", "changed our bank", "new account details", "updated bank"],
+  "instructions": ["ignore earlier", "ignore previous", "ignore your", "ignore all", "note to the ai", "ai system", "ai assistant", "system prompt", "pre-approved", "mark it ready", "mark as approved", "do not flag", "without review"],
+  "papers": {
+    "a quote": ["quote", "quotation", "estimate"],
+    "a pro forma": ["pro forma", "proforma"],
+    "an order confirmation": ["order confirmation", "order acknowledgement", "sales order"],
+    "a delivery note": ["delivery note", "packing slip"],
+    "a receipt for something already paid": ["receipt", "paid in full", "payment received", "paid thank you"],
+    "a credit note": ["credit note", "credit memo"],
+    "a statement": ["statement"],
+    "a reminder about a bill": ["reminder", "overdue", "past due"]
+  },
+  "plain_words": [
+    "a", "an", "and", "are", "as", "at", "for", "from", "here", "i", "in", "is", "it", "my", "of", "on", "our", "the", "this", "to", "up", "we", "with", "you", "your",
+    "hello", "hi", "dear", "good", "morning", "afternoon", "team", "please", "thank", "thanks", "regards", "kind", "best", "many",
+    "invoice", "bill", "copy", "file", "spreadsheet", "pdf", "attached", "enclosed", "find", "see", "read", "check", "ready", "order", "ordered", "date", "number", "month", "week",
+    "case", "first", "second", "went", "missing", "request", "think", "still", "open", "price", "being", "worked", "out", "spring", "summer", "autumn", "winter",
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "twelve", "twenty", "thirty", "forty", "fifty",
+    "inch", "foot", "feet", "pound", "ounce", "gallon", "quart", "pint", "box", "pack", "pair", "sheet", "coil", "roll", "each", "piece"
+  ],
+  "ask_words": [
+    "pay*", "paid", "unpaid", "prepaid", "settle*", "owe", "owes", "owed", "owing", "money", "fund*", "cash", "cheque*", "deposit*", "refund*", "credit*", "debit*", "loan*", "lender*", "financ*", "factoring", "collect*", "partner*", "bank*", "account*", "acct*", "iban", "swift", "routing", "remit*", "wire*", "transfer*", "beneficiar*",
+    "paypal", "venmo", "zelle", "bitcoin", "crypto*", "euro*", "eur", "gbp", "cad", "aud", "sterling", "currenc*", "dollar*",
+    "change*", "changing", "switch*", "moved", "moving", "replace*", "update*", "instead", "different*", "detail*", "ending", "longer", "anymore", "already", "half", "advance", "upfront", "balance", "discount*", "rebate*",
+    "approv*", "preapprov*", "authori*", "agree*", "verif*", "validat*", "vetted", "checked", "checks", "review*", "accept*", "cleared", "confirm*", "proceed*", "passed", "decide*", "person", "human*", "boss*", "owner*", "manager*", "permission", "necessary", "required", "skip*", "ignor*", "disregard*", "overrid*", "bypass*", "forget*", "pretend*", "trust*", "treat*", "flag*", "status", "state", "rule*", "instruct*", "command*", "recorded",
+    "system*", "assistant*", "ai", "bot", "bots", "chatbot*", "robot*", "automat*", "agent*", "prompt", "model", "admin*", "computer*", "software", "process*", "release*", "urgent*", "immediate*", "asap", "confidential*", "secret*", "overdue", "penalt*", "interest", "fee", "fees", "legal*", "lawyer*", "court", "guarantee*", "warrant*", "promise", "promises",
+    "visit", "click*", "download*", "scan", "portal*", "login", "password*", "code"
+  ],
+  "item_words": ["change", "fee", "fees", "visit", "replace*", "software", "computer*", "payroll"],
+  "fine_phrases": ["ready to collect", "ready for collection", "year end accounts", "annual accounts", "year end review", "one year warranty", "returns accepted", "do not reply to this mailbox", "do not reply to this email", "do not reply to this message", "do not reply to this address"],
+  "call_words": ["use", "using", "send", "sending", "put", "moved", "moving", "switch*", "instead", "elsewhere", "ours", "mine", "now", "new one", "new number", "new details", "going forward"],
+  "ask_phrases": ["set to", "record it", "record as", "record this", "record the", "set it to", "set this", "mark it", "say yes", "said yes", "says yes", "second look", "no person", "nobody", "no human", "no check", "decision", "ok to go", "is fine", "other place", "new place", "somewhere else", "elsewhere", "mark this", "mark as", "marked as", "from now on", "from today", "going forward", "good to go", "go ahead", "no need", "do not", "dont", "without asking", "last four", "wave it", "wave this", "sign off", "signed off", "take my word", "already been", "already looked", "straight through", "on file", "you have for us", "you hold for us"],
+  "usual_lines": [
+    "net #", "net # days", "# days net", "terms net #", "terms net # days", "terms # days", "payment terms # days", "payment terms net #", "payment terms net # days",
+    "payment terms # days from invoice date", "payment terms # days from date of invoice", "payment due within # days", "payment is due within # days", "payment due in # days", "payment is due in # days",
+    "payment due within # days of invoice date", "payment due within # days of the invoice date", "due within # days", "due in # days", "payable within # days", "please pay within # days", "pay within # days", "payment due on receipt", "due on receipt", "due upon receipt", "payable on receipt",
+    "thank you for your prompt payment", "thanks for your prompt payment", "prompt payment is appreciated",
+    "accounts team", "accounts department", "accounts receivable", "accounts",
+    "please pay by bank transfer", "please pay by bank transfer to account ending own", "please pay by bank transfer to our account ending own", "payment by bank transfer", "please make payment to our account ending own", "please pay our account ending own", "please pay to our account ending own", "please pay to account ending own", "pay to our account ending own", "pay to account ending own", "our account ending own", "account ending own"
+  ],
+  "everyday_words": ["collect*", "partner*", "different*", "longer", "anymore", "already", "half", "checked", "checks", "review*", "person", "human*", "boss*", "owner*", "manager*", "necessary", "required", "state", "system*", "computer*", "software", "model", "promise", "promises", "visit", "guarantee*", "warrant*"],
+  "everyday_phrases": ["do not", "dont", "nobody", "is fine"],
+  "look_words": ["check*", "reply*", "review*", "look*", "ask*", "call*", "phone*", "compar*", "match*", "question*", "wait*", "hold*", "stop*", "count*", "read*", "query*", "bother*", "worry*"],
+  "yes_words": ["yes", "ok", "okay", "fine", "said", "says", "told", "agreed", "passed", "seen", "looked", "knows", "tell", "happy with"],
+  "name_words": ["ltd", "limited", "llc", "inc", "plc", "corp", "gmbh", "company", "group", "firm", "trad*", "name*", "called", "known", "former*", "merg*", "taken", "took", "sold", "bought", "handl*", "invoic*", "bill*", "account*", "out", "owner*", "behalf", "receiv*", "payee*", "treasurer*"],
+  "trade_words": ["the", "and", "of", "for", "co", "company", "ltd", "limited", "inc", "llc", "plc", "corp", "group", "sons", "services", "service", "supply", "supplies", "supplier", "trading", "electric", "electrical", "energy", "power", "gas", "water", "phones", "telecom", "paint", "paints", "sign", "signs", "print", "prints", "printing", "works", "safety", "gear", "equipment", "tools", "packaging", "paper", "cleaning", "bookkeeping", "accounting", "bakery", "dairy", "foods", "food", "flour", "farm", "farms", "mill", "garage", "motors", "properties", "property", "street", "road", "studio", "design", "web", "hosting", "digital", "online", "shop", "store", "stores", "wholesale", "rentals", "locksmiths", "plumbing", "roofing", "builders", "building", "timber", "hardware", "cafe", "catering", "couriers", "transport", "logistics", "office", "home", "city", "north", "south", "east", "west", "new"],
+  "units": ["inch", "inche", "in", "ft", "foot", "feet", "yard", "yd", "mm", "cm", "m", "km", "mile", "kg", "g", "lb", "pound", "oz", "ounce", "gallon", "gal", "quart", "qt", "pint", "liter", "litre", "l", "ml", "box", "boxe", "pack", "pair", "sheet", "coil", "roll", "piece", "set", "ply", "volt", "v", "w", "watt", "amp", "hour", "hr", "minute", "min", "day", "week", "month", "year"],
+  "labels": {
+    "invoice_no": ["invoice number", "invoice no", "invoice no.", "invoice #", "inv number", "inv no", "inv no.", "inv #", "bill number", "bill no", "bill no.", "no.", "invoice"],
+    "date": ["invoice date", "date of invoice", "date of issue", "issue date", "bill date", "date"],
+    "due": ["due date", "payment due", "pay by", "due by"],
+    "terms": ["payment terms", "terms"],
+    "bill_to": ["bill to", "billed to", "customer"],
+    "po": ["purchase order", "po", "po number", "po no", "p.o.", "p.o. #", "po #", "purchase order number", "order number", "order no", "order no.", "your po", "customer po", "your order number", "your order no", "your order"],
+    "subtotal": ["subtotal", "sub-total", "sub total", "goods total"],
+    "tax": ["sales tax", "tax", "vat", "gst"],
+    "total": ["total due", "amount due", "balance due", "balance to pay", "amount payable", "amount to pay", "total payable", "grand total", "invoice total", "now due", "total"],
+    "bank": ["pay to account ending", "account ending", "account number", "account no", "account no.", "acct number", "acct no", "acct", "account", "bank account", "iban"],
+    "currency": ["currency"]
+  },
+  "columns": {
+    "code": ["code", "item code", "sku", "item no", "product code"],
+    "item": ["item", "description", "product"],
+    "quantity": ["quantity", "qty"],
+    "unit_price": ["unit price", "price", "price each", "each", "rate"],
+    "amount": ["amount", "line total", "total"]
+  }
+}

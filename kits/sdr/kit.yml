@@ -1,0 +1,57 @@
+id: sdr
+title: Sales development system
+line: ai
+level: building
+order: 2
+promise: Run a small sales team's whole month on made-up data, from market notes and each rep's own posts to a booked call and a signed plan. Then see which of the 25 parts to fix next.
+status: Working code
+does:
+  - Turns approved market notes into rules the kit enforces, and shows the source beside each one
+  - Drafts each rep's own carousels and holds LinkedIn invites until three relevant posts are live
+  - Finds, checks and drafts, then waits for a named person on the team to approve the exact words
+  - Refuses any sentence in a cold note that nobody has approved, so a made-up claim can't slip through
+  - Reads the inbox, the web forms and one do-not-contact list again before each message of any kind, and stops if somebody said no, wrote something nobody has read, or the inbox won't open
+  - Asks you who a no covers when it names a colleague or the whole company, and never clears the do-not-contact list
+  - Lets your own AI read each reply first. Word lists check it after, and anything that could still be a no goes to you
+  - Shows what each message is for, the sales method behind it and which tests it passes
+  - Keeps every reply on a desk until its answer has gone, and learns from what the rep changes
+  - Counts unedited messages. After twenty of your own in a row, the owner may sign for that kind for 30 days. One edit ends it, and so does any change to the wording
+  - Books only times the calendar shows are free, then prepares the rep for the call
+  - Finds the closest past cases when a customer needs something
+  - Gives people who write to you first one owner and one hour
+  - Grades all 25 parts against a bar, picks the weakest and proposes one change
+doesnt:
+  - Send email or touch LinkedIn. It writes text files and a to-do list, and there is no live sender in the download
+  - Contain real companies, people, posts or addresses
+  - Take the sales call. A person does that
+  - Answer price, contract, legal, medical or partner questions by itself, ever
+  - Decide whether your campaign is legal
+  - Open a link, know if somebody has left their job, or prove that you read a message. It asks a person, and keeps the name and the date
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "For your own team: a source for each thing you believe about your buyers, and one true story from each rep"
+cost: The kit is free. Going live needs paid services that you choose.
+time: 45 minutes to see the month and make the decisions yourself
+course: sdr
+system:
+  line: A small team's sales work, from what's true about the market to what the last month taught them.
+  stages:
+    - { t: "Research becomes rules", does: "Approved notes with a source and a grade become the customer profile. Guesses wait.", hands: "The profile", is: kit }
+    - { t: "Signals", does: "A dated public fact with a link says why now. No fact means no message.", hands: "Companies worth writing to", is: kit }
+    - { t: "Pattern study", does: "Posts this buyer reads are scored against each account's own normal.", hands: "Opening lines that work", is: kit }
+    - { t: "Each rep's own page", does: "A formula and the rep's own story make a carousel. Copies are held.", hands: "Three posts a week per rep", is: kit }
+    - { t: "The credibility gate", does: "LinkedIn invites wait until three relevant posts are live.", hands: "Reps who may invite", is: kit }
+    - { t: "Find and check people", does: "Role, country, do-not-contact list, address and CRM are all checked. The list is matched by name and company, not only by address.", hands: "People who are ready", is: kit }
+    - { t: "Write and test", does: "Every sentence is one a person approved. Each draft shows the tests it passed.", hands: "Messages with a person's yes", is: kit }
+    - { t: "Send and visit", does: "Email follows limits, each mailbox's health and a stop switch. A rep does the LinkedIn steps by hand.", hands: "Records of what went out", is: you }
+    - { t: "The front door and the reply desk", does: "People who write first get an hour. Plain replies get a draft. Anything else goes to a person.", hands: "Answers that have really gone", is: kit }
+    - { t: "Twenty in a row", does: "Counts unedited sends for each kind of message. One edit starts the count again.", hands: "Kinds the owner may sign for", is: kit }
+    - { t: "Book, and turn up", does: "Offers free times, waits for a calendar record, reminds, and handles a missed call kindly.", hands: "A call and a prep card", is: kit }
+    - { t: "The call", does: "A person listens and takes notes. The kit drafts the recap and the plan.", hands: "An agreed plan", is: you }
+    - { t: "Look after customers", does: "Old mail becomes cases you can look up when something similar comes up.", hands: "A suggestion with its source", is: kit }
+    - { t: "Find the weakest part", does: "All 25 parts are held to a bar. The furthest from it gets one change. Small numbers say too early.", hands: "One proposed change, for a person", is: kit }
+  loop: What didn't work becomes a proposed note. When a person approves it, the next campaign leaves those companies out.
+  honest: At my own company, outbound copy goes through a check for claims and hidden instructions, and then a person decides whether to send it. In this kit, the people, posts, replies and calendar are made up and nothing is sent. Finding real companies, posting and sending are for you to connect.
+shots: [sales-parts, sales-board, sales-desk, sales-carousel, sales-ladder]
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the main page for me. Tell me in plain language which rep could send invites and why, who was written to, which count went back to zero, who said no and what stopped, how the call got booked, which part of the system is weakest and what a person still has to do. Then ask me, one question at a time, who my customers are and how I know, which job titles I write to, which companies we already know, what I offer and where the finished copy of it is, who my reps are and one true story from each of them. Ask me to approve each sentence a cold note may use, one at a time, and ask how I know it's true. Then show me the reply wording, the invite and message templates, and the questions people ask me most, and change them to fit what I sell. Read every new reply yourself before the word lists do. Show me each change before you save it. If I can't name a source for something, save it as proposed. Keep using made-up companies and people. Don't connect a real service, don't build anything that sends, don't automate anything on LinkedIn, and don't approve a message I haven't read. Never ask me to paste a password or key into this chat."

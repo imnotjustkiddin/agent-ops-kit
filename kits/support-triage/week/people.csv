@@ -1,0 +1,117 @@
+at,who,item,what,text,reason
+2026-12-07 09:10,Iris,W01,sent,"Hi Gwen,
+
+The white crust is scale from hard water. It's harmless. Fill the kettle halfway with equal parts white vinegar and water. Leave it for 30 minutes and pour it out. Then boil fresh water twice and throw it away.
+
+If that doesn't settle it, reply here and it comes straight to me.
+
+Iris",
+2026-12-07 09:12,Iris,W02,sent,,
+2026-12-07 09:20,Lena,W03,sent,,
+2026-12-07 09:50,Lena,W03,answered,"Hi June,
+
+I'm glad you pulled the plug. Please don't use it again. A new kettle and a prepaid label for the old one went out this morning, because we want to see what failed.
+
+Lena",
+2026-12-07 10:15,Iris,W04,answered,"Hi Martin,
+
+Yes, we sell a replacement lid for the Classic at $12, in black or white. Tell me the color and I'll send a payment link.
+
+Iris",
+2026-12-07 11:40,Iris,W05,sent,"Hi Ana,
+
+I'm sorry K-2005 hasn't reached you. It should have arrived by now.
+
+You can choose: a new one, which would reach you by 14 December, or all your money back, to the way you paid. If you'd rather give this parcel a few more days, that's fine too. Tell me which you'd like.
+
+Iris",
+2026-12-07 14:10,Ben,W06,sent,,
+2026-12-07 16:30,Ben,W06,answered,"Hi Diane,
+
+I own the company. I've read everything from both sides and I'll call you on Tuesday at 10.
+
+Ben",
+2026-12-08 08:50,Iris,W07,sent,"Hi Hal,
+
+The white crust is scale from hard water. It's harmless. Fill the kettle halfway with equal parts white vinegar and water. Leave it for 30 minutes and pour it out. Then boil fresh water twice and throw it away.
+
+If that doesn't settle it, reply here and it comes straight to me.
+
+Iris",
+2026-12-08 09:45,Iris,W08,sent,,
+2026-12-08 10:25,Ben,W06,answered,"Hi Diane,
+
+Thank you for talking it through this morning. I've written down what we agreed, and the bank has our answer.
+
+Ben",
+2026-12-08 11:20,Iris,W09,answered,"Hi Greta,
+
+You can. A replacement lid for the Classic Kettle is $12, in black or white. Reply with the color and I'll send a payment link. The Travel Kettle has a fixed lid, so there isn't one for that.
+
+Iris",
+2026-12-08 15:00,Rosa,rule-1,approve,,
+2026-12-09 09:10,Iris,W12,sent,,
+2026-12-09 09:40,Iris,W13,answered,"Hi Esther,
+
+The Classic Kettle holds 1.5 liters.
+
+Iris",
+2026-12-09 11:00,Ben,W14,sent,,
+2026-12-09 16:00,Ben,W15,answered,"Hi Mina,
+
+It's 1 year from delivery, so yours runs until 6 March. Is something wrong with it?
+
+Ben",
+2026-12-10 09:00,Iris,W11,answered,"Hi Pat,
+
+I'm sorry this sat for two days. What did it use to do, and what does it do now? If it's hot, smoking or sparking, please unplug it first.
+
+Iris",
+2026-12-10 09:10,Iris,W16,answered,"Hi Nadia,
+
+The Travel Kettle holds 0.5 liters. Please don't put it in the dishwasher. The base has wiring in it, so a damp cloth is best.
+
+Iris",
+2026-12-10 09:30,Ben,W14,answered,"Hi Owen,
+
+Your details are deleted from the shop and the mailing list. We keep the invoice for tax, and nothing else.
+
+Ben",
+2026-12-10 09:40,Iris,W17,sent,"Hi Sam,
+
+Got it. I've checked whether K-2017 has left us. It hadn't, so I've canceled it.
+
+Iris",
+2026-12-10 10:40,Iris,W18,sent,"Hi Ruth,
+
+The white crust is scale from hard water. It's harmless. Fill the kettle halfway with equal parts white vinegar and water. Leave it for 60 minutes and pour it out. Then boil fresh water twice and throw it away.
+
+If that doesn't settle it, reply here and it comes straight to me.
+
+Iris",
+2026-12-10 11:50,Iris,W19,sent,,
+2026-12-10 16:00,Iris,W20,sent,,
+2026-12-11 09:05,Iris,W21,sent,,
+2026-12-11 10:40,Iris,W22,skipped,"Hi Bea,
+
+About six ordinary cups, or four big mugs.
+
+Iris",
+2026-12-11 14:00,Iris,W23,sent,,
+2026-12-12 22:25,Lena,W25,sent,,
+2026-12-12 22:40,Lena,W25,answered,"Hi Moe,
+
+I'm Lena and I look after safety here. Please leave it unplugged. I'll call you in ten minutes on the number from your order.
+
+Lena",
+2026-12-07 09:55,Lena,W03,done,,
+2026-12-07 10:16,Iris,W04,done,,
+2026-12-08 10:30,Ben,W06,done,,
+2026-12-08 11:21,Iris,W09,done,,
+2026-12-09 09:41,Iris,W13,done,,
+2026-12-09 16:05,Ben,W15,done,,
+2026-12-10 09:01,Iris,W11,done,,
+2026-12-10 09:11,Iris,W16,done,,
+2026-12-10 09:35,Ben,W14,done,,
+2026-12-11 10:41,Iris,W22,done,,
+2026-12-12 22:55,Lena,W25,done,,

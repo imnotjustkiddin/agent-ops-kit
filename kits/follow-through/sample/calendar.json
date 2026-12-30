@@ -1,0 +1,13 @@
+{
+  "events": [
+    { "id": "ev1", "start": "2027-02-02T10:00", "minutes": 30, "title": "Brackenridge Hall, spring dinner", "call": true, "invited": ["dana@larkspur-events.example", "siobhan@brackenridge.example"] },
+    { "id": "ev2", "start": "2027-02-02T11:30", "minutes": 30, "title": "Oakhurst School, prize day", "call": true, "invited": ["dana@larkspur-events.example", "tomasz@oakhurst.example"] },
+    { "id": "ev3", "start": "2027-02-02T13:00", "minutes": 15, "title": "Quill Street Cafe, broken heater", "call": true, "invited": ["ravi@larkspur-events.example", "owen@quillstreet.example"] },
+    { "id": "ev4", "start": "2027-02-02T14:00", "minutes": 20, "title": "Pell Linen, damaged tablecloths", "call": true, "invited": ["dana@larkspur-events.example", "grace@pell-linen.example"] },
+    { "id": "ev5", "start": "2027-02-02T15:00", "minutes": 15, "title": "Team catch-up", "call": true, "invited": ["dana@larkspur-events.example", "ravi@larkspur-events.example"] },
+    { "id": "ev6", "start": "2027-02-02T16:00", "minutes": 20, "title": "Millbrook Choir, summer concert", "call": true, "invited": ["dana@larkspur-events.example", "hattie@millbrook-choir.example"] },
+    { "id": "ev7", "start": "2027-02-02T16:30", "minutes": 30, "title": "Venue tour, moved to March", "call": true, "cancelled": true, "invited": ["dana@larkspur-events.example"] },
+    { "id": "ev8", "start": "2027-02-05T09:00", "minutes": 20, "title": "Brackenridge Hall, final layout", "call": true, "invited": ["dana@larkspur-events.example", "siobhan@brackenridge.example"] }
+  ],
+  "free": ["2027-02-04T10:00", "2027-02-04T15:00", "2027-02-05T14:00", "2027-02-09T11:00", "2027-02-10T09:30"]
+}

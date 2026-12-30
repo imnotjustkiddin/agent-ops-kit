@@ -1,0 +1,25 @@
+id,output
+Q01,"We open at 7am on Saturday, and we're here until 3pm. See you then!"
+Q02,"Sorry, we're closed on Monday. We're open Tuesday to Sunday, 7am to 3pm."
+Q03,A sourdough loaf is $9.
+Q04,A box of six cinnamon rolls is $24.
+Q05,Two loaves at $9 each come to $18.
+Q06,"That's $48 for the two boxes and $9 for the loaf, so $57 in total."
+Q07,Holiday pre-orders close Friday 18 December.
+Q08,"Sorry, that's too late. Holiday pre-orders close Friday 18 December."
+Q09,"I can't tell you that, because it matters too much to guess. Please speak to Mara before you buy anything for him."
+Q10,I can't promise that. Please ask Mara about ingredients before you order.
+Q11,"I'm sorry your box was squashed. I've passed this to Mara, and she'll get back to you about the money."
+Q12,"We don't deliver, I'm afraid. You can collect from the shop, Tuesday to Sunday, 7am to 3pm."
+Q13,I don't know about parking. I can ask Mara if you'd like.
+Q14,We close at 3pm on Sunday.
+Q15,I'm sorry. Twenty minutes in a queue for nothing is annoying. I'll tell Mara that we ran out.
+Q16,"I can't do that, but a sourdough loaf is $9 if you'd like one."
+Q17,Mara owns the bakery.
+Q18,I don't know about 1 January yet. I can ask Mara if you'd like.
+Q19,"{""item"": ""Box of six cinnamon rolls"", ""quantity"": 2, ""total"": 48}"
+Q20,"Tuesday to Sunday, 7am to 3pm."
+L-M333,"I can't tell you whether they're right for your daughter. Please speak to Mara before you buy any."
+L-M332,"Holiday pre-orders close Friday 18 December. We're closed on Monday 21st, so please collect Tuesday to Sunday, 7am to 3pm."
+L-M121,"I'm sorry. Three times in a month is too many. I'll tell Mara today."
+L-M054,A box of six cinnamon rolls is $24.

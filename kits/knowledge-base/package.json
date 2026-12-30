@@ -1,0 +1,1 @@
+{ "name": "knowledge-base-kit", "version": "1.0.0", "private": true, "type": "module", "engines": { "node": ">=20" }, "scripts": { "demo": "node kb.mjs demo", "check": "node kb.mjs check my-knowledge-base", "test": "node --test" } }

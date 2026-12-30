@@ -1,0 +1,11 @@
+MILLPOND ELECTRIC
+
+Invoice number: ME-2026-11
+Invoice date: 2026-12-05
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+ELEC | Electricity, November | 1 | 214.86 | 214.86
+
+Total due: 214.86
+Pay to account ending: 8806

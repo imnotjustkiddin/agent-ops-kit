@@ -1,0 +1,8 @@
+[
+ {"what": "read", "who": "Mara", "items": ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8", "h10", "h11", "h12"]},
+ {"what": "questions", "who": "Mara", "items": ["What is the wifi network called?"]},
+ {"item": "h1", "what": "yes", "who": "Mara"},
+ {"item": "h3", "what": "edit", "who": "Mara", "text": "One supplier. Delivery is on Wednesday morning, from 13 January. Mara has the contact and the contract.", "replace": true},
+ {"item": "h11", "what": "yes", "who": "Mara"},
+ {"item": "rule-1", "what": "yes", "who": "Mara"}
+]

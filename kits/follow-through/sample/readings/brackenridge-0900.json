@@ -1,0 +1,46 @@
+{
+  "call": "C-2027-02-05-0900",
+  "seal": "1xl9bn1",
+  "by": "Written by hand for the sample. No AI made it",
+  "recording": {
+    "asked": "All right to record again?",
+    "yes": {
+      "Shivon": "Yes, go ahead."
+    },
+    "all_said_yes": true,
+    "why": ""
+  },
+  "people": {
+    "Dana": "dana@larkspur-events.example",
+    "Shivon": "siobhan@brackenridge.example"
+  },
+  "promises": [
+    {
+      "who": "Dana",
+      "to": "siobhan@brackenridge.example",
+      "what": "send the table numbers list",
+      "words": [
+        "Could you send the table numbers list by the 12th?",
+        "Yes, no problem."
+      ],
+      "day": "2027-02-12",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": "Shivon",
+      "to": "dana@larkspur-events.example",
+      "what": "confirm the menu cards",
+      "words": [
+        "I'll confirm the menu cards by Tuesday."
+      ],
+      "day": "2027-02-09",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    }
+  ]
+}

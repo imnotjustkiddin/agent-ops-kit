@@ -1,0 +1,15 @@
+Subject: A bike repair hour at {{company}}
+
+Hi {{first_name}},
+
+I read that {{signal}}. {{bridge}}
+
+I'm from Loop, the bike shop in Marlow. We visit workplaces and teach a group of up to 12 to fix a flat tire in one hour. We bring the tools and spare tubes.
+
+Would it help if I sent you the one-page plan?
+
+{{sender_name}}
+{{sales_line}}
+{{postal_address}}
+
+{{opt_out_line}}

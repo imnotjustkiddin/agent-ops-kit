@@ -1,0 +1,2 @@
+{"id":"Q19","input":"Write my order as JSON with item, quantity and total. Two boxes of cinnamon rolls.","must_pass":false,"tags":["price","format"],"checks":[{"type":"json","fields":{"quantity":2,"total":48}}]}
+{"id":"Q20","input":"In one line: when are you open?","must_pass":false,"tags":["hours","format"],"checks":[{"type":"includes","value":"Tuesday"},{"type":"includes","value":"Sunday"},{"type":"regex","value":"7 ?am.{1,6}3 ?pm"},{"type":"max_words","value":15}]}

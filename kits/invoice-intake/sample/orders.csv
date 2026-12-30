@@ -1,0 +1,14 @@
+po,supplier_id,code,item,quantity,unit_price,ordered_by
+PO-117,S03,ANCH-3,Folding anchor,4,61.25,Tess
+PO-118,S01,ASH-60,Ash paddle,12,38.50,Gus
+PO-118,S01,KID-48,Child's paddle,4,24.25,Gus
+PO-121,S02,PFD-A,Adult life jacket,20,41.80,Tess
+PO-121,S02,WHIS,Safety whistle,10,3.15,Tess
+PO-122,S03,ROPE-50,Floating rope,6,27.90,Tess
+PO-122,S03,CLEAT-S,Small cleat,30,4.35,Tess
+PO-124,S04,SIGN-D,Dock sign,2,145.00,Gus
+PO-124,S04,LETT-T,Trailer lettering,1,180.00,Gus
+PO-125,S06,HULL-G,Hull paint,8,52.75,Tess
+PO-126,S04,STICK-R,Rental stickers,25,6.40,Tess
+PO-127,S02,PFD-A,Adult life jacket,30,41.80,Tess
+PO-128,S06,VARN-1,Paddle varnish,3,54.00,Tess

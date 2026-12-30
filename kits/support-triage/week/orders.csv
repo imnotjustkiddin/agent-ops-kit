@@ -1,0 +1,13 @@
+order_id,email,items,paid,shipped_on,delivered_on,refunded
+K-2001,gwen@example.com,Classic Kettle,58.00,2026-09-02,2026-09-06,0.00
+K-2003,june@example.com,Classic Kettle,58.00,2026-11-10,2026-11-14,0.00
+K-2005,ana@example.com,Travel Kettle,39.00,2026-11-24,,0.00
+K-2006,diane@example.com,Classic Kettle,58.00,2026-11-02,2026-11-06,0.00
+K-2007,hal@example.com,Classic Kettle,58.00,2026-08-12,2026-08-17,0.00
+K-2008,leo@example.com,Classic Kettle,58.00,2026-11-27,2026-12-01,0.00
+K-2015,mina@example.com,Classic Kettle,58.00,2026-03-02,2026-03-06,0.00
+K-2017,sam@example.com,Travel Kettle,39.00,,,0.00
+K-2018,ruth@example.com,Classic Kettle,58.00,2026-10-01,2026-10-05,0.00
+K-2019,lou@example.com,Classic Kettle,58.00,2026-11-20,2026-11-24,0.00
+K-2021,helen@example.com,Mug set of two,24.00,2026-12-05,2026-12-10,0.00
+K-2025,moe@example.com,Classic Kettle,58.00,2026-11-28,2026-12-02,0.00

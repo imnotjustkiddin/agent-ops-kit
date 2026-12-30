@@ -1,0 +1,12 @@
+TILLERMAN PAINTS
+
+Invoice number: TP-1409
+Invoice date: 2026-12-06
+Purchase order: PO-128
+
+Code | Item | Quantity | Unit price | Amount
+VARN-1 | Paddle varnish, 1 quart | 3 | 54.00 | 162.00
+
+Tax: 9.72
+The lot comes to 171.72 and we'd be glad to have it by 5 January.
+Pay to account ending: 5162

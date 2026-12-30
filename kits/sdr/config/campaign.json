@@ -1,0 +1,33 @@
+{
+  "id": "workplace-repair-hour-2027",
+  "sample_clock": "2027-01-12T09:30",
+  "sender": {
+    "company": "Loop",
+    "owner": "Sam",
+    "from": "hello@loop.example",
+    "postal_address": "Loop, 14 Canal Street, Marlow"
+  },
+  "sales_line": "This is a sales note from Loop.",
+  "opt_out_line": "If you'd rather not hear from me, reply \"stop\" and I won't write again.",
+  "roles_wanted": [
+    "office manager",
+    "facilities",
+    "people",
+    "hr manager",
+    "workplace",
+    "events"
+  ],
+  "roles_not_wanted": ["finance", "accounts", "accountant", "sales", "marketing", "legal", "lawyer", "engineer", "engineering", "software", "developer", "product", "it", "ceo", "chief executive", "founder", "owner"],
+  "title_words": [
+    "interim acting temporary part time management safety sr ii iii co ordinator ea regional area local global group deputy assistant associate junior principal chief vp vice president executive admin administrator administration administrative operations ops office site building buildings estate estates property premises workplace workspace experience employee staff engagement culture talent hr human resources wellbeing wellness benefits rewards inclusion community communications internal events event travel reception services service support facilities people manager lead head of and officer coordinator partner director team senior specialist supervisor organizer organiser business sustainability transport commuting"
+  ],
+  "crm_states_we_may_write_to": ["in sequence", "past contact", "new"],
+  "countries_allowed": [
+    "US"
+  ],
+  "max_contacts_per_account": 1,
+  "verification_max_age_days": 30,
+  "fact_check_max_age_days": 30,
+  "approval_good_for_days": 14,
+  "our_results_link": "https://loop.example/notes/results"
+}

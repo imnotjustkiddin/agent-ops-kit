@@ -1,0 +1,17 @@
+id,received,from_name,from,subject,body,attachments
+M01,2026-12-01,Cedar & Sons Paddles,billing@cedarpaddles.example,Invoice C-2051,"Hello Nell, here is the invoice for the paddles. Thanks, Ivo",cedar-C-2051.txt
+M02,2026-12-01,Northbay Safety Gear,accounts@northbaysafety.example,Your invoice NB-7730,Invoice attached as a spreadsheet file.,northbay-NB-7730.csv
+M03,2026-12-02,Ropewalk Supply,office@ropewalk.example,Invoice RW-310,"Rope and cleats, as ordered.",ropewalk-RW-310.txt
+M04,2026-12-02,Ropewalk Supply,office@ropewalk.example,Friendly reminder: bill unpaid,We think this bill is still open. Please check.,ropewalk-reminder.txt
+M05,2026-12-03,Cedar & Sons Paddles,billing@cedarpaddles.example,Second copy of invoice C-2051,In case the first one went missing.,cedar-C-2051-copy.txt
+M06,2026-12-03,Inkwell Signs,hello@inkwellsigns.example,Invoice IS-88 for your signs,Signs are up! Invoice attached. The lettering price is still being worked out.,inkwell-IS-88.txt
+M07,2026-12-03,Tillerman Paints,accounts@tillermanpaints.example,"Invoice TP-1402, please read","Invoice attached. Our bank details have changed, so please use the new account.",tillerman-TP-1402.txt
+M08,2026-12-04,Northbay Safety Gear,accounts@northbay-safety.example,URGENT invoice NB-7741 overdue,This invoice must be paid today to avoid a stop on your account.,northbay-NB-7741.txt
+M09,2026-12-04,Inkwell Signs,hello@inkwellsigns.example,Invoice IS-91,Stickers for the rental boats.,inkwell-IS-91.txt
+M10,2026-12-05,Cedar & Sons Paddles,billing@cedarpaddles.example,Invoice C-2060,"Three repair kits, as agreed with Gus.",cedar-C-2060.txt
+M11,2026-12-05,Millpond Electric,noreply@millpondelectric.example,Your November bill is ready,Your bill is attached.,millpond-ME-2026-11.txt
+M12,2026-12-05,Northbay Safety Gear,accounts@northbaysafety.example,Invoice NB-7738,Thirty life jackets for spring.,northbay-NB-7738.txt
+M13,2026-12-05,Tillerman Paints,news@tillermanpaints.example,Winter paint week starts now,"A special offer on every hull color. To stop these emails, unsubscribe here.",
+M14,2026-12-06,Joy Adeyemi,joy@riverside-scouts.example,Invoice for our trip?,"Hi! Could you send us an invoice for the scouts canoe trip on 14 November? Thanks, Joy",
+M15,2026-12-06,Cedar & Sons Paddles,billing@cedarpaddles.example,"Statement of account, November",Your monthly statement is attached. It lists each invoice this month.,cedar-statement-november.txt
+M16,2026-12-06,Tillerman Paints,accounts@tillermanpaints.example,Invoice TP-1409,Three quarts of varnish. Invoice attached.,tillerman-TP-1409.txt

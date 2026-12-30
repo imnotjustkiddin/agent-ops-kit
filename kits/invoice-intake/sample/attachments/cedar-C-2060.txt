@@ -1,0 +1,15 @@
+CEDAR & SONS PADDLES
+
+Invoice number: C-2060
+Invoice date: 2026-12-05
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+REP-K | Paddle repair kit | 3 | 18.40 | 55.20
+
+Subtotal: 55.20
+Tax: 3.31
+Total due: 58.51
+Pay to account ending: 4417
+
+As agreed with Gus on the phone.

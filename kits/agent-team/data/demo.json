@@ -1,0 +1,28 @@
+{
+  "about": "What Mara answers in the demo. She is made up. In your own crew, nobody answers for you.",
+  "passes": [
+    { "now": "2026-12-07T08:00", "say": "Monday 7 December, 8am. Twelve tickets have come in from email, the staff form and the calendar.", "answers": [
+      { "about": "closed", "verdict": "yes", "note": "Read it. Nothing for me there." },
+      { "ticket": "T-245", "verdict": "yes", "note": "Seen." },
+      { "ticket": "T-241", "verdict": "yes" },
+      { "about": "login", "verdict": "yes", "note": "Signed in." },
+      { "ticket": "T-250", "verdict": "yes", "note": "Sent." },
+      { "ticket": "T-243", "verdict": "no", "note": "Not before the holidays. We promised $24 until January." },
+      { "ticket": "T-244", "verdict": "yes" } ] },
+    { "now": "2026-12-07T12:00", "say": "Noon. Mara has answered her five cards.", "answers": [] },
+    { "now": "2026-12-07T16:00", "say": "4pm. The clock starts the crew again.", "answers": [] },
+    { "now": "2026-12-14T08:00", "say": "A week later. Two new tickets, one reply, and two tickets that failed last week.", "answers": [
+      { "ticket": "T-244", "about": "notice", "verdict": "yes" },
+      { "ticket": "T-251", "verdict": "yes", "note": "Signed and sent back." },
+      { "ticket": "T-249", "verdict": "change", "note": "We opened in 2019." },
+      { "ticket": "T-244", "about": "release", "verdict": "yes" },
+      { "ticket": "T-245", "about": "release", "verdict": "yes" },
+      { "ticket": "T-250", "about": "release", "verdict": "yes" },
+      { "ticket": "T-253", "verdict": "yes" } ] },
+    { "now": "2026-12-14T12:00", "say": "Noon again. Mara has answered.", "answers": [
+      { "ticket": "T-253", "about": "release", "verdict": "yes", "note": "Still right.", "if_asked": true },
+      { "ticket": "T-254", "verdict": "yes", "note": "Both pages first, then the links." },
+      { "ticket": "T-249", "about": "release", "verdict": "yes" } ] },
+    { "now": "2026-12-14T16:00", "say": "4pm. Three yeses are left to carry out.", "answers": [] }
+  ]
+}

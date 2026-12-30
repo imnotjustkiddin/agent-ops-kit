@@ -1,0 +1,7 @@
+Hi {{first_name}},
+
+{{opening}}
+
+Would a 30-minute call help? I'm free {{times}}. If a page to read is better, say so and I'll send that instead.
+
+{{sender_name}}

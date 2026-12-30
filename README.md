@@ -42,6 +42,10 @@ You need `python3` (3.10 or newer) on your PATH. budget-ladder, circuit-breaker,
 
 To remove a tool, run `/plugin uninstall presend-gate@agent-ops-kit`.
 
+## Kits
+
+[kits/](kits/) holds nine whole working systems on made-up data, from sales to bookkeeping, each with a course on jakehay.com. They need Node 20 or newer.
+
 ## Quickstart
 
 You need Python 3.10 or newer. The only package to install is PyYAML. From the folder you cloned:

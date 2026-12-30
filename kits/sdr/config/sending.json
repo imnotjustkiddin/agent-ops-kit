@@ -1,0 +1,9 @@
+{
+  "mode": "dry-run",
+  "daily_cap": 5,
+  "daily_cap_per_domain": 1,
+  "minutes_between": 12,
+  "window": { "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "start": "09:00", "end": "16:00" },
+  "pause_campaign_if": { "complaints": 1, "bounce_rate": 0.03, "bounce_rate_after_sends": 20 },
+  "auto_reply_wait_days": 7
+}

@@ -1,0 +1,9 @@
+id,group,item,quantity,unit_cost,planned,actual,note,creator_id
+B1,Creator fees,Nia: a video and 3 story frames,2,600,1200,1200,Includes local ads with the videos for 30 days,C1
+B2,Creator fees,Priya: a video and 3 story frames,2,900,1800,1800,Includes local ads with the videos for 30 days,C2
+B3,Paid promotion,Showing the videos to people within a few miles,1,1500,1500,1500,Traced 15 check-ins so $100 each,
+B4,Class helper,A second mechanic for each Saturday,6,100,600,600,The message promises patient help. This pays for it,
+B5,Making it,Captions and seats and parts for the creators and a spare camera battery,1,300,300,300,,
+B6,Tracking and printing,Door sheet and cards with a code,1,100,100,100,,
+B7,Contingency,Held back for surprises. Sam decides,1,500,500,500,$320 for more loaner kits in week 3 and $180 to refilm after rain,
+TOTAL,,,,,6000,6000,,

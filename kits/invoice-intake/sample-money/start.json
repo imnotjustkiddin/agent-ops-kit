@@ -1,0 +1,21 @@
+{
+  "company": "Otter Bend Canoes",
+  "first_month": "2026-11",
+  "payers": ["Gus"],
+  "closers": ["Nell"],
+  "no_bill_needed": ["Bank charges", "Rent"],
+  "remind_at_days": [21, 7, 1],
+  "clears_within_days": 10,
+  "small_difference": 25,
+  "sources": [
+    { "name": "Checking account", "max_age_days": 3 },
+    { "name": "Card sales on their way", "max_age_days": 3 },
+    { "name": "Business credit card", "max_age_days": 3 }
+  ],
+  "jobs": [
+    { "job": "mail intake", "every_days": 7 },
+    { "job": "bank check", "every_days": 7 },
+    { "job": "snapshot", "every_days": 7 }
+  ],
+  "close_by_day": 5
+}

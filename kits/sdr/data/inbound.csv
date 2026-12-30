@@ -1,0 +1,5 @@
+id,received,name,email,company,industry,country,route,introduced_by,asked
+D01,2027-01-14T10:20,Bea Lindqvist,bea@alderrow.example,Alder Row Studio,design,US,form,,Do we need to buy tools for twelve people?
+D02,2027-01-14T10:24,Bea Lindqvist,Bea@AlderRow.example,Alder Row Studio,design,US,form,,Do we need to buy tools for twelve people?
+D03,2027-01-14T10:40,Femi Adair,femi@birchlane.example,Birch Lane Library,public,US,introduction,Ines Halloran,Ines said to write. How much is an hour for ten staff?
+D04,2027-01-14T10:55,Ivan Petrel,ivan.petrel@pinecrest.example,Pinecrest Design,design,US,form,,Is Tuesday any good for the session?

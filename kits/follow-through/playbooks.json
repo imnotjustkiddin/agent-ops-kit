@@ -1,0 +1,6 @@
+{
+  "client": { "done_when": "Every promise has an owner and a date, and they've seen it in writing.", "draft": true, "offer_times": 2 },
+  "lead": { "done_when": "They know what they'll get and when, and the next talk has a date.", "draft": true, "offer_times": 2 },
+  "supplier": { "done_when": "What they owe us has a date, and the date is in writing.", "draft": true, "offer_times": 0 },
+  "team": { "done_when": "Every job has one name on it.", "draft": false, "offer_times": 0 }
+}

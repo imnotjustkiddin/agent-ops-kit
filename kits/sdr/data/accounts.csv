@@ -1,0 +1,16 @@
+id,name,domain,city,country,employees,industry,signal,signal_source,signal_date,signal_kind
+A01,Cedar Works,cedarworks.example,Marlow,US,120,software,Cedar Works added 40 covered bike spaces in November,https://cedarworks.example/news/bike-spaces,2026-11-18,parking
+A02,Harbor Print,harborprint.example,Marlow,US,60,print,Harbor Print gave every new starter a bike lock this winter,https://harborprint.example/blog/new-starters,2026-12-02,staff gift
+A03,Marlow Public Library,marlowlibrary.example,Marlow,US,85,public,Marlow Public Library is running a bike-to-work month in February,https://marlowlibrary.example/events/bike-month,2027-01-04,event
+A04,Fennel Foods,fennelfoods.example,Marlow,US,240,food,"Fennel Foods moved to Canal Street, right on the cycle path",https://fennelfoods.example/press/new-office,2026-10-20,new office
+A05,Northgate Insurance,northgate.example,Marlow,US,310,insurance,Northgate Insurance opened showers and lockers for people who ride in,https://northgate.example/careers/benefits,2026-12-15,showers
+A06,Quill Architects,quill.example,Marlow,US,45,design,Quill Architects won a city prize for its bike store,https://quill.example/journal/prize,2026-11-30,prize
+A07,Tandem Labs,tandemlabs.example,Marlow,US,150,research,Tandem Labs is counting staff bike trips this quarter,https://tandemlabs.example/notes/trips,2027-01-06,event
+A08,Marlow Town Council,marlowcouncil.example,Marlow,US,380,public,Marlow Town Council plans ten new bike racks outside the town hall,https://marlowcouncil.example/minutes/december,2026-12-09,parking
+A09,Bright Kettle,brightkettle.example,Marlow,US,12,food,,,,
+A10,Marlow Cycles,marlowcycles.example,Marlow,US,55,bike retail,Marlow Cycles started free tool rentals,https://marlowcycles.example/rentals,2026-12-01,
+A11,Osprey Freight,ospreyfreight.example,Eastvale,US,200,freight,Osprey Freight bought cargo bikes for its city rounds,https://ospreyfreight.example/news/cargo,2026-12-11,cargo bikes
+A12,Willow and Pine,willowpine.example,Marlow,US,,design,Willow and Pine runs a Friday lunch ride,https://willowpine.example/life,2026-12-04,event
+A13,Pinecrest Design,pinecrest.example,Marlow,US,70,design,Pinecrest Design started a cycle to work plan,https://pinecrest.example/news/cycle,2026-11-22,cycle plan
+A14,Stonebridge Law,stonebridge.example,Marlow,US,95,legal,Stonebridge Law sponsors the spring charity ride,https://stonebridge.example/community,2026-12-18,event
+A15,Copper Lane Software,copperlane.example,Marlow,US,130,software,Copper Lane Software put a repair stand in its lobby,https://copperlane.example/office,2026-12-20,repair stand

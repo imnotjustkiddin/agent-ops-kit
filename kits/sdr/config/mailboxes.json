@@ -1,0 +1,22 @@
+{
+  "about": "House numbers to start from. Gmail asks senders to keep spam reports below 0.1% and never reach 0.3%.",
+  "source": "https://support.google.com/mail/answer/81126",
+  "ramp": [
+    {
+      "after_days": 0,
+      "a_day": 2
+    },
+    {
+      "after_days": 14,
+      "a_day": 5
+    },
+    {
+      "after_days": 28,
+      "a_day": 10
+    }
+  ],
+  "judge_after": 50,
+  "early_bounces": 2,
+  "most_bounced": 0.02,
+  "most_spam": 0.001
+}

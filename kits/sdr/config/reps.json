@@ -1,0 +1,15 @@
+{
+  "about": "The owner and these reps are the only people whose yes counts. Add anybody else by name in also_may_approve.",
+  "also_may_approve": [],
+  "posts_needed_before_invites": 3,
+  "post_days": ["Mon", "Tue", "Thu"],
+  "post_time": "08:30",
+  "invites_per_day": 5,
+  "accept_window_days": 5,
+  "overlap_limit": 0.2,
+  "reps": [
+    { "id": "wren", "name": "Wren", "from": "wren@loop.example", "industries": ["software", "insurance", "research"], "color": "#1f4fd8", "does": "Teaches the workshops" },
+    { "id": "luca", "name": "Luca", "from": "luca@loop.example", "industries": ["print", "food", "design"], "color": "#b4440f", "does": "Runs the repair bench" },
+    { "id": "odette", "name": "Odette", "from": "odette@loop.example", "industries": ["public", "legal"], "color": "#0c6b52", "does": "Rides the cargo bike and sets up rooms" }
+  ]
+}

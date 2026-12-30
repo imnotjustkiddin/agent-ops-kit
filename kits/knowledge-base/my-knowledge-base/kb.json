@@ -1,0 +1,10 @@
+{
+  "can_enact": ["[THE PERSON WHO DECIDES]"],
+  "same_meaning": [
+    ["price", "cost"],
+    ["refund", "return"]
+  ],
+  "careful": [
+    {"topic": "[A TOPIC WHERE A WRONG ANSWER HURTS SOMEONE, LIKE ALLERGIES]", "words": ["[WORDS PEOPLE USE FOR IT]"], "page": "[PAGE.md]", "heading": "[THE HEADING TO READ OUT]", "who": "[THE PERSON WHO DECIDES]"}
+  ]
+}

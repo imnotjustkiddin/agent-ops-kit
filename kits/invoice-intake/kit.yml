@@ -1,0 +1,55 @@
+id: invoice-intake
+title: Bills-to-books system
+line: ai
+level: building
+order: 8
+promise: Take a supplier's bill from the mail to a closed month. It checks the bill, waits for a person to approve and pay it, finds it at the bank, and won't close while anything is unexplained.
+status: Working code
+does:
+  - Picks the bills out of a week of messages, and leaves strangers' and look-alikes' attachments unopened
+  - Reads each field with the line that proves it, and compares the bill with your orders, deliveries and old bills
+  - Stops a bill for any number it can't explain, shows a person the other words on it, and any change to where the money goes
+  - Has your AI say what each odd line is, chat or a request, and holds every request. A reading alone never lets a number, a link or a word about paying through
+  - Keeps its own record of who checked each supplier's account, and holds any account that nobody has called about, or a new supplier that looks like an old one
+  - Waits for one named person to approve and a different one to pay, and drops the yes if the bill changes afterward
+  - Matches each payment to the bank by name, date and cent, and sorts the rest from a list you wrote. Anything else is UNKNOWN
+  - Refuses to close a month out of order, with a line missing or with a difference nobody has explained
+  - Turns your answers into rules, so next month asks less
+  - Reminds you at 21, 7 and 1 days, and tells you when a job has gone quiet
+  - Makes one page for each month's close
+doesnt:
+  - Pay, send mail, or connect to an inbox, a bank or accounting software. You use downloads
+  - Read PDFs or photos by itself. Your AI copies the words out, and you check the total
+  - Fetch a bill from behind a link, or guess why the bank paid more or less than the bill. A person says if it's a part payment or a small fee
+  - Know that somebody really made the phone call. It asks for the number and writes it down
+  - Understand any layout. It knows a list of labels, and one of the 16 sample messages shows it missing a total a person can see
+  - Promise that your AI reads every line right. A polite order it takes for chat can get as far as the approver, who sees the words
+  - Know that an answer is right. It knows that a person gave one
+  - Prove who is typing. The names aren't logins
+  - Handle credit notes, deposits, other currencies, part quantities like 2.5, payroll, or tax beyond one rate per supplier
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "A spreadsheet program, and downloads from your bank and your accounting software"
+cost: The kit is free. Your AI's plan does the reading.
+time: Five minutes to see two months, a day to fit it to your suppliers and bank
+course: invoices
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open December's close for me. Tell me in plain language what each of the eleven steps did, what it refused and why, and which bills are still waiting. Follow one bill with me from its message to its bank line. Then interview me, one question at a time, to set up my own suppliers, orders, approvers, payer, bank wording and categories in new folders. Leave a gap where I don't know. Don't invent a supplier, a price, a category or a phone number. Approving, paying, answering an UNKNOWN and closing a month are my decisions. Ask me for the total, don't tell me it, and record only what I say. Keep the two desks apart: nothing that reads mail may reach the bank. Finish by listing what's still missing. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts when a bill lands in the mail and ends when the month is closed, every line at the bank has a reason, and next month has fewer questions.
+  stages:
+    - { t: Bring in new mail, does: "Fetches only messages it hasn't seen. If there are none, it stops there and nothing else runs. The mailbox itself is yours to connect.", hands: "Messages with an id. That id is still on the bill when it reaches the bank.", is: later }
+    - { t: Decide what's a bill, does: "Checks the address against your supplier list before any attachment is opened. Bill, not a bill, or hold.", hands: "Only bills from known senders, so nothing later has to wonder who wrote it.", is: kit }
+    - { t: Read it, does: "Copies each field with the line it's on. A blank total stays MISSING. For a PDF, your AI copies the words out first.", hands: "The amount and the invoice date. The due list counts from that date.", is: kit }
+    - { t: Match it, does: "Supplier, order, delivery, sums to the cent, whether you already have it, and any words left over that no check explains.", hands: "Ready, or on hold with the reason and who to ask.", is: kit }
+    - { t: Say yes, does: "A named person types the total from the page. A hold can't be approved, even by the owner.", hands: "One line in the register: id, supplier, amount, date. No words from the message cross to the money side.", is: you }
+    - { t: Pay it, does: "A different person pays at the bank and writes down that they did. The kit has no way to pay. It checks the yes again that day.", hands: "A payment with the exact amount and day, which is what the bank line has to fit.", is: you }
+    - { t: Find it at the bank, does: "Name, date and cent all have to agree. A payment nobody wrote down, or one that went out twice, becomes a question.", hands: "Bank lines tied to bills, and a short list that isn't.", is: kit }
+    - { t: Give it a category, does: "From a fixed list you wrote. If the list doesn't have it, it says UNKNOWN and asks.", hands: "Sorted lines, and questions with a line id a person can answer.", is: kit }
+    - { t: Answer the questions, does: "You say what a line was, once. It becomes a rule with your name and the date on it.", hands: "A rule for the bank's exact words. December uses what November taught.", is: you }
+    - { t: Close the month, does: "Adds the bank's lines up to the statement and to your own books. It refuses if an older month is open or a cent is unexplained.", hands: "A closing balance the next month has to start from, and a mark that shows if anyone changes it.", is: kit }
+    - { t: Look ahead, does: "Bills and deadlines at 21, 7 and 1 days, and today's balances. Each balance is read or unread, never an old number.", hands: "A short list with a name on each line. Done needs a receipt number.", is: kit }
+    - { t: Notice silence, does: "Compares when each job last finished with when it should have. Late counts as broken.", hands: "A problem at the top of your list, even when the job died without a word.", is: kit }
+  loop: Your answers become matching rules, so each month starts with more lines settled. Twenty bank lines in a row with no correction, in months that tied, and sorting can move to spot checks. Approving, paying and bank details never do.
+  honest: "I've built parts of this for my company, and it isn't reliable yet. In this kit the shop, its suppliers, bills and bank lines are made up. The code is real, and written fresh for the kit."
+shots: [books-close-month, books-due-unread]

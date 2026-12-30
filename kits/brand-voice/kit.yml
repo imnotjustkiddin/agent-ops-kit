@@ -1,0 +1,53 @@
+id: brand-voice
+title: Voice system
+line: ai
+level: building
+order: 9
+promise: Teach an assistant how you really write, stop claims you can't prove, and turn the edits you make before sending into rules, once you agree, that every later draft has to read.
+status: Working code
+does:
+  - Gives you interview questions, a voice bank, a do and don't list and a claims list, blank and filled in
+  - Checks that each line in the voice bank is a whole sentence of yours, and keeps it out of drafts until you've said it may be shared
+  - Flags banned words, figures and days that don't match a claim, expired claims, gaps and quotes nobody said, with the line number and a fix
+  - Shows you only the lines with a fact it can't prove, and won't take a yes until you've read them
+  - Drafts plain questions and orders straight away, and asks what you want to say first when your AI or the wording check has a doubt
+  - Compares each draft with what you sent, and grades it as is, light edit, rewrite or not sent
+  - Asks about an edit you've made twice, makes it a rule if you say yes, and drops it when you change your mind
+  - Refuses a draft that was written from an old rule page
+  - Scores each month by setting, and makes one page of what it learned with your edits shown
+doesnt:
+  - Send anything. A person does that
+  - Write well by itself. The writer in the demo is a stand-in. For real drafts, your own AI writes and the kit checks
+  - Read your sent mail. You give your AI the draft and what you sent
+  - Judge whether a draft is good. It counts the words you kept, and one small word can matter a lot
+  - Tell if a sentence is true, or if your proof is real. It hands you each line that isn't in your claims list
+  - Know who's typing. It checks the name on a yes against your list, and your AI could type your name
+  - Promise that nothing private is left. It looks for names, numbers, illness and debt, and asks you about each line
+  - Catch every hard message. One written in everyday words can look like a plain question
+  - Catch a fact tucked inside a thank you or an offer to help
+  - Read Word or Google Docs files by itself. Your AI copies the words out for it
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "Ten things you've written and liked"
+cost: The kit is free. Your AI's plan does the writing.
+time: Five minutes for the demo, 90 to set up your own voice, then a minute a message
+course: content
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the page for December and tell me in plain language what it learned, which rule it dropped and why, and why it refused one draft. Then interview me with the questions in my-voice, one at a time. Fill in my voice bank, my do and don't list and my claims list using only my exact words and claims I can prove, and check every line against what I gave you. Ask me, line by line, if each one may be shared, and leave out anything private. Don't invent a line, a claim or a pair of drafts. Help me save three real pairs, a draft and what I sent, and leave out anything private. Finish by drafting one thing I choose, checking it, and showing me the claim behind every figure and reading me every line you can't prove. Approving and sending are my job, so never use my name to say yes for me. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts with ten things you really wrote. Each time you change a draft before sending it, the next draft starts closer to you.
+  stages:
+    - { t: Collect real writing, does: "Emails, signs, posts and a half-hour interview, kept exactly as they were.", hands: "Words with a place and a date, so every later line can be traced to you.", is: you }
+    - { t: Keep the best lines, does: "A bank of exact words, checked against the writing. A line it can't trace is flagged, and one that looks private is held back.", hands: "Lines a draft may quote, because you said them and said they may be shared.", is: kit }
+    - { t: List what's true, does: "Each price, date and promise with its proof and an end date.", hands: "The only facts a draft may use.", is: you }
+    - { t: Hand over one page, does: "Puts the rules, the claims and the bank together for one setting, with a version on top.", hands: "The same page for a person, a chat or your AI.", is: kit }
+    - { t: Draft, does: "The kit's stand-in shows whether the page is being read. For real, your AI reads the page and writes.", hands: "A draft with an id, a setting and the page version it came from.", is: later }
+    - { t: Check it, does: "Claims, days, banned words, quotes, gaps, phrases you've said to leave out, and whether the page has changed since.", hands: "A list of lines that nobody has proved, so you know which ones to read.", is: kit }
+    - { t: Read it and send it, does: "You read each line it couldn't prove, change what's wrong, say yes and send it yourself. The yes is for those words and runs out after five days.", hands: "Two versions of one message, under one id.", is: you }
+    - { t: Compare the two, does: "Counts the words you kept. 95% is as is, 70% is a light edit, less is a rewrite.", hands: "Each edit by itself, with the setting it happened in.", is: kit }
+    - { t: Turn edits into rules, does: "Make an edit twice and it asks you. Say yes to the exact words and it's a rule. Once is only watched. What you say counts at once, and newer beats older.", hands: "A short rule page with a new version, and a reason beside each rule.", is: kit }
+    - { t: Score it, does: "By month and by setting, because an email isn't a post. Then one page with before and after.", hands: "A count of drafts sent with no change, which is how a setting earns less checking.", is: kit }
+    - { t: Notice when it stops, does: "Asks after a quiet week, and says when the page is old, when no sent mail has come in, or when a message can't be found.", hands: "A problem at the top of your list. Nothing else would tell you.", is: kit }
+  loop: Every edit you make twice, and agree to, goes on the page that the next draft is written from. Twenty in a row sent without one word changed, with proof that they worked, and that setting can move to spot checks.
+  honest: "My company's drafts go through a loop like this one. It keeps a page of rules and a bank of my exact words, and I still read what goes out. The code in this kit is written fresh, with a made-up bakery, and the drafts in it are written in advance until you connect a writer."
+shots: [books-voice-learned, books-voice-loop]

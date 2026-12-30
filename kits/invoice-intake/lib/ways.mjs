@@ -1,0 +1,48 @@
+// Every reason a bill can be on hold, and the way out of it. No hold is a dead end.
+// `by`: "answer", a checker settles it with clear. "call", a checker settles it after calling the checked number. "record", somebody
+// fixes your own records. "supplier", only the supplier can put it right. "owner", only the owner answers. "none", nobody can wave it through.
+// Whatever the reason, a checker can also put the paper aside, unpaid. That lets nothing through.
+export const WAYS = {
+  unclear: { by: "answer", say: "Read it. If it's a bill, a checker says so, by name." },
+  not_a_bill: { by: "answer", say: "A checker says it isn't a bill, by name." },
+  cant_open: { by: "answer", say: "Put a text copy beside it, or a checker says it isn't a bill, by name." },
+  no_attachment: { by: "record", say: "Ask for the file, or copy the bill's words into a text file. Then add that file to the message." },
+  link: { by: "record", say: "Fetch the bill from the supplier's own website, typed in by hand. Then add the file to the message." },
+  unread_words: { by: "answer", say: "A checker reads the words and says they're fine, by name. Anything that could be an account needs a call first." },
+  other_paper: { by: "answer", say: "If it's a real bill that only mentions one, a checker says so, by name." },
+  same_amount: { by: "answer", say: "A checker says both bills are real, by name." },
+  po_billed: { by: "answer", say: "A checker says this one is for the rest of the order, by name." },
+  looks_same: { by: "answer", say: "A checker says both bills are real, by name." },
+  aside_copy: { by: "answer", say: "Read why the other one was put aside. If this one is owed, a checker says so, by name. If it isn't, put this aside too." },
+  missing_bill: { by: "answer", say: "Get the bills it lists, or a checker says why they aren't needed, by name." },
+  changed: { by: "answer", say: "A checker says what changed and why, by name. Then it needs a new yes." },
+  bank_change: { by: "call", say: "Only a call settles this. A checker calls the number already checked for them, and writes down who said what. If the account really is new, it goes in the supplier list and in the record of calls. No answer without a call will do, because this is how money gets stolen." },
+  lookalike: { by: "owner", say: "Call the supplier you already have, on their old number. If the row or the address really is theirs, the owner answers for a row, and an address goes in the supplier list. If it isn't theirs, put this aside." },
+  stranger: { by: "record", say: "If they're a real supplier, add them to the supplier list and call to check their account." },
+  shared_mail: { by: "record", say: "Put the supplier's whole email address in the supplier list, after a call." },
+  missing: { by: "record", say: "If it's on the page, a checker reads it and gives the line. If it isn't there, only a corrected invoice will do, because nobody may fill in a bill for the supplier." },
+  model_read: { by: "record", say: "A checker looks at that line and writes the reading down, by name." },
+  bad_reading: { by: "record", say: "Fix that row in readings.csv, or take it out." },
+  wrong_name: { by: "record", say: "Call them. If they do trade under the name on the page, add it to their other names in the supplier list." },
+  no_po: { by: "record", say: "Ask for a bill that names the order. If this supplier never needs one, the owner sets how much they may bill without it." },
+  no_such_po: { by: "record", say: "If the order is real, add it to your orders. If not, ask the supplier which one they mean." },
+  wrong_po: { by: "record", say: "If your order list has the wrong supplier, fix it. If not, ask for a corrected invoice." },
+  not_ordered: { by: "record", say: "If it was ordered, add it to your orders. If not, ask for a corrected invoice." },
+  price: { by: "record", say: "If your order has the wrong price, fix it. If not, ask for a corrected invoice." },
+  too_many: { by: "record", say: "If more was agreed, fix your order. If not, ask for a corrected invoice." },
+  short_delivery: { by: "record", say: "When the rest arrives, or the count was wrong, fix the delivery list." },
+  came_with: { by: "record", say: "Settle the paper it came with, or put that paper aside. If that paper asked for something or talked about money, a checker then says on this bill, by name, that the bill stands without it. If it tried to steer the checks, ask for the bill again, on its own." },
+  no_lines: { by: "supplier", say: "Ask for a bill that lists its items. Nobody can say yes for it, because a total with nothing behind it can't be checked." },
+  unreadable_line: { by: "supplier", say: "Fix the text copy if it was copied wrong. If the page itself is like that, ask for a clean one. Nobody can say yes to a line that can't be read." },
+  line_wrong: { by: "supplier", say: "Ask for a corrected invoice. Nobody can say yes to a sum that doesn't add up." },
+  subtotal_wrong: { by: "supplier", say: "Ask for a corrected invoice. Nobody can say yes to a sum that doesn't add up." },
+  tax_wrong: { by: "supplier", say: "If your list has the wrong tax rate, fix it. If not, ask for a corrected invoice. Nobody can say yes to a sum that doesn't add up." },
+  total_wrong: { by: "supplier", say: "Ask for a corrected invoice. Nobody can say yes to a sum that doesn't add up." },
+  other_money: { by: "supplier", say: "Ask for a bill that shows only what's owed now. Nobody can say yes while there are two amounts." },
+  currency: { by: "none", say: "This kit adds one currency. Enter the bill by hand, then put this aside." },
+  credit_note: { by: "none", say: "This kit doesn't do credit notes. Enter it by hand, then put this aside." },
+  duplicate: { by: "none", say: "You already have this bill, so nobody can say yes to it again. Put this copy aside. If the other one is the wrong one, and it isn't paid or approved, put that one aside. Then a checker can say this one is owed, by name." },
+  instructions: { by: "none", say: "It tried to steer the checks, so nobody can wave it through. Ask for a clean bill, then put this one aside." },
+};
+export const ASIDE = "A checker can also put it aside, unpaid, and say why.";
+export const wayOut = (code) => `${WAYS[code].say}${/put (?:this|it)[^.]* aside/.test(WAYS[code].say) ? "" : ` ${ASIDE}`}`;

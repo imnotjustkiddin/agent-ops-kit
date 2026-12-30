@@ -1,0 +1,58 @@
+{
+  "call": "C-2027-02-02-1130",
+  "seal": "n45ymk",
+  "by": "Written by hand for the sample. No AI made it",
+  "recording": {
+    "asked": "Do you mind if I record this for my notes?",
+    "yes": {
+      "Thomas": "No, go ahead."
+    },
+    "all_said_yes": true,
+    "why": ""
+  },
+  "people": {
+    "Dana": "dana@larkspur-events.example",
+    "Thomas": "tomasz@oakhurst.example"
+  },
+  "promises": [
+    {
+      "who": "Dana",
+      "to": "tomasz@oakhurst.example",
+      "what": "send a quote for 120 chairs and the stage",
+      "words": [
+        "I'll send you a quote for 120 chairs and the stage by Monday."
+      ],
+      "day": "2027-02-08",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": "Dana",
+      "to": "tomasz@oakhurst.example",
+      "what": "send Kieran the site access form",
+      "words": [
+        "I'll send Kieran the site access form by Thursday."
+      ],
+      "day": "2027-02-04",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": null,
+      "to": "tomasz@oakhurst.example",
+      "what": "hold the date for us",
+      "words": [
+        "Could you hold the date for us?"
+      ],
+      "day": null,
+      "stands": "asked",
+      "heard": true,
+      "safe": true,
+      "why": "Dana says it's in the book. That could mean yes."
+    }
+  ]
+}

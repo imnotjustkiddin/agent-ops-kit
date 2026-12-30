@@ -1,0 +1,15 @@
+{
+  "steps": [
+    { "id": "first", "template": "first.txt", "wait_days": 0,
+      "objective": "Find out if a flat tire is a problem anyone there has", "move": "Name what they did in public, then offer one page", "method": "Gap Selling and SPIN" },
+    { "id": "follow-up", "template": "follow-up.txt", "wait_days": 5,
+      "objective": "Be useful once more, or reach the right person", "move": "Teach one thing from our own repair log", "method": "Challenger" }
+  ],
+  "linkedin": {
+    "invite": { "template": "invite.txt", "wait_days": 2, "max_characters": 199, "objective": "Be a face and not only an address", "move": "Say why them in one line. Ask for nothing", "method": "SNAP" },
+    "message": { "template": "message.txt", "wait_days": 1, "max_words": 60, "objective": "Learn who runs into the problem", "move": "Ask one question about how it works today", "method": "SPIN" }
+  },
+  "days_between_written_touches": 1,
+  "max_words": 120,
+  "banned_phrases": ["just checking in", "act now", "guaranteed", "limited time", "circle back"]
+}

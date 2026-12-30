@@ -1,0 +1,10 @@
+creator,followers,lane,reaches_my_place,believable_for_this,audience_asks_about_it,clear_to_work,score,decision,reason,creator_id
+WEIGHT,,,40,30,15,15,,,Weights add up to 100. Set them before you score anyone,
+,,,,,,,=(D3*D$2+E3*E$2+F3*F$2+G3*G$2)/100,,,
+,,,,,,,=(D4*D$2+E4*E$2+F4*F$2+G4*G$2)/100,,,
+,,,,,,,=(D5*D$2+E5*E$2+F5*F$2+G5*G$2)/100,,,
+,,,,,,,=(D6*D$2+E6*E$2+F6*F$2+G6*G$2)/100,,,
+,,,,,,,=(D7*D$2+E7*E$2+F7*F$2+G7*G$2)/100,,,
+,,,,,,,=(D8*D$2+E8*E$2+F8*F$2+G8*G$2)/100,,,
+,,,,,,,=(D9*D$2+E9*E$2+F9*F$2+G9*G$2)/100,,,
+,,,,,,,=(D10*D$2+E10*E$2+F10*F$2+G10*G$2)/100,,,

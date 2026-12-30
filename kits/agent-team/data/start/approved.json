@@ -1,0 +1,51 @@
+[
+  {
+    "file": "index.md",
+    "text": "# Juniper Bakery\n\nFresh bread from two ovens, Tuesday to Sunday.\n\n[Opening hours](pages/hours.md)\n[About us](pages/about.md)\n[Where to find our bread](pages/stockists.md)\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-31"
+  },
+  {
+    "file": "index.md",
+    "text": "# Juniper Bakery\n\nFresh bread from two ovens, Tuesday to Sunday.\n\n[Opening hours](pages/hours.md)\n[About us](pages/about.md)\n[Where to find our bread](pages/stockists.md)\n\n**Holiday orders close Friday 18 December.** Order and collect at the counter. A box of six cinnamon rolls is $24.\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-18"
+  },
+  {
+    "file": "hours.json",
+    "text": "{\n  \"tuesday to sunday\": \"07:00-15:00\",\n  \"monday\": \"closed\"\n}\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-31"
+  },
+  {
+    "file": "hours.json",
+    "text": "{\n  \"tuesday to sunday\": \"07:00-15:00\",\n  \"monday\": \"closed\",\n  \"thursday 24 december\": \"7am to noon\"\n}\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-24"
+  },
+  {
+    "file": "noticeboard/holiday-orders.md",
+    "text": "Juniper Bakery. Holiday orders close Friday 18 December.\nOrder and collect at the counter.\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-24"
+  },
+  {
+    "file": "noticeboard/thursday-24-december.md",
+    "text": "Juniper Bakery. Open Thursday 24 December, 7am to noon.\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-24"
+  },
+  {
+    "file": "noticeboard/gift-cards.md",
+    "text": "Juniper Bakery. Gift cards are sold at the counter, for any amount from $10.\n",
+    "by": "Mara",
+    "at": "2026-12-01T09:00",
+    "until": "2026-12-24"
+  }
+]

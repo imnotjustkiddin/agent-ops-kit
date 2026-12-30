@@ -1,0 +1,3 @@
+pay_id,item,supplier_id,invoice_no,amount,paid_on,paid_by
+P-E-31,E-31,S01,C-2040,310.05,2026-11-13,Gus
+P-E-32,E-32,S05,ME-2026-10,231.14,2026-11-13,Gus

@@ -1,0 +1,4 @@
+item,supplier_id,supplier,invoice_no,total,invoice_date,approved_by,approved_on
+E-31,S01,Cedar & Sons Paddles,C-2040,310.05,2026-11-05,Nell,2026-11-09
+E-32,S05,Millpond Electric,ME-2026-10,231.14,2026-11-05,Nell,2026-11-06
+E-33,S03,Ropewalk Supply,RW-298,259.70,2026-11-18,Nell,2026-11-20

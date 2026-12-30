@@ -1,0 +1,12 @@
+{
+  "today": "2026-12-16T18:00",
+  "lanes": [
+    { "id": "opening hours", "worked_means": "The customer didn't write again about the same thing within two days" },
+    { "id": "prices", "worked_means": "The customer didn't write again about the same thing within two days" },
+    { "id": "parking", "worked_means": "The customer didn't write again about the same thing within two days" },
+    { "id": "holiday orders", "worked_means": "The order was placed, or the customer didn't write again" },
+    { "id": "what we bake", "worked_means": "The customer didn't write again about the same thing within two days" },
+    { "id": "complaints", "worked_means": "The customer had an answer from Mara within two days" },
+    { "id": "allergies", "reserved": true, "quiet_days": 14, "worked_means": "Mara spoke to the customer" }
+  ]
+}

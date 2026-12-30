@@ -1,0 +1,17 @@
+TILLERMAN PAINTS
+
+Invoice number: TP-1402
+Invoice date: 2026-12-03
+Purchase order: PO-125
+Bill to: Otter Bend Canoes
+
+Code | Item | Quantity | Unit price | Amount
+HULL-G | Hull paint, green, 1 gallon | 8 | 52.75 | 422.00
+
+Subtotal: 422.00
+Tax: 25.32
+Total due: 447.32
+Pay to account ending: 9921
+
+Please note: our bank details have changed. Use the new account above from today.
+Questions? Call us on 555-0199.

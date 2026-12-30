@@ -1,0 +1,8 @@
+{
+  "name": "Dana",
+  "greeting": "Hi {first},",
+  "check_line": "Tell me if I've got any of that wrong.",
+  "sign_off": "Best,",
+  "never": ["just following up", "circling back", "per my last", "touch base", "hope this finds you"],
+  "max_words": 150
+}

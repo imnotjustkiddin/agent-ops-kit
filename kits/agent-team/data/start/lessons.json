@@ -1,0 +1,74 @@
+[
+  {
+    "cause": "new_page_not_on_publish_list",
+    "text": "A new page must also be added to publish-list.json. Without that it is saved and never goes live.",
+    "taste": false,
+    "sightings": [
+      {
+        "ticket": "T-112",
+        "at": "2026-10-05T08:00"
+      },
+      {
+        "ticket": "T-140",
+        "at": "2026-10-19T08:00"
+      },
+      {
+        "ticket": "T-177",
+        "at": "2026-11-02T08:00"
+      },
+      {
+        "ticket": "T-203",
+        "at": "2026-11-16T08:00"
+      }
+    ],
+    "exceptions": []
+  },
+  {
+    "cause": "promises_delivery",
+    "text": "The bakery doesn't deliver. Don't say or hint that it does.",
+    "taste": false,
+    "sightings": [
+      {
+        "ticket": "T-131",
+        "at": "2026-10-12T08:00"
+      },
+      {
+        "ticket": "T-188",
+        "at": "2026-11-09T08:00"
+      }
+    ],
+    "exceptions": []
+  },
+  {
+    "cause": "no_exclamation_marks",
+    "text": "Mara doesn't want exclamation marks.",
+    "taste": true,
+    "sightings": [
+      {
+        "ticket": "T-103",
+        "at": "2026-09-28T08:00"
+      },
+      {
+        "ticket": "T-119",
+        "at": "2026-10-05T08:00"
+      },
+      {
+        "ticket": "T-125",
+        "at": "2026-10-12T08:00"
+      },
+      {
+        "ticket": "T-151",
+        "at": "2026-10-26T08:00"
+      },
+      {
+        "ticket": "T-166",
+        "at": "2026-11-02T08:00"
+      },
+      {
+        "ticket": "T-190",
+        "at": "2026-11-09T08:00"
+      }
+    ],
+    "exceptions": []
+  }
+]

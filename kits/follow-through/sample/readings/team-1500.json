@@ -1,0 +1,18 @@
+{
+  "call": "C-2027-02-02-1500",
+  "seal": "16l3luz",
+  "by": "Written by hand for the sample. No AI made it",
+  "recording": {
+    "asked": "Recording this one, all right?",
+    "yes": {
+      "Ravi": "Fine by me."
+    },
+    "all_said_yes": true,
+    "why": ""
+  },
+  "people": {
+    "Dana": "dana@larkspur-events.example",
+    "Ravi": "ravi@larkspur-events.example"
+  },
+  "promises": []
+}

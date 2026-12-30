@@ -1,0 +1,16 @@
+{
+  "ines.halloran@cedarworks.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "bea.lindqvist@harborprint.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "omar.vance@marlowlibrary.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "ruth.adeyemi@fennelfoods.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "colin.marsh@northgate.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "tess.okoro@quill.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "dana.whitlock@tandemlabs.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "grace.munro@marlowcouncil.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "ivan.petrel@pinecrest.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "joan.castell@stonebridge.example": { "status": "deliverable", "checked_on": "2027-01-10" },
+  "felix.arden@copperlane.example": { "status": "undeliverable", "checked_on": "2027-01-10" },
+  "mina.rowe@copperlane.example": { "status": "unknown", "checked_on": "2027-01-10" },
+  "vera.stroud@copperlane.example": { "status": "deliverable", "checked_on": "2026-10-02" },
+  "nora.pike@northgate.example": { "status": "deliverable", "checked_on": "2027-01-10" }
+}

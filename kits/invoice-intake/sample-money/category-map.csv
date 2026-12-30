@@ -1,0 +1,8 @@
+bank_text,direction,category
+CLEARPATH CARD DEPOSIT,in,Rentals and lessons
+RIVERSIDE BANK MONTHLY FEE,out,Bank charges
+MARLIN WHARF RENT,out,Rent
+,out,Shop supplies
+,out,Memberships
+,out,Owner to repay
+,in,Refunds

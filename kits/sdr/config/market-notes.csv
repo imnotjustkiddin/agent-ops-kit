@@ -1,0 +1,12 @@
+id,finding,field,value,source,link,checked_on,grade,status,approved_by
+N01,We can only reach workplaces the cargo bike can reach,area,Marlow,Loop delivery log 2026,https://loop.example/notes/deliveries,2026-12-15,B,approved,Sam
+N02,Under 40 staff we rarely fill 12 places. Over 400 the booking takes a committee,size,40-400,Loop booking book 2025 and 2026,https://loop.example/notes/bookings,2026-12-15,B,approved,Sam
+N03,These workplaces have staff on site most days,industry,software|print|public|food|insurance|design|research|legal,Marlow commuter count 2026,https://marlowcouncil.example/commuter-count,2026-12-16,A,approved,Sam
+N04,A public sign that people ride goes stale after about four months,signal_days,120,Loop booking book 2025 and 2026,https://loop.example/notes/bookings,2026-12-15,C,approved,Sam
+N05,Rival shops ask us for a price list and nothing else,never_industry,bike retail,Loop inbox 2026,https://loop.example/notes/inbox,2026-12-15,C,approved,Sam
+N06,Most people who ride to work can't fix a flat and take a taxi or stay late,problem,a flat tire leaves someone stuck at work,Loop customer survey 2026 (61 answers),https://loop.example/notes/survey,2026-12-16,B,approved,Sam
+N07,Flats are the most common repair on commuter bikes in our workshop,insight,a flat is the repair our workshop does most often on commuter bikes,Loop repair log 2026,https://loop.example/notes/repairs,2026-12-16,B,approved,Sam
+N08,Words we can't back up or that promise a result,do_not_say,guaranteed|best in town|saves money|healthier staff|everyone loves,Loop claims page,https://loop.example/notes/claims,2026-12-17,B,approved,Sam
+N09,What this buyer reads about before they buy,topics,flat tires|riding to work|workshops at work,Pattern study December 2026,https://loop.example/notes/study,2026-12-18,C,approved,Sam
+N10,Hospitals would pay more for a night session,industry_next,health,A podcast,https://loop.example/notes/ideas,2026-12-18,none,proposed,
+N11,Schools might want a class for teachers,industry_next,education,One phone call in October,https://loop.example/notes/ideas,2026-12-18,C,proposed,

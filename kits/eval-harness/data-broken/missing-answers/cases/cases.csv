@@ -1,0 +1,3 @@
+id,input,must_pass,must_include
+Q1,When do you open?,no,7am
+Q2,When do you close?,yes,3pm

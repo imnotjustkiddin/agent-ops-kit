@@ -1,0 +1,43 @@
+{
+  "call": "C-2027-02-02-1600",
+  "seal": "1prr3yv",
+  "by": "Written by hand for the sample. No AI made it",
+  "recording": {
+    "asked": "",
+    "yes": {},
+    "all_said_yes": false,
+    "why": "Typed notes. Nothing was recorded."
+  },
+  "people": {
+    "Dana": "dana@larkspur-events.example",
+    "Hattie": "hattie@millbrook-choir.example"
+  },
+  "promises": [
+    {
+      "who": "Dana",
+      "to": "hattie@millbrook-choir.example",
+      "what": "send the stage drawing",
+      "words": [
+        "I'll send the stage drawing by Thursday."
+      ],
+      "day": "2027-02-04",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": "Hattie",
+      "to": "dana@larkspur-events.example",
+      "what": "send the song list",
+      "words": [
+        "I'll send the song list by next Tuesday."
+      ],
+      "day": "2027-02-09",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    }
+  ]
+}

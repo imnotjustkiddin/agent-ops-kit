@@ -1,0 +1,45 @@
+{
+  "call": "C-2027-02-02-1400",
+  "seal": "yoxuuc",
+  "by": "Written by hand for the sample. No AI made it",
+  "recording": {
+    "asked": "Can I record this one?",
+    "yes": {
+      "Grace": "Of course."
+    },
+    "all_said_yes": true,
+    "why": ""
+  },
+  "people": {
+    "Dana": "dana@larkspur-events.example",
+    "Grace": "grace@pell-linen.example"
+  },
+  "promises": [
+    {
+      "who": "Dana",
+      "to": "grace@pell-linen.example",
+      "what": "send photos of the damaged tablecloths",
+      "words": [
+        "I'll send you photos of the damaged tablecloths this afternoon."
+      ],
+      "day": "2027-02-02",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": "Grace",
+      "to": "dana@larkspur-events.example",
+      "what": "deliver the replacement tablecloths",
+      "words": [
+        "We'll deliver the replacement tablecloths on the 10th."
+      ],
+      "day": "2027-02-10",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    }
+  ]
+}

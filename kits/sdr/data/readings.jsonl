@@ -1,0 +1,8 @@
+{"id":"E01","text":"Yes please, send the plan over.","kind":"wants to talk","about":[]}
+{"id":"E03","text":"How much does it cost for a public library?","kind":"question or doubt","about":["price"]}
+{"id":"E04","text":"Automatic reply: I am out of the office until 20 January.","kind":"auto-reply","about":[]}
+{"id":"E07","text":"Who is this?","kind":"question or doubt","about":[]}
+{"id":"D01","text":"Do we need to buy tools for twelve people?","kind":"question or doubt","about":[],"answer":"Q1"}
+{"id":"D02","text":"Do we need to buy tools for twelve people?","kind":"question or doubt","about":[],"answer":"Q1"}
+{"id":"D03","text":"Ines said to write. How much is an hour for ten staff?","kind":"question or doubt","about":["price"]}
+{"id":"D04","text":"Is Tuesday any good for the session?","kind":"question or doubt","about":[]}

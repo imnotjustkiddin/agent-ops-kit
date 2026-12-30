@@ -1,0 +1,18 @@
+{
+  "C01": { "email": "ines.halloran@cedarworks.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C03": { "email": "bea.lindqvist@harborprint.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C04": { "email": "omar.vance@marlowlibrary.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C05": { "email": "ruth.adeyemi@fennelfoods.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C06": { "email": "colin.marsh@northgate.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C07": { "email": "tess.okoro@quill.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C08": { "email": "lena.voss@tandemlabs.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C09": { "email": "dana.whitlock@tandemlabs.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C10": { "email": "grace.munro@marlowcouncil.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C11": { "email": "ivan.petrel@pinecrest.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C12": { "email": "joan.castell@stonebridge.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C13": { "email": "felix.arden@copperlane.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C14": { "email": "mina.rowe@copperlane.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C16": { "email": "vera.stroud@copperlane.example", "source": "sample directory", "found_on": "2027-01-08" },
+  "C17": { "simulate": "timeout" },
+  "C18": { "email": "nora.pike@northgate.example", "source": "sample directory", "found_on": "2027-01-08" }
+}

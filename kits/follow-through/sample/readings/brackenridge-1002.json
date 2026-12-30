@@ -1,0 +1,60 @@
+{
+  "call": "C-2027-02-02-1000",
+  "seal": "t1t7n2",
+  "by": "Written by hand for the sample. No AI made it",
+  "recording": {
+    "asked": "Is it all right if I record this, so I don't miss anything?",
+    "yes": {
+      "Shivon": "Yes, that's fine."
+    },
+    "all_said_yes": true,
+    "why": ""
+  },
+  "people": {
+    "Dana": "dana@larkspur-events.example",
+    "Shivon": "siobhan@brackenridge.example"
+  },
+  "promises": [
+    {
+      "who": "Dana",
+      "to": "siobhan@brackenridge.example",
+      "what": "send the floor plan with both marquee options",
+      "words": [
+        "I'll send you the floor plan with both marquee options by Thursday.",
+        "Actually, make that Friday for the floor plan."
+      ],
+      "day": "2027-02-05",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": "Shivon",
+      "to": "dana@larkspur-events.example",
+      "what": "send the final guest count",
+      "words": [
+        "Could you send me the final guest count by Wednesday?",
+        "Yes, will do."
+      ],
+      "day": "2027-02-03",
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    },
+    {
+      "who": "Dana",
+      "to": "siobhan@brackenridge.example",
+      "what": "check whether the ramp fits the side door",
+      "words": [
+        "I'll check whether the ramp fits the side door."
+      ],
+      "day": null,
+      "stands": "yes",
+      "heard": true,
+      "safe": true,
+      "why": ""
+    }
+  ]
+}

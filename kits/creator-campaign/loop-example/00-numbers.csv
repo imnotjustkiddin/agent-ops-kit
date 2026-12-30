@@ -1,0 +1,11 @@
+name,value,what it means
+budget,6000,Everything the campaign may cost
+weeks,6,How long it runs
+seats,40,Seats in one class
+now,12,Check-ins on a normal Saturday before the campaign
+goal,32,Check-ins on the last Saturday
+price,45,What a customer pays for one seat
+left_per_seat,30,What is left from that price after parts and materials
+weekly_cost_after,100,Extra cost each week if it carries on. Here it is the class helper
+check_week,3,The week you stop and look
+check_under,18,Under this many that week and you do what the measurement plan says

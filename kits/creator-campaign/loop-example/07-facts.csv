@@ -1,0 +1,6 @@
+id,fact,proof,checked_by,checked_on,good_until
+NAME,Loop,The sign over the door,Sam,2027-01-11,
+F1,Saturdays at Loop,The class list for January to March,Sam,2027-01-11,2027-03-31
+F2,The tool kits are free to borrow,Sam lends 14 and nobody pays,Sam,2027-01-11,2027-03-31
+F3,A seat in the class is $45,The price list,Sam,2027-01-11,2027-03-31
+F4,You can bring any bike,Asked both mechanics,Sam,2027-01-25,2027-03-31

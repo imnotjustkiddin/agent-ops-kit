@@ -1,0 +1,24 @@
+{
+  "name": "Juniper Bakery message helper",
+  "cases": ["cases/cases.csv", "cases/more-cases.jsonl"],
+  "context": "data/policy.md",
+  "practice_date": "2026-12-16",
+  "signers": ["Mara"],
+  "approval_days": 90,
+  "gate": {
+    "min_cases": 20,
+    "min_pass_rate": 0.9,
+    "max_newly_broken": 0,
+    "people_max_drop": 0.3,
+    "people_required": false
+  },
+  "people": { "sample": 10 },
+  "judge": { "provider": "off", "use_in_gate": false, "min_agreement": 0.8, "min_compared": 20, "min_bad": 30, "max_output_tokens": 2000 },
+  "collect": { "max_output_tokens": 2000 },
+  "limits": { "cost_ceiling_usd": 1.00, "attempts": 3, "seconds_per_call": 120 },
+  "providers": {
+    "stand-in": { "model": "stand-in", "usd_per_million_input": 0, "usd_per_million_output": 0 },
+    "anthropic": { "model": "claude-opus-5-6", "effort": "low", "usd_per_million_input": 4, "usd_per_million_output": 20, "prices_checked": "2026-12-24" },
+    "openai-compatible": { "base_url": "http://localhost:11434/v1", "model": "", "token_limit_field": "max_tokens", "reasoning_effort": "none", "usd_per_million_input": 0, "usd_per_million_output": 0, "prices_checked": "0 is right only for a model on your own computer" }
+  }
+}

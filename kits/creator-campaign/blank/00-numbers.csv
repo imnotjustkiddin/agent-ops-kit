@@ -1,0 +1,11 @@
+name,value,what it means
+budget,,Everything the campaign may cost
+weeks,,How long it runs
+seats,,The most you can serve in one week
+now,,How many you get in a normal week today
+goal,,How many you want in the last week
+price,,What a customer pays for one
+left_per_seat,,What is left from that price after the direct costs of serving them
+weekly_cost_after,,Extra cost each week if it carries on. Write 0 if there is none
+check_week,,The week you stop and look. Halfway is usual
+check_under,,Under this many that week and you do what the measurement plan says

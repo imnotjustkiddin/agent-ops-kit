@@ -1,0 +1,7 @@
+source,results_column,first_heard
+Creator 1,from_creator_1,
+Creator 2,from_creator_2,
+Paid ads,from_ads,
+Email,from_email,
+A friend,,
+Can't remember or no code,no_code,

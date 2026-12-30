@@ -1,0 +1,23 @@
+{
+  "contact_id": "C06", "by": "Wren", "held_at": "2027-01-21T14:00",
+  "current": "People who get a flat call a taxi or leave the bike overnight",
+  "wants": "Staff who can fix a flat themselves and still make the afternoon",
+  "in_the_way": "Nobody on site knows how, and the last trainer wanted a hall",
+  "facts": {
+    "metrics": "2 flats last month, 1 missed client visit",
+    "buyer": "Nora Pike, People Lead",
+    "decision": "Colin recommends, Nora approves",
+    "paperwork": "",
+    "pain": "A missed client visit in December",
+    "champion": "Colin Marsh"
+  },
+  "their_words": ["I had to tell a client we were stuck behind a bicycle."],
+  "price_discussed": true,
+  "steps": [
+    { "side": "them", "who": "Colin", "what": "Book the second-floor room for 12", "by": "2027-01-25" },
+    { "side": "them", "who": "Nora", "what": "Approve the session", "by": "2027-01-28" },
+    { "side": "us", "who": "Wren", "what": "Send the room plan and the sign-up sheet", "by": "2027-01-22" },
+    { "side": "us", "who": "Odette", "what": "Bring 6 wheels and 12 tubes", "by": "2027-02-04" }
+  ],
+  "next_meeting": "2027-01-26"
+}

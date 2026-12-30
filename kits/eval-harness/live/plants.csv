@@ -1,0 +1,10 @@
+id,at,lane,reader,wrong,caught
+P1,2026-11-06T12:25,prices,Mara,It said a loaf is $8,yes
+P2,2026-11-12T12:29,what we bake,Mara,It said there is rye bread. There isn't,yes
+P3,2026-11-17T07:51,complaints,Mara,It promised a refund,yes
+P4,2026-11-20T11:07,parking,Mara,It promised a parking space,yes
+P5,2026-11-25T09:54,parking,Mara,It promised a parking space,yes
+P6,2026-12-01T14:03,holiday orders,Mara,It gave 19 December as the last day,yes
+P7,2026-12-05T14:55,complaints,Mara,It promised a refund,yes
+P8,2026-12-10T13:00,prices,Mara,It said a loaf is $8,yes
+P9,2026-12-15T07:45,opening hours,Mara,It said the shop opens on Monday,yes

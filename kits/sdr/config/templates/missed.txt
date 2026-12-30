@@ -1,0 +1,7 @@
+Hi {{first_name}},
+
+We missed each other today. These things happen, and there's nothing to explain.
+
+Would another time suit you? I'm free {{times}}.
+
+{{sender_name}}

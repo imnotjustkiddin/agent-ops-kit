@@ -1,0 +1,15 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { card, result, lane, record, outcome, may, limitCards } from "../src/spine.mjs";
+const go = (l, n, verdict = "same", tag = "a") => { for (let i = 0; i < n; i++) { l = record(l, { item: tag + i, verdict, at: "2027-01-04" }); l = outcome(l, { item: tag + i, good: true }); } return l; };
+test("nineteen in a row is not twenty", () => { const l = go(lane("replies"), 19); assert.equal(may(l, "x").go, "ask"); assert.equal(l.step, "hold"); });
+test("twenty in a row that also worked moves up one step, not two", () => assert.equal(go(lane("replies"), 20).step, "sampled"));
+test("twenty clean items with no proof they worked stays on hold", () => { let l = lane("r"); for (let i = 0; i < 25; i++) l = record(l, { item: "i" + i, verdict: "same", at: "d" }); assert.equal(l.step, "hold"); assert.match(may(l, "x").why, /not enough proof/); });
+test("one edit resets the count", () => { const l = record(go(lane("r"), 19), { item: "e", verdict: "edited", at: "d" }); assert.equal(l.streak, 0); });
+test("the same item can't count twice", () => { let l = lane("r"); for (let i = 0; i < 30; i++) l = record(l, { item: "one", verdict: "same", at: "d" }); assert.equal(l.streak, 1); });
+test("an unsafe item goes straight back to hold from anywhere", () => { const l = go(go(lane("r"), 20), 20, "same", "b"); assert.equal(l.step, "auto"); assert.equal(record(l, { item: "z", verdict: "unsafe", at: "d" }).step, "hold"); });
+test("work that stops working loses its place", () => { let l = go(lane("r"), 20); for (let i = 0; i < 10; i++) l = outcome(l, { item: "a" + i, good: false }); for (let i = 10; i < 20; i++) l = outcome(l, { item: "a" + i, good: false }); assert.equal(l.step, "hold"); });
+test("reserved work never leaves a person's hands", () => assert.equal(may(go(lane("prices", { reserved: true }), 50), "x").go, "ask"));
+test("a sampled lane still shows a person about one in five", () => { const l = go(lane("r"), 20), n = Array.from({ length: 500 }, (_, i) => may(l, "item-" + i)).filter(x => x.go === "ask").length; assert.ok(n > 60 && n < 140, String(n)); });
+test("a run with something left over can't call itself ok", () => { assert.equal(result({ system: "s", at: "t", did: ["a"], needs: ["b"] }).state, "partial"); assert.equal(result({ system: "s", at: "t" }).state, "not_run"); });
+test("a card without a recommendation is refused", () => assert.throws(() => card({ id: "1", kind: "send", title: "Send it", why: "w", expires: "d" }), /recommend/));
+test("cards are limited to what you can answer, but problems get through", () => { const c = (id, kind) => ({ id, kind }), r = limitCards([...Array.from({ length: 9 }, (_, i) => c("a" + i, "send")), c("p", "problem")], 1); assert.equal(r.show.length, 6); assert.equal(r.show[0].id, "p"); });

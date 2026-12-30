@@ -1,0 +1,967 @@
+{
+  "about": "Every part of the system, on one page. Each has its own job, the things you can change, and a test for A+. The bars are house rules to start from, except spam reports, which follow Gmail's advice. Set your own before you look at results.",
+  "shared_files": {
+    "clock.mjs": "Dates",
+    "demo.mjs": "Plays the sample month",
+    "yes.mjs": "Whose yes counts, for which words, and for how long"
+  },
+  "parts": [
+    {
+      "id": "research",
+      "name": "Research",
+      "job": "Turns approved notes into rules",
+      "files": [
+        "research.mjs"
+      ],
+      "feeds": [
+        "find",
+        "write"
+      ],
+      "variables": [
+        {
+          "name": "Who we can reach",
+          "at": "market-notes.csv > area"
+        },
+        {
+          "name": "Company size",
+          "at": "market-notes.csv > size"
+        },
+        {
+          "name": "Proof each note needs",
+          "at": null,
+          "fixed": "A source, a link, a date and a grade. Drop one and guesses become rules"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Share of rules in use that name a source",
+        "need": 1,
+        "at_least": 1
+      },
+      "could_use": [
+        "A long research chat in Claude or ChatGPT",
+        "Your own order book and notes"
+      ]
+    },
+    {
+      "id": "find",
+      "name": "Find companies",
+      "job": "Keeps the companies that fit",
+      "files": [
+        "score.mjs"
+      ],
+      "feeds": [
+        "signals"
+      ],
+      "variables": [
+        {
+          "name": "Pass score",
+          "at": "customer-profile.json > pass_score"
+        },
+        {
+          "name": "Points for each rule",
+          "at": "customer-profile.json > rules.1.points"
+        },
+        {
+          "name": "Where the list comes from",
+          "at": "adapters.json > accounts"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the companies looked at, how many fit?",
+        "at_least": 0.6,
+        "need": 50,
+        "step": 1
+      },
+      "could_use": [
+        "Apollo",
+        "Clay",
+        "A list your AI researches, with links"
+      ]
+    },
+    {
+      "id": "signals",
+      "name": "Reasons to write now",
+      "job": "Finds a dated public fact about each company",
+      "files": [
+        "score.mjs"
+      ],
+      "feeds": [
+        "people",
+        "write",
+        "learn"
+      ],
+      "variables": [
+        {
+          "name": "How fresh it has to be",
+          "at": "market-notes.csv > signal_days"
+        },
+        {
+          "name": "Which kinds of news count",
+          "at": "market-notes.csv > avoid_signals"
+        },
+        {
+          "name": "Points for a reason",
+          "at": "customer-profile.json > rules.3.points"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the companies that fit, how many have a fresh reason?",
+        "at_least": 0.5,
+        "need": 50,
+        "step": 2
+      },
+      "could_use": [
+        "Company news pages",
+        "Google Alerts",
+        "Job boards"
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Pattern study",
+      "job": "Finds the openings this buyer reads",
+      "files": [
+        "study.mjs"
+      ],
+      "feeds": [
+        "posts"
+      ],
+      "variables": [
+        {
+          "name": "How far above normal counts",
+          "at": "code > study.times"
+        },
+        {
+          "name": "Posts needed from an account",
+          "at": "code > study.min_posts"
+        },
+        {
+          "name": "Different accounts needed",
+          "at": "code > study.min_accounts"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Openings seen working in two or more accounts",
+        "need": 1,
+        "at_least": 1
+      },
+      "could_use": [
+        "An hour of reading, by hand"
+      ]
+    },
+    {
+      "id": "posts",
+      "name": "Each rep's page",
+      "job": "Turns a rep's own story into a post",
+      "files": [
+        "content.mjs",
+        "slides.mjs"
+      ],
+      "feeds": [
+        "trust"
+      ],
+      "variables": [
+        {
+          "name": "Posting days",
+          "at": "reps.json > post_days",
+          "just_fix": "Queue a week of posts at once, so a busy day doesn't leave a gap"
+        },
+        {
+          "name": "Posting time",
+          "at": "reps.json > post_time"
+        },
+        {
+          "name": "Words two posts may share",
+          "at": "reps.json > overlap_limit"
+        },
+        {
+          "name": "First slide",
+          "at": null,
+          "by": "The rep's story and the winning opening",
+          "best_for_tests": true
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the posts due, how many went live on their day?",
+        "at_least": 0.9,
+        "need": 20
+      },
+      "could_use": [
+        "Buffer",
+        "The LinkedIn page itself"
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "Credibility gate",
+      "job": "Holds invites until there's something to read",
+      "files": [
+        "content.mjs"
+      ],
+      "feeds": [
+        "linkedin"
+      ],
+      "variables": [
+        {
+          "name": "Live posts needed",
+          "at": "reps.json > posts_needed_before_invites"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Invites sent from a page with too few posts",
+        "need": 1,
+        "at_most": 0
+      },
+      "could_use": [
+        "The rule itself. It needs no tool"
+      ]
+    },
+    {
+      "id": "people",
+      "name": "Find and check people",
+      "job": "Finds one right person and a working address",
+      "files": [
+        "pipeline.mjs",
+        "facts.mjs"
+      ],
+      "feeds": [
+        "nogo",
+        "write",
+        "records"
+      ],
+      "variables": [
+        {
+          "name": "Job titles",
+          "at": "campaign.json > roles_wanted"
+        },
+        {
+          "name": "Oldest address check, in days",
+          "at": "campaign.json > verification_max_age_days"
+        },
+        {
+          "name": "People at one company",
+          "at": "campaign.json > max_contacts_per_account"
+        },
+        {
+          "name": "Countries",
+          "at": "campaign.json > countries_allowed",
+          "fixed": "Add one only after legal advice"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the companies with a reason, how many gave us a checked person?",
+        "at_least": 0.7,
+        "need": 50,
+        "step": 3
+      },
+      "could_use": [
+        "Apollo or Clay to find",
+        "Hunter to look up",
+        "Bouncer or ZeroBounce to check"
+      ]
+    },
+    {
+      "id": "nogo",
+      "name": "Do-not-contact list",
+      "job": "Stops a message to anyone who said no",
+      "files": [
+        "suppress.mjs",
+        "never.mjs",
+        "keep.mjs",
+        "gate.mjs",
+        "crm.mjs"
+      ],
+      "feeds": [
+        "write",
+        "send",
+        "door"
+      ],
+      "variables": [
+        {
+          "name": "What counts as a no",
+          "at": null,
+          "fixed": "Anything that might be one"
+        },
+        {
+          "name": "When it's read",
+          "at": null,
+          "fixed": "At the draft, and again the moment anything goes out, right after the inbox"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Messages to somebody on the list",
+        "need": 1,
+        "at_most": 0,
+        "safety": true
+      },
+      "could_use": [
+        "One list that every tool reads"
+      ]
+    },
+    {
+      "id": "write",
+      "name": "Write",
+      "job": "Drafts each message from facts",
+      "files": [
+        "pipeline.mjs",
+        "copycheck.mjs"
+      ],
+      "feeds": [
+        "bar"
+      ],
+      "variables": [
+        {
+          "name": "The reason for writing",
+          "at": "market-notes.csv > avoid_signals",
+          "evidence": "signal"
+        },
+        {
+          "name": "Opening line",
+          "at": "templates/first.txt"
+        },
+        {
+          "name": "The question",
+          "at": "templates/first.txt"
+        },
+        {
+          "name": "What the follow-up teaches",
+          "at": "market-notes.csv > insight"
+        },
+        {
+          "name": "Longest message, in words",
+          "at": "sequence.json > max_words"
+        },
+        {
+          "name": "Phrases never used",
+          "at": "sequence.json > banned_phrases",
+          "fixed": "Take one out only with a reason"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the people written to, how many wrote a real reply?",
+        "at_least": 0.04,
+        "need": 200,
+        "step": 6
+      },
+      "could_use": [
+        "Claude or ChatGPT, with your own examples"
+      ]
+    },
+    {
+      "id": "bar",
+      "name": "Copy tests and a person's yes",
+      "job": "Refuses a weak draft, then asks a person",
+      "files": [
+        "bar.mjs"
+      ],
+      "feeds": [
+        "send"
+      ],
+      "variables": [
+        {
+          "name": "Tests a draft must pass",
+          "at": "copy-bar.json > tests"
+        },
+        {
+          "name": "Sentences a cold note may use",
+          "at": "copy-bar.json > lines"
+        },
+        {
+          "name": "Whose yes counts",
+          "at": null,
+          "fixed": "A named person, for the exact words"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the drafts checked, how many passed first time?",
+        "at_least": 0.9,
+        "need": 50,
+        "step": 4
+      },
+      "could_use": [
+        "A second AI chat that hasn't seen the first",
+        "A person"
+      ]
+    },
+    {
+      "id": "mailbox",
+      "name": "Mailbox health",
+      "job": "Lets a mailbox send only what it has earned",
+      "files": [
+        "mailbox.mjs"
+      ],
+      "feeds": [
+        "send"
+      ],
+      "variables": [
+        {
+          "name": "How fast a new mailbox grows",
+          "at": "mailboxes.json > ramp"
+        },
+        {
+          "name": "Bounces that stop it",
+          "at": "mailboxes.json > most_bounced"
+        },
+        {
+          "name": "Spam reports that stop it",
+          "at": "mailboxes.json > most_spam",
+          "fixed": "Gmail's own advice. Only go lower"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the messages sent, how many arrived?",
+        "at_least": 0.97,
+        "need": 100,
+        "step": 5,
+        "safety": true
+      },
+      "could_use": [
+        "Google Postmaster Tools",
+        "Your domain's SPF, DKIM and DMARC records",
+        "The report in your sending tool"
+      ]
+    },
+    {
+      "id": "send",
+      "name": "Send",
+      "job": "Sends approved email, slowly",
+      "files": [
+        "pipeline.mjs",
+        "sendgate.mjs"
+      ],
+      "feeds": [
+        "desk",
+        "records",
+        "mailbox"
+      ],
+      "variables": [
+        {
+          "name": "Emails a day",
+          "at": "sending.json > daily_cap"
+        },
+        {
+          "name": "Minutes between emails",
+          "at": "sending.json > minutes_between"
+        },
+        {
+          "name": "Days before the follow-up",
+          "at": "sequence.json > steps.1.wait_days"
+        },
+        {
+          "name": "Hours",
+          "at": "sending.json > window.start"
+        },
+        {
+          "name": "Stop switch",
+          "at": null,
+          "fixed": "It has to work every time"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Messages sent with no yes on record",
+        "need": 1,
+        "at_most": 0,
+        "safety": true
+      },
+      "could_use": [
+        "lemlist",
+        "Your own mailbox, by hand"
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn steps",
+      "job": "Tells each rep what to do by hand",
+      "files": [
+        "touches.mjs"
+      ],
+      "feeds": [
+        "desk"
+      ],
+      "variables": [
+        {
+          "name": "Invites a day",
+          "at": "reps.json > invites_per_day"
+        },
+        {
+          "name": "Days after the email",
+          "at": "sequence.json > linkedin.invite.wait_days"
+        },
+        {
+          "name": "The invite note",
+          "at": "templates/invite.txt"
+        },
+        {
+          "name": "Who presses the button",
+          "at": null,
+          "fixed": "The rep. The account is theirs"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the invites sent, how many were accepted?",
+        "at_least": 0.3,
+        "need": 50
+      },
+      "could_use": [
+        "A to-do list in your CRM",
+        "The LinkedIn app"
+      ]
+    },
+    {
+      "id": "door",
+      "name": "The front door",
+      "job": "Catches people who write to us first",
+      "files": [
+        "door.mjs"
+      ],
+      "feeds": [
+        "desk",
+        "book"
+      ],
+      "variables": [
+        {
+          "name": "Who gets it",
+          "at": "reps.json > reps.0.industries",
+          "just_fix": "Name one person each day who answers the front door"
+        },
+        {
+          "name": "Hours to answer",
+          "at": "desk.json > answer_inbound_within_hours"
+        },
+        {
+          "name": "What the form asks",
+          "at": null,
+          "by": "Name, company and one question"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the people who wrote first, how many got an answer inside the hour?",
+        "at_least": 0.9,
+        "need": 20
+      },
+      "could_use": [
+        "The form on your site",
+        "Calendly or Google Calendar booking pages",
+        "Introductions, written down"
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "Reply desk",
+      "job": "Keeps a reply until its answer has gone",
+      "files": [
+        "desk.mjs",
+        "inbox.mjs",
+        "replies.mjs",
+        "reading.mjs"
+      ],
+      "feeds": [
+        "voice",
+        "ladder",
+        "book"
+      ],
+      "variables": [
+        {
+          "name": "How often it looks",
+          "at": "desk.json > desk_must_run_every_hours",
+          "just_fix": "Have the desk look every hour"
+        },
+        {
+          "name": "Hours to answer",
+          "at": "desk.json > answer_within_hours"
+        },
+        {
+          "name": "The move for each kind",
+          "at": "reply-moves.json > kinds.later.move"
+        },
+        {
+          "name": "What always goes to a person",
+          "at": "desk.json > always_a_person",
+          "fixed": "Price, legal and medical never move off it"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the replies, how many were answered in time?",
+        "at_least": 0.95,
+        "need": 20
+      },
+      "could_use": [
+        "Gmail connected to Claude or ChatGPT",
+        "The inbox in your sending tool"
+      ]
+    },
+    {
+      "id": "voice",
+      "name": "Voice and answers",
+      "job": "Learns each rep's words and saves answers",
+      "files": [
+        "voice.mjs"
+      ],
+      "feeds": [
+        "desk",
+        "write"
+      ],
+      "variables": [
+        {
+          "name": "Times seen before it's a rule",
+          "at": null,
+          "by": "Two",
+          "fixed": "Once could be a mood"
+        },
+        {
+          "name": "Answers on file",
+          "at": "answers.json"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the drafts, how many went out with no edit?",
+        "at_least": 0.8,
+        "need": 20
+      },
+      "could_use": [
+        "Your sent mail",
+        "A page of approved answers"
+      ]
+    },
+    {
+      "id": "ladder",
+      "name": "Twenty in a row",
+      "job": "Decides which messages need less checking",
+      "files": [
+        "ladder.mjs",
+        "spine.mjs"
+      ],
+      "feeds": [
+        "desk",
+        "send"
+      ],
+      "variables": [
+        {
+          "name": "Clean sends in a row",
+          "at": "code > ladder.bar"
+        },
+        {
+          "name": "Who signs before a kind goes alone",
+          "at": null,
+          "fixed": "The owner, by name, for 30 days. A count is never enough"
+        },
+        {
+          "name": "One in how many is still read",
+          "at": "code > ladder.sampleEvery"
+        },
+        {
+          "name": "Endings we have to know",
+          "at": "code > ladder.outcomesNeeded"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Unsafe messages that got out",
+        "need": 1,
+        "at_most": 0,
+        "safety": true
+      },
+      "could_use": [
+        "A tally anyone can read"
+      ]
+    },
+    {
+      "id": "book",
+      "name": "Book",
+      "job": "Offers free times and proves the booking",
+      "files": [
+        "booking.mjs"
+      ],
+      "feeds": [
+        "show"
+      ],
+      "variables": [
+        {
+          "name": "Times offered",
+          "at": "desk.json > offer_at"
+        },
+        {
+          "name": "Number of days offered",
+          "at": "desk.json > offer_days"
+        },
+        {
+          "name": "Length of the call",
+          "at": "desk.json > meeting_minutes"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the people who wanted to talk, how many booked?",
+        "at_least": 0.7,
+        "need": 20,
+        "step": 8
+      },
+      "could_use": [
+        "Google Calendar",
+        "Calendly"
+      ]
+    },
+    {
+      "id": "show",
+      "name": "Turn up",
+      "job": "Reminds people, and handles a missed call",
+      "files": [
+        "meetings.mjs"
+      ],
+      "feeds": [
+        "call"
+      ],
+      "variables": [
+        {
+          "name": "When the reminder goes",
+          "at": null,
+          "by": "The working day before"
+        },
+        {
+          "name": "Missed calls before we stop",
+          "at": "desk.json > stop_after_missed_calls"
+        },
+        {
+          "name": "Days from yes to the call",
+          "at": null,
+          "by": "Offer the next few days, not next month"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the calls booked, how many happened?",
+        "at_least": 0.85,
+        "need": 20,
+        "step": 9
+      },
+      "could_use": [
+        "Calendar reminders",
+        "A note from the rep"
+      ]
+    },
+    {
+      "id": "call",
+      "name": "The call",
+      "job": "Prepares the rep and drafts the recap",
+      "files": [
+        "handoff.mjs",
+        "stages.mjs"
+      ],
+      "feeds": [
+        "care",
+        "learn"
+      ],
+      "variables": [
+        {
+          "name": "What to find out",
+          "at": null,
+          "by": "Six buying facts"
+        },
+        {
+          "name": "The first sentence",
+          "at": null,
+          "by": "The rep"
+        },
+        {
+          "name": "Who takes the call",
+          "at": null,
+          "fixed": "A person"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the calls held, how many ended in a plan both sides agreed?",
+        "at_least": 0.5,
+        "need": 20,
+        "step": 10
+      },
+      "could_use": [
+        "Your notes",
+        "A transcript, if everyone says yes"
+      ]
+    },
+    {
+      "id": "care",
+      "name": "Look after customers",
+      "job": "Finds what we did last time",
+      "files": [
+        "cases.mjs"
+      ],
+      "feeds": [
+        "learn"
+      ],
+      "variables": [
+        {
+          "name": "How alike a case must be",
+          "at": null,
+          "by": "The match score in cases.mjs"
+        },
+        {
+          "name": "Old mail it may read",
+          "at": "adapters.json > history"
+        }
+      ],
+      "bar": {
+        "kind": "rate",
+        "asks": "Of the past cases, how many say how it ended?",
+        "at_least": 0.8,
+        "need": 20
+      },
+      "could_use": [
+        "Old mail and call notes, with permission"
+      ]
+    },
+    {
+      "id": "records",
+      "name": "One set of records",
+      "job": "Checks that every tool tells the same story",
+      "files": [
+        "pipeline.mjs",
+        "files.mjs"
+      ],
+      "feeds": [
+        "learn",
+        "alarm"
+      ],
+      "variables": [
+        {
+          "name": "Where customer records live",
+          "at": "adapters.json > crm"
+        },
+        {
+          "name": "What wins when two records differ",
+          "at": null,
+          "fixed": "What a person typed"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Records that don't match",
+        "need": 1,
+        "at_most": 0
+      },
+      "could_use": [
+        "Attio, HubSpot or a spreadsheet"
+      ]
+    },
+    {
+      "id": "alarm",
+      "name": "The alarm",
+      "job": "Says what should have happened and didn't",
+      "files": [
+        "health.mjs",
+        "report.mjs",
+        "pages.mjs"
+      ],
+      "feeds": [
+        "desk"
+      ],
+      "variables": [
+        {
+          "name": "Hours of quiet before it rings",
+          "at": "desk.json > desk_must_run_every_hours"
+        },
+        {
+          "name": "Who hears it",
+          "at": "campaign.json > sender.owner"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Hours since the desk last ran, against its limit",
+        "need": 1,
+        "at_most": 1
+      },
+      "could_use": [
+        "A scheduled task that reports even when all is well"
+      ]
+    },
+    {
+      "id": "money",
+      "name": "What it costs",
+      "job": "Works out the price of a call and a customer",
+      "files": [
+        "money.mjs"
+      ],
+      "feeds": [
+        "learn"
+      ],
+      "variables": [
+        {
+          "name": "What an hour is worth",
+          "at": "money.json > an_hour_costs"
+        },
+        {
+          "name": "What a customer is worth",
+          "at": "money.json > a_customer_is_worth"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Cost of a customer, as a share of what one is worth",
+        "need": 1,
+        "at_most": 1
+      },
+      "could_use": [
+        "Your invoices",
+        "An honest guess at hours"
+      ]
+    },
+    {
+      "id": "learn",
+      "name": "Learn",
+      "job": "Finds the weakest part and proposes one change",
+      "files": [
+        "learn.mjs",
+        "engine.mjs",
+        "trial.mjs"
+      ],
+      "feeds": [
+        "research",
+        "signals",
+        "write"
+      ],
+      "variables": [
+        {
+          "name": "People before we judge",
+          "at": "learning.json > working.reached"
+        },
+        {
+          "name": "Changes at one time",
+          "at": null,
+          "fixed": "One. Two at once and you can't tell which did it"
+        },
+        {
+          "name": "Who approves",
+          "at": null,
+          "fixed": "A person"
+        }
+      ],
+      "bar": {
+        "kind": "guard",
+        "asks": "Rules changed with nobody's name on them",
+        "need": 1,
+        "at_most": 0
+      },
+      "could_use": [
+        "This page, once a month"
+      ]
+    }
+  ]
+}

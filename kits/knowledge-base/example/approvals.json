@@ -1,0 +1,57 @@
+{
+ "about.md": {
+  "mark": "801a981a5c12f379",
+  "by": "Mara",
+  "on": "2026-12-01"
+ },
+ "allergens.md": {
+  "mark": "ecd68e7e08058783",
+  "by": "Mara",
+  "on": "2026-12-01",
+  "rule": "2026-12-01"
+ },
+ "decisions.md": {
+  "mark": "6e841e96bb1cf818",
+  "by": "Mara",
+  "on": "2026-12-01"
+ },
+ "holiday-orders.md": {
+  "mark": "a67b5cf47ee32fb6",
+  "by": "Mara",
+  "on": "2026-12-01",
+  "rule": "2026-12-01"
+ },
+ "hours.md": {
+  "mark": "a18d583899da8331",
+  "by": "Mara",
+  "on": "2026-12-01"
+ },
+ "how-to/close-the-shop.md": {
+  "mark": "7199572398170431",
+  "by": "Mara",
+  "on": "2026-11-20",
+  "rule": "2026-11-20"
+ },
+ "how-to/open-the-shop.md": {
+  "mark": "079ca26cae78ab6e",
+  "by": "Mara",
+  "on": "2026-11-20",
+  "rule": "2026-11-20"
+ },
+ "prices.md": {
+  "mark": "9b8482fda4b6c4b0",
+  "by": "Mara",
+  "on": "2026-12-01"
+ },
+ "refunds.md": {
+  "mark": "3ff55a955a32e7d5",
+  "by": "Mara",
+  "on": "2026-12-01",
+  "rule": "2026-12-01"
+ },
+ "suppliers.md": {
+  "mark": "d501ee6c153d04da",
+  "by": "Mara",
+  "on": "2026-12-01"
+ }
+}

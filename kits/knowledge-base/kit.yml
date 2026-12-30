@@ -1,0 +1,50 @@
+id: knowledge-base
+title: Company brain
+line: ai
+level: building
+order: 7
+promise: One place for what your business knows. It decides what gets in, keeps decisions, facts and rules apart, answers with the source or names a person to ask, and sits an exam every week.
+status: Working code
+does:
+  - Tests what you heard before it gets in, and leaves out news, maybes, passwords and orders from outside
+  - Keeps decisions, current facts and rules in separate pages, each with a source, a date and an owner
+  - Follows one fixed order for which source wins, and sends the loser to the page's owner
+  - Answers with the file and heading it came from, or says "Not in the brain" and names who to ask
+  - Reads out the whole section on topics you mark as risky, and refuses when that page is late or unchecked
+  - Keeps nobody's words in its log or report, questions included, until a person you named has read them
+  - Ties a yes to the exact words. Change a rules page and it stops being used. Change any page and it stays out of the shared file until someone reads it
+  - Marks finding the page and giving the right answer apart, for its own reader or for your assistant
+  - Finds overdue pages, broken links, and prices, times and dates that disagree
+  - Packs approved pages into one file for ChatGPT, Claude or Gemini
+doesnt:
+  - Listen to your meetings or chats. You give it a file of what was heard
+  - Tell you whether a page is true, only where it came from and whether it's in date
+  - Understand meaning. The search and the exam both match words, so its own reader turns away many fair questions
+  - Lock a page. Managers' pages need their own folder, with its own sharing settings
+  - Spot a private story, a code in plain words, or a rule told as a fact. A person reads each item, and nothing files itself
+  - Prove who typed a name. The report shows every yes, so you can look for ones you don't remember
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "Three questions people keep asking you, and an hour to answer them properly"
+cost: The kit is free. Your AI's plan does the work.
+time: 10 minutes to watch the sample day, about an hour for your first three pages
+course: retrieval
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the report for me. Tell me in plain language why it found more pages than it answered questions, and why the fresh score didn't move. Then interview me, one question at a time, about the three things people ask me most, and write my answers as draft pages. Ask where each fact came from and whether anyone checked it. Put anything I don't know under Not decided yet. Then help me write 20 exam questions from things people really asked, with 4 that have no answer and 5 marked fresh. Don't guess, don't make a page current until I say so, and never turn on a rule for me. Finish by checking the pages, running the exam and listing what's left. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts when somebody says something worth keeping and ends when somebody else gets the right answer from it, months later, with the source.
+  stages:
+    - { t: Hear it, does: "A list of what was said, by whom and where. You type it, or an assistant writes it from your notes.", hands: "Who, when and where. Nobody can work those out later, and the source order depends on them.", is: you }
+    - { t: Does it deserve a place?, does: "Would someone ask why in three months? Costly to work out again? A choice or a fact, and not how something is going? Passwords are refused, and a person reads the rest before any words are kept.", hands: "Only what passes, with the reason. Everything else is left out on purpose, and listed.", is: kit }
+    - { t: Give it a shape, does: "A decision is dated and never edited. A register says how things are now. A rule is what people and agents must do. They never share a page.", hands: "The shape, which decides whether new text is added, replaces the old, or waits for a yes.", is: kit }
+    - { t: Settle who wins, does: "When what you heard and the page disagree, one fixed order decides. It isn't argued again each time.", hands: "The winner, and a card so the loser gets fixed.", is: kit }
+    - { t: Say yes, does: "A person files it, fixes the wording or turns it down. Only the people you name can, and only by hand can they turn on a rule.", hands: "A name and a date, for those exact words.", is: you }
+    - { t: Write it once, does: "Each thing has one address, the file and the heading. Writing it twice gives you one section.", hands: "The address, and the text that was there before.", is: kit }
+    - { t: Answer with the source, does: "It names the file and heading, and warns you if the page is overdue or nobody checked it. No page means no answer, and a name to ask.", hands: "The answer and its address, so anyone can check it and the exam can mark it.", is: kit }
+    - { t: Sit the exam, does: "Real questions with known answers, marked twice. Did it find the page? Did it give the right answer?", hands: "Each miss with its cause, because a page nobody can find and a page nobody can read need different repairs.", is: kit }
+    - { t: Fix the pages, does: "The owner rewrites the section behind each miss. Some questions are kept fresh, and nobody fixes a page for those.", hands: "Better pages, and a second exam to prove it.", is: you }
+    - { t: Ring when it goes stale, does: "Overdue pages, facts that disagree and an exam nobody ran.", hands: "One card for each, with the owner's name on it.", is: kit }
+    - { t: Listen for itself, does: "Reading your meeting notes or one chat channel, with read-only access. GOING-LIVE.md says what to prove first.", hands: "The same list you typed by hand, so nothing else changes.", is: later }
+  loop: Every new fact brings its own exam question, and every miss names the page to fix. So the exam grows with the brain, and you find out it's getting worse before your customers do.
+  honest: "My company keeps its rules and decisions in one. The search over it is still an experiment. In this kit the bakery, its pages and everyone who works there are made up. The code is real, and written fresh for the kit."
+shots: [desk-exam, desk-heard]

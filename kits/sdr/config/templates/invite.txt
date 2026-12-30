@@ -1,0 +1,1 @@
+Hi {{first_name}}, we teach flat tire repair at workplaces in Marlow. I read about {{company}} and what you're doing for people who ride in, and I'd like to follow along. {{sender_name}}, Loop

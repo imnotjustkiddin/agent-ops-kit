@@ -1,0 +1,20 @@
+{
+  "pretend_today": "2026-12-10",
+  "can_enact": ["Mara"],
+  "same_meaning": [
+    ["price", "cost", "charge"],
+    ["refund", "money"],
+    ["close", "closing", "shut"],
+    ["till", "register", "drawer"],
+    ["buy", "sell"],
+    ["bread", "loaf"],
+    ["start", "dead", "broken"],
+    ["add", "short", "balance"],
+    ["custom", "birthday", "wedding"]
+  ],
+  "careful": [
+    {"topic": "gluten", "words": ["gluten", "wheat", "celiac", "coeliac"], "page": "allergens.md", "heading": "Gluten", "who": "Mara"},
+    {"topic": "allergies", "words": ["allergy", "allergic", "allergen", "nut", "peanut", "almond", "sesame", "dairy", "milk", "egg", "soy"], "page": "allergens.md", "heading": "Nuts and other allergens", "who": "Mara"},
+    {"topic": "somebody ill or hurt", "words": ["sick", "ill", "hurt", "vomit", "throwing up", "swelling", "throat", "breathe", "choking", "ambulance"], "page": "allergens.md", "heading": "If a customer feels ill", "who": "Mara"}
+  ]
+}

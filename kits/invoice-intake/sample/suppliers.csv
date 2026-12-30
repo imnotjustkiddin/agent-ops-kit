@@ -1,0 +1,7 @@
+supplier_id,name,other_names,email_domain,bank_ending,phone,tax_percent,no_po_up_to,address
+S01,Cedar & Sons Paddles,Cedar and Sons,cedarpaddles.example,4417,555-0111,6.00,,"14 Mill Lane, Marlow 55501"
+S02,Northbay Safety Gear,Northbay Safety,northbaysafety.example,2093,555-0112,6.00,,"3 Harbor Street, Marlow 55501"
+S03,Ropewalk Supply,,ropewalk.example,7750,555-0113,6.00,,"Unit 6, Chandler Yard, Marlow 55502"
+S04,Inkwell Signs,,inkwellsigns.example,3318,555-0114,6.00,,"21 Bridge Street, Marlow 55501"
+S05,Millpond Electric,,millpondelectric.example,8806,555-0115,0.00,400.00,"PO Box 90, Marlow 55501"
+S06,Tillerman Paints,,tillermanpaints.example,5162,555-0116,6.00,,"77 Station Road, Marlow 55502"

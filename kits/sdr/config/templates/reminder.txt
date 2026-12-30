@@ -1,0 +1,7 @@
+Hi {{first_name}},
+
+We're down to talk on {{time}}. It takes 30 minutes. {{why}}
+
+You don't need to prepare anything. If the day has got away from you, tell me and we'll move it.
+
+{{sender_name}}

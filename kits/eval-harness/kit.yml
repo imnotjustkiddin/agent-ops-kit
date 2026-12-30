@@ -1,0 +1,47 @@
+id: eval-harness
+title: Prove-it system
+line: ai
+level: engineering
+order: 4
+promise: Test an AI helper before it goes out, let each kind of work earn its freedom twenty at a time, and take it back the moment something goes wrong.
+status: Working code
+does:
+  - Compares two versions on the same cases, and holds a release until a named person has read every answer that passed
+  - Notices when a rule or a test question changed after somebody signed it, and names the change
+  - Keeps each kind of work on its own ladder, from full review, to 1 in 5 checked, to 1 in 10. Even then, only an exact question and answer that a person marked as fine to repeat can go alone
+  - Asks for twenty in a row unchanged, proof that they worked and a person's signature before each step up
+  - Drops a lane to full review the moment something is unsafe, and raises an alarm when the work changes, stops working or goes quiet
+  - Turns your edits into test cases, and refuses a case that wouldn't have caught the mistake
+  - Writes two reports as web pages, one for a release and one for the ladder
+doesnt:
+  - Know whether an answer is safe or true. It looks for words, and a person has to read the rest
+  - Prove that a helper is safe. Twenty clean in a row still allows a failure rate of up to 13.9%
+  - Know whether something worked until you tell it what working means
+  - Sit inside your helper. It reads a log and says what may go alone. Your own system has to obey it
+  - Call a paid model unless you switch one on
+need:
+  - Claude or ChatGPT on a paid plan, with an app that can open a folder on your computer
+  - Nothing to install yourself. The kit uses Node, which is free, and your AI sets it up after asking
+  - "Twenty real questions people have asked your AI helper, and its answers"
+cost: The kit is free. Collecting answers or judging with a paid model stops at a limit, which starts at $1 a run.
+time: 30 minutes to run the example, an hour or two for your first 20 cases, then weeks of real work to climb
+course: evals
+agent_prompt: "Read START-HERE.md, AGENTS.md and ARCHITECTURE.md in this folder, then get this running for me. I don't use a terminal, so do every technical step yourself and don't give me anything to type. Check what the kit needs and set it up, but ask me before you install anything on my computer. Then run its own tests and its demo, and tell me if anything fails. Open the lanes page for me. Tell me in plain language why version b was held back, why \"what we bake\" was dropped and why \"complaints\" can't climb. Then ask me for real questions people have asked my AI helper and what it answered, up to 30, with names taken out. Show me those answers one at a time and write down what I say is wrong with each. If I have none, say so and start with whatever comes in this week. After that, ask me which mistakes would hurt someone or cost real money, and what rules it must follow. Draft 20 test questions from the answers we read, in a new folder called my-suite, note which real answer each one came from, show me them before you save them, and check for weak ones. Then help me list my kinds of work, say which must always go to a person, and write one sentence for each on how I'd know that it worked. Everything starts on full review. Don't invent my helper's answers, ratings, verdicts, results or signatures, and never mark an answer as read unless I told you what I thought of that one. Don't use a paid model without my yes. Never ask me to paste a password or key into this chat."
+system:
+  line: It starts when you give a job to an AI helper and read everything it does. It ends when that kind of work has earned lighter checks, and it can lose them again on any day.
+  stages:
+    - { t: Start on full review, does: "Split the job into lanes, one for each kind of work. A person reads everything. Some lanes, such as allergies, stay here for good.", hands: "Lanes, and one sentence for each that says what working means. Without that sentence you can only count edits.", is: you }
+    - { t: Collect cases from real use, does: "Real questions, with what a right answer must and mustn't say. Mark the ones where a single failure is too many.", hands: "A test set. The kit points out cases that a shrug would pass.", is: kit }
+    - { t: Test before release, does: "Both versions answer the same cases. Code flags what it can. Then a person reads every new answer, because harm can hide behind the right words.", hands: "What was fixed, what broke and whether it could be luck.", is: kit }
+    - { t: Decide the release, does: "The rules are written down and signed in advance. One failed must-pass case, one unread answer or one unsigned change stops a version, whatever its score.", hands: "A yes or a no, with the reason. Only a yes goes out.", is: kit }
+    - { t: Twenty in a row, does: "Each lane counts items a person sent with no change. One edit sends the count back to zero.", hands: "A streak that belongs to one lane and one version.", is: kit }
+    - { t: Prove that they worked, does: "At least 10 results have to be in, and at least 8 of the last 10 have to be good. You find out later whether the customer had to write again.", hands: "Proof that's separate from approval. Unchanged only means that you liked the words.", is: kit }
+    - { t: Sign the step up, does: "You see the streak, how varied the questions were and how much doubt is left. Then you sign, or you don't.", hands: "A name and a date. Until it's signed, everything still comes to you.", is: you }
+    - { t: Check 1 in 5 then 1 in 10, does: "The rest go alone only if a person marked that exact question and answer as fine to repeat. Everything else still asks. Now and then a wrong draft is planted, to see if the reader is reading.", hands: "Fresh verdicts, so the lane can still fall.", is: kit }
+    - { t: Sound the alarm, does: "Three signs cost nothing to watch. A new kind of question, results that slide, or silence.", hands: "A card, and a lane that asks for everything until you clear it.", is: kit }
+    - { t: Drop back at once, does: "One unsafe answer sends the lane to full review. Going up needs a signature. Going down needs nobody.", hands: "The exact item that failed, and the ones that went out unread since the last clean check.", is: kit }
+    - { t: Turn the mistake into a case, does: "Your edit suggests the checks and you confirm them. The case must fail the bad draft and pass your version, or it's refused.", hands: "A bigger test set that remembers.", is: kit }
+    - { t: Test the next version on all of it, does: "Old cases and new ones together. If it passes and goes out, its lanes start again on full review.", hands: "A version that can't repeat a mistake you've already caught without being stopped.", is: kit }
+  loop: Each mistake in real use becomes a case in the next test. The next version has to pass everything the last one got wrong, and then it earns its own twenty.
+  honest: "My own rule is twenty in a row, with no edits, for anything that goes out in my name. Work that stays inside the company has a different rule, because a mistake there is easier to put right. The proof-of-working step is there because unchanged is a weak test when it stands alone."
+shots: [proof-ladder, proof-new-cases]

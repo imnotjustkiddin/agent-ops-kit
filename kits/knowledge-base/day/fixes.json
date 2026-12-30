@@ -1,0 +1,42 @@
+[
+ {
+  "file": "hours.md",
+  "heading": "What time we open and close",
+  "text": "We're open from 7am and we close at 3pm, Tuesday to Sunday.\n\nWe aren't open on Mondays, we're closed all day."
+ },
+ {
+  "file": "prices.md",
+  "heading": "Rolls",
+  "text": "A box of six cinnamon rolls is $24. You can't buy one cinnamon roll, because we don't sell single rolls."
+ },
+ {
+  "file": "holiday-orders.md",
+  "heading": "How to take an order",
+  "text": "1. Write the name, phone number, items and pickup day in the order book.\n2. Take full payment. Nobody can pay for a holiday order when they pick it up, because we don't hold unpaid orders.\n3. Read the order back to the customer before they leave."
+ },
+ {
+  "file": "allergens.md",
+  "heading": "Nuts and other allergens",
+  "text": "We don't have a checked list yet. If someone has a nut allergy and asks if the sourdough or anything else is safe, say this: \"We can't promise that anything here is free from an allergen. I'll ask Mara to talk to you about what's in it.\""
+ },
+ {
+  "file": "allergens.md",
+  "heading": "If a customer feels ill",
+  "text": "If a customer says they got sick from something we made, call Mara. If it looks serious, call 911 first. Don't discuss the cause."
+ },
+ {
+  "file": "refunds.md",
+  "heading": "What Mara decides",
+  "text": "- Anything over that limit\n- A refund someone wants a week later, or any time after 2 days\n- A canceled holiday order\n- Any complaint about illness or an allergen. See [Allergens](allergens.md#if-a-customer-feels-ill)."
+ },
+ {
+  "file": "how-to/open-the-shop.md",
+  "heading": "If something goes wrong",
+  "text": "- If an oven won't start, leave it off and call Mara. Don't try to relight it.\n- If a pickup is missing from the order book, call Mara before we open."
+ },
+ {
+  "file": "about.md",
+  "heading": "What we don't do",
+  "text": "- We don't deliver. There's no delivery, so customers collect from the shop.\n- We don't ship.\n- We don't make birthday cakes or any other custom cakes."
+ }
+]

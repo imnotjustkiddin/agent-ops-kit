@@ -1,0 +1,5 @@
+post_id,creator_id,deal_id,approval_id,due,posted,said_out_loud,shown_on_screen,platform_label,frames,frames_labeled,checked_by,checked_on,ads_until,version,file,fingerprint,label_second,label_words,draft_due,frames_approval,text_approval
+P1,C1,K1,A2,2027-01-26,2027-01-26,yes,yes,yes,3,3,Sam,2027-01-26,2027-02-25,2,campusride_nia_video1_v2.txt,39b100dac8b0,0,This is an ad for Loop,2027-01-14,S1,T1
+P2,C2,K2,A4,2027-02-04,2027-02-04,yes,yes,yes,3,3,Sam,2027-02-04,2027-03-06,2,campusride_priya_video1_v2.txt,200efd924a04,0,This is an ad for Loop,2027-01-21,S2,T2
+P3,C1,K1,A5,2027-02-16,2027-02-16,yes,yes,yes,3,3,Dana,2027-02-16,2027-03-18,1,campusride_nia_video2_v1.txt,ac7a120d0212,0,This is an ad for Loop,2027-02-04,S3,T3
+P4,C2,K2,A6,2027-02-18,2027-02-18,yes,yes,yes,3,3,Sam,2027-02-18,2027-03-20,1,campusride_priya_video2_v1.txt,37681626a855,0,This is an ad for Loop,2027-02-10,S4,T4

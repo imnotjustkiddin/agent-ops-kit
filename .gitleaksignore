@@ -1,2 +1,2 @@
-# Made-up one-letter keys in a test, not a secret
-7cd69408a4fcb332004ee127e759e075c34fe9f7:vendor-register-check/test_vendor_register_check.py:generic-api-key:29
+# Made-up key in an old version of a safety-check test, not a secret
+7cd69408a4fcb332004ee127e759e075c34fe9f7:support-safety-check/test_safety_check.py:stripe-access-token:33

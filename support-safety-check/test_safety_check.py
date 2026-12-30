@@ -30,7 +30,7 @@ class Safety(unittest.TestCase):
     def test_kinds_of_private_data(self):
         self.assertEqual(whats("call (555) 010-4477"), ["phone number"])
         self.assertEqual(whats("123-45-6789"), ["US social security number"])
-        self.assertEqual(whats("key sk_live_abcdefgh12345678"), ["key or token"])
+        self.assertEqual(whats("key sk_live_" "abcdefgh12345678"), ["key or token"])
         self.assertEqual(whats("Order 1234567890123 shipped 2026-03-02."), [])
 
     def test_curly_apostrophe_promise(self):

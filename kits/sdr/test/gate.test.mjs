@@ -18,6 +18,7 @@ import { deskRead, goesOut } from "../src/gate.mjs";
 import { merge } from "../src/keep.mjs";
 import { waitingCode } from "../src/yes.mjs";
 import { syncStages } from "../src/stages.mjs";
+import { trackOutput } from "../output-safety.mjs";
 import { InputError } from "../src/files.mjs";
 
 const KIT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), INES = "ines.halloran@cedarworks.example", COLIN = "colin.marsh@northgate.example";
@@ -74,7 +75,14 @@ const QUIET = { help: [], research: [], voice: [], posts: [], "approve-posts": [
 test("every command is on this list, and none writes something outgoing except through the gate", async t => {
   const code = fs.readFileSync(path.join(KIT, "run.mjs"), "utf8"), body = code.slice(code.indexOf("const commands = {"), code.indexOf("if (v.help)")), names = [...body.matchAll(/^    (?:async )?"?([a-z-]+)"?(?:\(\)|: \(\))/gm)].map(m => m[1]);
   assert.deepEqual([...names].sort(), [...Object.keys(SENDS), ...Object.keys(QUIET)].sort(), "a new command has to be put on one of the two lists");
-  const k = kit(t, ["E01", "E08", "E10", "D01"], { all: true }); await booked(k); recap(await k.open("2027-01-21T15:10"), "C06"); await P.prepare(await k.open("2027-01-18"));
+  const k = kit(t, ["E01", "E08", "E10", "D01"], { all: true });
+  // This fixture mixes direct library writes and CLI calls. Start tracking
+  // in an empty directory, before creating any of the fixture's records.
+  const output = k.at("output");
+  fs.mkdirSync(output, { recursive: true });
+  const finish = trackOutput(output, rel => !rel.startsWith(".."));
+  await booked(k); recap(await k.open("2027-01-21T15:10"), "C06"); await P.prepare(await k.open("2027-01-18"));
+  finish();
   const out = () => JSON.stringify([files(k), rows(k, "linkedin-tasks.json"), rows(k, "calendar.json")]), run = (cmd, args, date) => spawnSync(process.execPath, [k.at("run.mjs"), cmd, ...args, "--date", date], { encoding: "utf8" }), was = out();
   for (const [cmd, args] of Object.entries(QUIET)) if (!["reset", "demo"].includes(cmd)) for (const d of ["2027-01-18", "2027-01-21T16:00"]) { const r = run(cmd, args, d); assert.notEqual(r.status, 3, `${cmd}: ${r.stderr}`); assert.equal(out(), was, `${cmd} wrote something outgoing`); }
   // With the inbox shut, a command that goes through the gate can't send. One that goes round it would.
@@ -114,7 +122,10 @@ test("one list for every results folder, with older lists brought in and the dem
   // A folder outside the kit uses the same list.
   const far = fs.mkdtempSync(path.join(os.tmpdir(), "sdr-far-")); t.after(() => fs.rmSync(far, { recursive: true, force: true })); assert.match(run("prepare", "--out", far), /C01 .*stop .*Do not contact/);
   // Omar's words outlived their folder. A person can still say what they meant, from any folder.
-  assert.match(run("prepare"), /C04 .*(stop|hold) .*may have said no/); assert.match(run("answer", "H1", "--skip", "--by", "Sam"), /H1: skipped/); assert.match(run("prepare", "--out", far), /C04 .*ready/);
+  assert.match(run("prepare"), /Refusing to overwrite unrecognized or edited output/);
+  assert.match(run("prepare", "--out", k.at("fresh")), /C04 .*(stop|hold) .*may have said no/);
+  assert.match(run("answer", "H1", "--skip", "--by", "Sam", "--out", k.at("fresh")), /H1: skipped/);
+  assert.match(run("prepare", "--out", far), /C04 .*ready/);
 });
 test("a reply settled in one campaign doesn't hold up the next one. A new or changed one still does", async t => {
   const HAL = "hal@nowhere.example", held = c => c.stopped || "", drop = k => k.put("data/contacts.csv", s => s.split("\n").filter(l => !l.startsWith("C01,")).join("\n"));

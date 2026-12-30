@@ -4,7 +4,7 @@
     python3 size_guard.py --base HEAD~3      # working tree vs another ref
     python3 size_guard.py --limit-mb 5 --allowlist .size-allowlist
 
-Use --staged for the index or --committed --base REF for the branch tip.
+Use --staged for the index, --committed --base REF for the branch tip, or --history --base REF for each commit.
 Disk mode includes untracked files except ignored paths. For each file over the limit
 (default 2 MB):
 
@@ -119,14 +119,28 @@ def covered(path, patterns):
     return None
 
 
-def check(repo, base=None, limit_mb=2.0, allowlist=None, snapshot=None):
+def history_files(repo, base):
+    if git(repo, "rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+        raise RuntimeError("--history needs a full Git checkout")
+    args = ["rev-list", "--reverse", "--topo-order", "HEAD"]
+    if base != EMPTY_TREE:
+        args.append("^" + base)
+    for revision in git(repo, *args).stdout.splitlines():
+        # Combined diffs report merge changes that differ from every parent.
+        paths = git(repo, "diff-tree", "--root", "-c", "-r", "--no-commit-id",
+                    "--name-only", "--no-renames", "--diff-filter=AMT", "-z", revision).stdout
+        for rel in filter(None, paths.split("\0")):
+            yield revision, rel
+
+
+def check(repo, base=None, limit_mb=2.0, allowlist=None, snapshot=None, history=False):
     """Return (failures, warnings, total_bytes, base_commit); each finding is (path, bytes, pattern)."""
     repo = os.path.abspath(repo)
     commit = resolve_base(repo, base)
     if snapshot == "index" and not base:
         commit = git(repo, "rev-parse", "HEAD").stdout.strip() if has_ref(repo, "HEAD") else EMPTY_TREE
     tree = git(repo, "write-tree").stdout.strip() if snapshot == "index" else snapshot
-    if tree and not allowlist:
+    if (tree or history) and not allowlist:
         # A PR cannot grant itself an exception.
         saved = git(repo, "show", commit + ":.size-allowlist", check=False)
         patterns = parse_allowlist(saved.stdout.splitlines()) if not saved.returncode else []
@@ -134,13 +148,16 @@ def check(repo, base=None, limit_mb=2.0, allowlist=None, snapshot=None):
         patterns = load_allowlist(allowlist or os.path.join(repo, ".size-allowlist"))
     limit = int(limit_mb * MB)
     failures, warnings, total = [], [], 0
-    if tree:
-        paths = git(repo, "diff", "--name-only", "--no-renames", "--diff-filter=AMT", "-z", commit, tree).stdout.split("\0")
+    if history:
+        files = history_files(repo, commit)
+    elif tree:
+        paths = git(repo, "diff", "--name-only", "--no-renames", "--diff-filter=AMT", "-z", commit, tree).stdout
+        files = ((tree, rel) for rel in filter(None, paths.split("\0")))
     else:
-        paths = changed_files(repo, commit)
-    for rel in filter(None, paths):
-        if tree:
-            size = int(git(repo, "cat-file", "-s", tree + ":" + rel).stdout)
+        files = ((None, rel) for rel in changed_files(repo, commit))
+    for revision, rel in files:
+        if revision:
+            size = int(git(repo, "cat-file", "-s", revision + ":" + rel).stdout)
         else:
             full = os.path.join(repo, rel)
             if os.path.islink(full) or not os.path.isfile(full):
@@ -163,12 +180,13 @@ def main(argv=None):
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--staged", action="store_true", help="check the index against HEAD")
     mode.add_argument("--committed", action="store_true", help="check HEAD against the base")
+    mode.add_argument("--history", action="store_true", help="check changed files in every branch commit")
     a = ap.parse_args(argv)
     try:
         top = git(a.repo, "rev-parse", "--show-toplevel").stdout.strip()
-        staged = a.staged or (not a.committed and a.base in (None, "HEAD") and git(top, "diff", "--cached", "--name-only").stdout)
+        staged = a.staged or (not a.committed and not a.history and a.base in (None, "HEAD") and git(top, "diff", "--cached", "--name-only").stdout)
         snapshot = "index" if staged else "HEAD" if a.committed else None
-        failures, warnings, total, commit = check(top, a.base, a.limit_mb, a.allowlist, snapshot)
+        failures, warnings, total, commit = check(top, a.base, a.limit_mb, a.allowlist, snapshot, history=a.history)
     except RuntimeError as exc:
         print(f"size guard: {exc}")
         return 2
